@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { Switch } from "../../../../shared/ui/Switch";
+import { WORD_PACK_ICONS } from "../../../../shared/ui/wordPackIcons";
 import type { HatTheme } from "../../domain/theme";
 import styles from "./HatThemeSelector.module.css";
 
@@ -72,5 +73,5 @@ const ICONS: Readonly<Record<string, LucideIcon>> = {
 };
 
 function iconForTheme(themeId: string): LucideIcon {
-  return ICONS[themeId] ?? Shapes;
+  return WORD_PACK_ICONS[themeId] ?? ICONS[themeId] ?? Shapes;
 }

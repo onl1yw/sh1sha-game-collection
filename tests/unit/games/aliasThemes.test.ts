@@ -24,7 +24,7 @@ const ADAPTED_THEME_IDS = [
 ] as const;
 
 describe("Alias theme catalog", () => {
-  it("publishes six separate expansion packs without repeating catalog words", () => {
+  it("publishes separate expansion packs without repeating catalog words", () => {
     checkExpansionPacks("alias");
   });
 

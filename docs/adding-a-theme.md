@@ -4,7 +4,7 @@ A new theme is a data-only contribution and does not require changes to game
 logic. The catalog is built exclusively from
 `public/games/spy/themes/manifest.json`.
 
-See [Curated word packs](./word-packs.md) for the existing six-pack expansion,
+See [Curated word packs](./word-packs.md) for the existing curated expansion,
 its alternative-word groupings, and source attribution.
 
 ## 1. Create a JSON file
@@ -67,8 +67,9 @@ Add one entry to `manifest.json`:
 Do not add drafts to `public`. You may keep unfinished local packs in the
 ignored `.local-themes/` directory.
 
-A new theme receives a neutral icon automatically. A custom icon is optional and
-may be proposed as a separate change to the icon registry.
+A new theme receives a neutral icon automatically. A custom icon is optional.
+Curated packs shared by several games use `src/shared/ui/wordPackIcons.ts`;
+other themes can extend the game's local icon registry.
 
 ## 4. Validate the contribution
 

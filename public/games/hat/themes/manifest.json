@@ -7,6 +7,16 @@
       "enabled": true
     },
     {
+      "id": "think-a-little",
+      "file": "think-a-little.json",
+      "enabled": true
+    },
+    {
+      "id": "explain-harder",
+      "file": "explain-harder.json",
+      "enabled": true
+    },
+    {
       "id": "people-activities",
       "file": "people-activities.json",
       "enabled": true
@@ -19,11 +29,6 @@
     {
       "id": "food-kitchen",
       "file": "food-kitchen.json",
-      "enabled": true
-    },
-    {
-      "id": "explain-harder",
-      "file": "explain-harder.json",
       "enabled": true
     },
     {

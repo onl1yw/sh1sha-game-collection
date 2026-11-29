@@ -8,7 +8,7 @@ import type { Theme } from "../../src/games/spy/domain/theme/types";
 import { checkExpansionPacks, EXPANSION_PACKS } from "./wordPackExpansionChecks";
 
 describe("Spy theme expansion", () => {
-  it("publishes six separate expansion packs without repeating catalog words", () => {
+  it("publishes separate expansion packs without repeating catalog words", () => {
     checkExpansionPacks("spy");
   });
 
