@@ -1,4 +1,5 @@
 import type { Theme } from "../../domain/theme/types";
+import type { ThemeDifficulty } from "../../../../shared/lib/themeDifficulty";
 
 export type ThemeLoadErrorCode =
   | "network"
@@ -15,6 +16,7 @@ export interface ThemeLoadError {
 
 export interface CatalogTheme extends Theme {
   sensitive: boolean;
+  difficulty?: ThemeDifficulty;
 }
 
 export interface ThemeCatalogResult {

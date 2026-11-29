@@ -132,3 +132,39 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## Sombrero / The Hat difficulty references and RuBERT regressor
+
+Word difficulty aggregates reference numerical gameplay statistics published by
+the Sombrero / The Hat project, retrieved November 29, 2026:
+<https://the-hat.appspot.com/statistics/word_statistics> and
+<https://the-hat.appspot.com/api/v2/dictionary/ru>.
+Only scores for this collection's own existing vocabulary are retained in the
+source audit. The third-party dictionary is not distributed in the application.
+
+Model estimates use Nikolay Zinov's `nzinov/thehat-word-difficulty`, revision
+`9d82fc729f1aff64475e12c4921d0e577868d05e`:
+<https://huggingface.co/nzinov/thehat-word-difficulty>.
+The model card declares the MIT license. The local inference helper adapts
+its `modeling.py` architecture and preprocessing. Model weights and Python
+dependencies are not distributed in the web build. No endorsement is implied.
+
+MIT License — attribution: Nikolay Zinov (`nzinov`).
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -11,6 +11,7 @@ export interface InteractiveCardProps
   iconTone?: "accent" | "danger";
   layout?: "row" | "tile";
   trailing?: ReactNode;
+  meta?: ReactNode;
 }
 
 export function InteractiveCard({
@@ -20,6 +21,7 @@ export function InteractiveCard({
   iconTone = "accent",
   layout = "row",
   trailing,
+  meta,
   className,
   type = "button",
   ...buttonProps
@@ -51,6 +53,7 @@ export function InteractiveCard({
       </span>
       <span className={styles.copy}>
         <span className={styles.title}>{title}</span>
+        {meta}
         {description ? (
           <span className={styles.description}>{description}</span>
         ) : null}

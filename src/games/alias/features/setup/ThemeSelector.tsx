@@ -15,8 +15,12 @@ import {
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import { useState } from "react";
 
 import { Switch } from "../../../../shared/ui/Switch";
+import { ThemeDifficultyBadge } from "../../../../shared/ui/ThemeDifficultyBadge";
+import { ThemeSortControl } from "../../../../shared/ui/ThemeSortControl";
+import { sortByDifficulty, type ThemeSortOrder } from "../../../../shared/lib/themeDifficulty";
 import { WORD_PACK_ICONS } from "../../../../shared/ui/wordPackIcons";
 import type { AliasTheme } from "../../domain/theme";
 import styles from "./ThemeSelector.module.css";
@@ -28,12 +32,16 @@ export interface ThemeSelectorProps {
 }
 
 export function ThemeSelector({ themes, selectedIds, onToggle }: ThemeSelectorProps) {
+  const [sortOrder, setSortOrder] = useState<ThemeSortOrder>("easy-first");
   return (
-    <fieldset className={styles.root}>
-      <legend className={styles.legend}>Темы</legend>
+    <fieldset className={styles.root} aria-label="Темы">
+      <legend className={styles.legend}>
+        <span>Темы</span>
+        <ThemeSortControl value={sortOrder} onChange={setSortOrder} />
+      </legend>
       <p className={styles.hint}>Можно смешать несколько наборов в одной партии.</p>
       <div className={styles.list}>
-        {themes.map((theme) => {
+        {sortByDifficulty(themes, sortOrder).map((theme) => {
           const Icon = iconForTheme(theme.id);
           const checked = selectedIds.includes(theme.id);
           return (
@@ -41,7 +49,8 @@ export function ThemeSelector({ themes, selectedIds, onToggle }: ThemeSelectorPr
               <Icon aria-hidden="true" size={24} strokeWidth={1.8} />
               <span className={styles.copy}>
                 <strong>{theme.name}</strong>
-                <span>{theme.description}</span>
+                <ThemeDifficultyBadge difficulty={theme.difficulty} />
+                <span className={styles.description}>{theme.description}</span>
               </span>
               <Switch
                 checked={checked}

@@ -90,6 +90,7 @@ creates a real module only when a contributor runs it.
 - [Adding a game](docs/adding-a-game.md)
 - [Adding a theme](docs/adding-a-theme.md)
 - [Curated word packs](docs/word-packs.md)
+- [Word pack difficulty](docs/word-difficulty.md)
 - [Your first contribution](docs/first-contribution.md)
 - [Architecture](docs/architecture.md)
 - [UI components](docs/ui-components.md)

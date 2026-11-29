@@ -1,8 +1,11 @@
+import type { ThemeDifficulty } from "../../../../shared/lib/themeDifficulty";
+
 export interface ThemeManifestEntry {
   id: string;
   file: string;
   enabled: boolean;
   sensitive?: boolean;
+  difficulty?: ThemeDifficulty;
 }
 
 export interface ThemeManifest {

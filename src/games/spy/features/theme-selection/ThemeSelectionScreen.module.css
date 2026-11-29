@@ -1,3 +1,9 @@
+.actions {
+  align-items: center;
+  display: flex;
+  gap: var(--space-xs);
+}
+
 .list {
   display: grid;
   gap: var(--space-sm);

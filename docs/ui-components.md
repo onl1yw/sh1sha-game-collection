@@ -61,11 +61,27 @@ does not receive a click handler; use `InteractiveCard` for selection.
 ## InteractiveCard
 
 A clickable catalog card with a Lucide icon, title, optional description, and
-trailing element. The default `row` layout is used for compact lists such as
+trailing element. Optional `meta` content appears below the title, for example
+a non-interactive difficulty badge. The default `row` layout is used for compact lists such as
 Spy themes. Use `layout="tile"` for primary catalog entries: it creates a
 square card with a larger icon while retaining the same interaction states.
 Set icon color with `iconTone`: `accent` by default or the semantic red
 `danger`.
+
+## ThemeDifficultyBadge and ThemeSortControl
+
+`ThemeDifficultyBadge` displays the catalog's optional word difficulty with a
+text label and one to three bars: green for easy, yellow for medium, and red
+for hard. It uses existing semantic color tokens in both appearance modes.
+Provenance and provisional flags remain in the audit data, not in player copy.
+Missing metadata gets an explicit unrated label.
+
+`ThemeSortControl` is an icon-only button with a 44-pixel target and a two-option
+radio menu: hardest first or easiest first. It supports arrow/Home/End keys,
+Escape, Tab, outside dismissal, and focus return after selection. It sits
+beside the theme heading or in Spy's navigation actions. Each game owns its
+local sort state and keeps selected theme IDs unchanged.
+The pure ordering and validation helpers live in `shared/lib/themeDifficulty`.
 
 ## Switch
 
