@@ -1,0 +1,65 @@
+.control {
+  display: inline-flex;
+  flex: 0 0 var(--touch-target);
+  position: relative;
+}
+
+.trigger {
+  height: var(--touch-target);
+  padding: 0;
+  width: var(--touch-target);
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+}
+
+.menu {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: 0 12px 28px #00000040;
+  display: grid;
+  min-width: 13rem;
+  padding: 0.25rem;
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-xs));
+  z-index: 30;
+}
+
+.option {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--color-text);
+  cursor: pointer;
+  display: flex;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  gap: var(--space-sm);
+  justify-content: space-between;
+  min-height: var(--touch-target);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.option:hover,
+.option:focus-visible {
+  background: var(--color-surface);
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.option > svg {
+  color: var(--color-accent-strong);
+}
+
+.hidden {
+  visibility: hidden;
+}

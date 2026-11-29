@@ -1,3 +1,5 @@
+import { isThemeDifficulty, type ThemeDifficulty } from "../../../shared/lib/themeDifficulty";
+
 export interface AliasTheme {
   schemaVersion: 1;
   id: string;
@@ -5,6 +7,7 @@ export interface AliasTheme {
   description: string;
   words: string[];
   sensitive: boolean;
+  difficulty?: ThemeDifficulty;
 }
 
 export interface AliasThemeManifestEntry {
@@ -12,6 +15,7 @@ export interface AliasThemeManifestEntry {
   file: string;
   enabled: boolean;
   sensitive?: boolean;
+  difficulty?: ThemeDifficulty;
 }
 
 export interface AliasThemeLoadResult {
@@ -22,7 +26,7 @@ export interface AliasThemeLoadResult {
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const THEME_KEYS = ["schemaVersion", "id", "name", "description", "words"];
 const MANIFEST_KEYS = ["schemaVersion", "themes"];
-const ENTRY_KEYS = ["id", "file", "enabled", "sensitive"];
+const ENTRY_KEYS = ["id", "file", "enabled", "sensitive", "difficulty"];
 
 export function parseAliasTheme(input: unknown): Omit<AliasTheme, "sensitive"> | null {
   if (!isRecord(input) || !hasOnlyKeys(input, THEME_KEYS) || input.schemaVersion !== 1) {
@@ -80,7 +84,8 @@ function isManifestEntry(value: unknown): value is AliasThemeManifestEntry {
     && typeof value.file === "string"
     && /^[a-z0-9-]+\.json$/.test(value.file)
     && typeof value.enabled === "boolean"
-    && (value.sensitive === undefined || typeof value.sensitive === "boolean");
+    && (value.sensitive === undefined || typeof value.sensitive === "boolean")
+    && (value.difficulty === undefined || isThemeDifficulty(value.difficulty));
 }
 
 function hasOnlyKeys(value: Record<string, unknown>, allowed: readonly string[]): boolean {

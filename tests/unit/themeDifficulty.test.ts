@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest";
+import {
+  difficultyLevel, isThemeDifficulty, sortByDifficulty, type ThemeDifficulty,
+} from "../../src/shared/lib/themeDifficulty";
+import { parseAliasManifest } from "../../src/games/alias/domain/theme";
+import { parseHatManifest } from "../../src/games/hat/domain/theme";
+
+const difficulty: ThemeDifficulty = {
+  method: "sombrero-rubert-v1", score: 51.2, ratedWords: 8, estimatedWords: 2,
+  provisional: false, contentHash: "a".repeat(64),
+};
+
+describe("catalog difficulty metadata", () => {
+  it.each([parseAliasManifest, parseHatManifest])("accepts optional ratings and rejects corrupt metadata", (parse) => {
+    const entry = { id: "test", file: "test.json", enabled: true };
+    const manifest = (value: unknown) => ({ schemaVersion: 1, themes: [value] });
+    expect(parse(manifest(entry))).not.toBeNull();
+    expect(parse(manifest({ ...entry, difficulty }))?.[0]?.difficulty).toEqual(difficulty);
+    expect(parse(manifest({ ...entry, difficulty: { ...difficulty, score: "52" } }))).toBeNull();
+    expect(parse(manifest({ ...entry, difficulty: null }))).toBeNull();
+  });
+
+  it.each([
+    { score: NaN }, { score: Infinity }, { score: -1 }, { score: 101 },
+    { ratedWords: 0, estimatedWords: 0 }, { ratedWords: 301 }, { ratedWords: 1.2 },
+    { estimatedWords: -1 }, { contentHash: "old" }, { provisional: "yes" },
+    { method: "unknown" }, { unexpected: true },
+  ])("rejects unusable evidence metadata: %j", (patch) => {
+    expect(isThemeDifficulty({ ...difficulty, ...patch })).toBe(false);
+  });
+
+  it("does not accept incomplete metadata", () => {
+    expect(isThemeDifficulty({ score: 45 })).toBe(false);
+    expect(isThemeDifficulty(difficulty)).toBe(true);
+  });
+
+  it("uses explicit boundaries without making provisional a difficulty level", () => {
+    expect(difficultyLevel(49.9).label).toBe("Лёгкая");
+    expect(difficultyLevel(50).label).toBe("Средняя");
+    expect(difficultyLevel(54.9).label).toBe("Средняя");
+    expect(difficultyLevel(55).label).toBe("Сложная");
+  });
+});
+
+describe("theme difficulty ordering", () => {
+  const themes = [
+    { id: "unknown" },
+    { id: "hard", difficulty: { ...difficulty, score: 59 } },
+    { id: "easy", difficulty: { ...difficulty, score: 43 } },
+    { id: "tied", difficulty: { ...difficulty, score: 43, provisional: true } },
+  ];
+  it("sorts both directions, keeps ties stable and unknown scores last", () => {
+    expect(sortByDifficulty(themes, "easy-first").map((theme) => theme.id))
+      .toEqual(["easy", "tied", "hard", "unknown"]);
+    expect(sortByDifficulty(themes, "hard-first").map((theme) => theme.id))
+      .toEqual(["hard", "easy", "tied", "unknown"]);
+  });
+  it("returns a sorted copy without mutating the input", () => {
+    const sorted = sortByDifficulty(themes, "hard-first");
+    expect(themes.map((theme) => theme.id)).toEqual(["unknown", "hard", "easy", "tied"]);
+    expect(sorted).not.toBe(themes);
+  });
+});

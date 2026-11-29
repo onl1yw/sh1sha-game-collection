@@ -38,6 +38,12 @@ the user's “Чувствительные темы” setting.
 
 ## Theme format
 
+Manifest entries may also carry optional `difficulty` metadata. Its method,
+score, measured/estimated counts, provisional flag, and content hash follow
+`schemas/theme-difficulty.schema.json`. See [Word pack difficulty](./word-difficulty.md)
+for generation and interpretation. Omit it for an unrated custom pack; never
+copy another pack's rating. `difficulty` is not a field inside the theme file.
+
 ```json
 {
   "schemaVersion": 1,

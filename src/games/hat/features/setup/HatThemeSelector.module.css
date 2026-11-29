@@ -8,6 +8,10 @@
 }
 
 .legend {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
   font-size: var(--font-size-lg);
   font-weight: 800;
   padding: 0;
@@ -47,7 +51,7 @@
   min-width: 0;
 }
 
-.copy span {
+.description {
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   line-height: 1.35;

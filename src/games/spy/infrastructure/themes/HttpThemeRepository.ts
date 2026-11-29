@@ -9,6 +9,7 @@ import type {
   ThemeManifestEntry,
 } from "../../domain/theme/types";
 import { validateTheme } from "../../domain/theme/validateTheme";
+import { isThemeDifficulty } from "../../../../shared/lib/themeDifficulty";
 
 type Fetcher = typeof fetch;
 
@@ -20,7 +21,7 @@ interface JsonResult {
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FILE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
 const MANIFEST_KEYS = ["schemaVersion", "themes"];
-const MANIFEST_ENTRY_KEYS = ["id", "file", "enabled", "sensitive"];
+const MANIFEST_ENTRY_KEYS = ["id", "file", "enabled", "sensitive", "difficulty"];
 
 export class HttpThemeRepository implements ThemeRepository {
   public constructor(
@@ -97,6 +98,7 @@ export class HttpThemeRepository implements ThemeRepository {
       theme: {
         ...validation.data,
         sensitive: entry.sensitive ?? false,
+        ...(entry.difficulty ? { difficulty: entry.difficulty } : {}),
       },
       errors: [],
     };
@@ -196,7 +198,8 @@ function isManifestEntry(value: unknown): value is ThemeManifestEntry {
     typeof value.file === "string" &&
     FILE_PATTERN.test(value.file) &&
     typeof value.enabled === "boolean" &&
-    (value.sensitive === undefined || typeof value.sensitive === "boolean")
+    (value.sensitive === undefined || typeof value.sensitive === "boolean") &&
+    (value.difficulty === undefined || isThemeDifficulty(value.difficulty))
   );
 }
 

@@ -37,6 +37,9 @@
           },
           "sensitive": {
             "type": "boolean"
+          },
+          "difficulty": {
+            "$ref": "../../theme-difficulty.schema.json"
           }
         }
       }

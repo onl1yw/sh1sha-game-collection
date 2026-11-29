@@ -1,107 +1,26 @@
 {
   "schemaVersion": 1,
   "themes": [
-    {
-      "id": "everyday",
-      "file": "everyday.json",
-      "enabled": true
-    },
-    {
-      "id": "think-a-little",
-      "file": "think-a-little.json",
-      "enabled": true
-    },
-    {
-      "id": "explain-harder",
-      "file": "explain-harder.json",
-      "enabled": true
-    },
-    {
-      "id": "people-activities",
-      "file": "people-activities.json",
-      "enabled": true
-    },
-    {
-      "id": "animals-nature",
-      "file": "animals-nature.json",
-      "enabled": true
-    },
-    {
-      "id": "food-kitchen",
-      "file": "food-kitchen.json",
-      "enabled": true
-    },
-    {
-      "id": "famous-characters",
-      "file": "famous-characters.json",
-      "enabled": true
-    },
-    {
-      "id": "cinema",
-      "file": "cinema.json",
-      "enabled": true
-    },
-    {
-      "id": "physics",
-      "file": "physics.json",
-      "enabled": true
-    },
-    {
-      "id": "mathematics",
-      "file": "mathematics.json",
-      "enabled": true
-    },
-    {
-      "id": "places",
-      "file": "places.json",
-      "enabled": true
-    },
-    {
-      "id": "minecraft",
-      "file": "minecraft.json",
-      "enabled": true
-    },
-    {
-      "id": "disney",
-      "file": "disney.json",
-      "enabled": true
-    },
-    {
-      "id": "phone-apps",
-      "file": "phone-apps.json",
-      "enabled": true
-    },
-    {
-      "id": "chip-flavors",
-      "file": "chip-flavors.json",
-      "enabled": true
-    },
-    {
-      "id": "drinks",
-      "file": "drinks.json",
-      "enabled": true
-    },
-    {
-      "id": "countries",
-      "file": "countries.json",
-      "enabled": true
-    },
-    {
-      "id": "berries",
-      "file": "berries.json",
-      "enabled": true
-    },
-    {
-      "id": "politicians",
-      "file": "politicians.json",
-      "enabled": true,
-      "sensitive": true
-    },
-    {
-      "id": "drugs",
-      "file": "drugs.json",
-      "enabled": true,
-      "sensitive": true
-    }
+    {"id": "everyday", "file": "everyday.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 47.6, "ratedWords": 166, "estimatedWords": 84, "provisional": false, "contentHash": "46c8ba5bb66f1c5c714c6506e67709da0728eb51811c9e3885ec527b18cd7d20"}},
+    {"id": "think-a-little", "file": "think-a-little.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 50.8, "ratedWords": 131, "estimatedWords": 69, "provisional": false, "contentHash": "4d9bba7c5c24e9ab5f58939c6fd3bb4d0459c8ad8f7f1c4a9b9983ffb98b37b2"}},
+    {"id": "explain-harder", "file": "explain-harder.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 53.4, "ratedWords": 184, "estimatedWords": 66, "provisional": false, "contentHash": "9a4d13670d3a1cca7971eb6310aa15baee740801adc02cb5fff49e47b602cfa3"}},
+    {"id": "insane", "file": "insane.json", "enabled": true, "sensitive": false, "difficulty": {"method": "sombrero-rubert-v1", "score": 60.3, "ratedWords": 10, "estimatedWords": 90, "provisional": true, "contentHash": "8d57d81f68416d2b343b3cb9b93a8168893df4f120b175add9432b6898a7e9c8"}},
+    {"id": "people-activities", "file": "people-activities.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 48.6, "ratedWords": 118, "estimatedWords": 82, "provisional": false, "contentHash": "7761ccffae9fee701af6893f83caea35daa561aab8e967f90d71d8041a75ffb9"}},
+    {"id": "animals-nature", "file": "animals-nature.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 48.1, "ratedWords": 158, "estimatedWords": 42, "provisional": false, "contentHash": "d98e5c5b95386b4f9bbaa2526053a9039a4579447aa3f7f7c0c611f42a7e347a"}},
+    {"id": "food-kitchen", "file": "food-kitchen.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 50.6, "ratedWords": 80, "estimatedWords": 120, "provisional": true, "contentHash": "e31a6ab56cb038801a6ff97cef69f33ff2a17cd55035e772d084386842e456b4"}},
+    {"id": "famous-characters", "file": "famous-characters.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 54.9, "ratedWords": 5, "estimatedWords": 145, "provisional": true, "contentHash": "e6040af2b6e63213c36c0423e4dca47c5c65e95f96d4524f43cbc343ccf4902f"}},
+    {"id": "cinema", "file": "cinema.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 49.4, "ratedWords": 17, "estimatedWords": 13, "provisional": false, "contentHash": "d1f2863d56abed19889ae35f2e41cf52eb0a5d83c65d5aac4123d6aab7f027c7"}},
+    {"id": "physics", "file": "physics.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 52.9, "ratedWords": 5, "estimatedWords": 36, "provisional": true, "contentHash": "862fb96fbbd506dd1168407a78e0ff4dab73e11c5ea83b696366f5a6871af272"}},
+    {"id": "mathematics", "file": "mathematics.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 52.2, "ratedWords": 14, "estimatedWords": 22, "provisional": true, "contentHash": "eb1043c85aeb52fcf1cbe15f2adf97069c4a4fb13030c40e5006ef57173bc3cb"}},
+    {"id": "places", "file": "places.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 46.6, "ratedWords": 27, "estimatedWords": 10, "provisional": false, "contentHash": "6a579a93bd026c84ce7474bace61b8376e6a710a972a2e0a9d90b4a227efa59b"}},
+    {"id": "minecraft", "file": "minecraft.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 50.0, "ratedWords": 19, "estimatedWords": 25, "provisional": true, "contentHash": "65a5af32bd5746cb370753772529bae10fa74586057d89010a197cd2954a3fd4"}},
+    {"id": "disney", "file": "disney.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 53.9, "ratedWords": 11, "estimatedWords": 104, "provisional": true, "contentHash": "6b3152cf6d7213fd8854f23600e17208d18d8dd6f2d41df24ca5a038190dfc38"}},
+    {"id": "phone-apps", "file": "phone-apps.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 52.2, "ratedWords": 10, "estimatedWords": 126, "provisional": true, "contentHash": "9b57821aecfb7d363566ad9c61b28baa631cb78aeaa8c92e669b88837d0947fd"}},
+    {"id": "chip-flavors", "file": "chip-flavors.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 49.0, "ratedWords": 5, "estimatedWords": 58, "provisional": true, "contentHash": "6e8db16a68259c6ee50eb57ff6b2b2c18018911f5d2e3dc7da36a909adba856b"}},
+    {"id": "drinks", "file": "drinks.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 48.6, "ratedWords": 10, "estimatedWords": 34, "provisional": true, "contentHash": "eea3194de40a33eb8d95930f730e8e27d6659d4d4f3f0e9078b8ce1d8a34d8e6"}},
+    {"id": "countries", "file": "countries.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 53.2, "ratedWords": 0, "estimatedWords": 50, "provisional": true, "contentHash": "ec1594b9e6d571fcea9e6860543ea521fb3fb703027f55b0aedb2ba5d9f5ed09"}},
+    {"id": "berries", "file": "berries.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 48.6, "ratedWords": 24, "estimatedWords": 6, "provisional": false, "contentHash": "81c59b041fbdf324eb0de553a39e0e547b964ffd12e61dd1c0a00f44f08ef52e"}},
+    {"id": "politicians", "file": "politicians.json", "enabled": true, "sensitive": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 56.7, "ratedWords": 0, "estimatedWords": 45, "provisional": true, "contentHash": "7e3b20a6af8468800f68bd431d7ed24aaefa4a583cef6e68bd47fc50c6e5b37c"}},
+    {"id": "drugs", "file": "drugs.json", "enabled": true, "sensitive": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 52.3, "ratedWords": 9, "estimatedWords": 20, "provisional": true, "contentHash": "11e23345d92b9a2dc9fa019f5348b5ca458a2ec4d8a64a31d50b2ab3b645e5ab"}}
   ]
 }

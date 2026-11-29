@@ -6,6 +6,7 @@ test-results/
 output/
 .playwright-cli/
 .DS_Store
+__pycache__/
 *.local
 
 # Local secrets and one-off generated-media tooling

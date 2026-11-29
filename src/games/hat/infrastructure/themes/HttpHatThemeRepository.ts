@@ -35,7 +35,10 @@ export class HttpHatThemeRepository implements HatThemeRepository {
     if (!parsed || parsed.id !== entry.id) {
       return { error: `Тема «${entry.id}» пропущена: некорректный файл` };
     }
-    return { theme: { ...parsed, sensitive: entry.sensitive ?? false } };
+    return { theme: {
+      ...parsed, sensitive: entry.sensitive ?? false,
+      ...(entry.difficulty ? { difficulty: entry.difficulty } : {}),
+    } };
   }
 
   private async fetchJson(file: string, signal?: AbortSignal): Promise<unknown> {

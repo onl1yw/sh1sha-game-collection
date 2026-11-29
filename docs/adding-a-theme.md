@@ -64,6 +64,11 @@ Add one entry to `manifest.json`:
 - `sensitive: true` hides sensitive content by default;
 - the manifest `id` must match the `id` inside the file.
 
+Optional `difficulty` metadata can be generated with the
+[offline difficulty audit](./word-difficulty.md). Unrated packs are allowed.
+When editing a previously rated theme, refresh its score or remove its stale
+`difficulty` metadata; validation checks the content hash and scoring evidence.
+
 Do not add drafts to `public`. You may keep unfinished local packs in the
 ignored `.local-themes/` directory.
 

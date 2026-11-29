@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "theme-difficulty.schema.json",
+  "title": "Offline word difficulty estimate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["method", "score", "ratedWords", "estimatedWords", "provisional", "contentHash"],
+  "properties": {
+    "method": { "const": "sombrero-rubert-v1" },
+    "score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "ratedWords": { "type": "integer", "minimum": 0, "maximum": 300 },
+    "estimatedWords": { "type": "integer", "minimum": 0, "maximum": 300 },
+    "provisional": { "type": "boolean" },
+    "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

@@ -7,6 +7,7 @@ export const EXPANSION_PACKS = [
   { id: "everyday", name: "На каждый день", words: 250, spy: 160 },
   { id: "think-a-little", name: "Есть над чем подумать", words: 200, spy: 200 },
   { id: "explain-harder", name: "Объясни посложнее", words: 250, spy: 100 },
+  { id: "insane", name: "Зубодробительный", words: 100, spy: 100 },
   { id: "people-activities", name: "Люди и занятия", words: 200, spy: 160 },
   { id: "animals-nature", name: "Животные и природа", words: 200, spy: 200 },
   { id: "food-kitchen", name: "Еда и кухня", words: 200, spy: 200 },

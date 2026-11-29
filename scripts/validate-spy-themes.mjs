@@ -8,7 +8,7 @@ const THEME_DIRECTORY = resolve(ROOT, "public", "games", "spy", "themes");
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FILE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
 const MANIFEST_KEYS = ["schemaVersion", "themes"];
-const ENTRY_KEYS = ["id", "file", "enabled", "sensitive"];
+const ENTRY_KEYS = ["id", "file", "enabled", "sensitive", "difficulty"];
 
 const errors = [];
 const manifest = await readJson("manifest.json");
@@ -26,8 +26,14 @@ try {
   const validator = await server.ssrLoadModule(
     "/src/games/spy/domain/theme/validateTheme.ts",
   );
+  const { isThemeDifficulty } = await server.ssrLoadModule(
+    "/src/shared/lib/themeDifficulty.ts",
+  );
 
   for (const entry of entries) {
+    if (entry.difficulty !== undefined && !isThemeDifficulty(entry.difficulty)) {
+      errors.push(`${entry.id}: invalid difficulty metadata`);
+    }
     const theme = await readJson(entry.file);
     if (theme === undefined) continue;
 

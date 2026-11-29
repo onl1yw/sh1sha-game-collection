@@ -1,9 +1,13 @@
+import { useState } from "react";
+import { sortByDifficulty, type ThemeDifficulty, type ThemeSortOrder } from "../../../../shared/lib/themeDifficulty";
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
 import { InteractiveCard } from "../../../../shared/ui/InteractiveCard";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { ThemeDifficultyBadge } from "../../../../shared/ui/ThemeDifficultyBadge";
+import { ThemeSortControl } from "../../../../shared/ui/ThemeSortControl";
 import { getThemeIcon } from "./themeIconRegistry";
 import styles from "./ThemeSelectionScreen.module.css";
 
@@ -12,6 +16,7 @@ export interface ThemeOption {
   name: string;
   description: string;
   sensitive?: boolean;
+  difficulty?: ThemeDifficulty;
 }
 
 export interface ThemeSelectionScreenProps {
@@ -33,13 +38,19 @@ export function ThemeSelectionScreen({
   onOpenSettings,
   onRetry,
 }: ThemeSelectionScreenProps) {
+  const [sortOrder, setSortOrder] = useState<ThemeSortOrder>("easy-first");
   return (
     <AppShell ariaLabel="Выбор темы">
       <ScreenHeader
         title="Выберите тему"
         backLabel="Все игры"
         onBack={onBack}
-        trailingAction={<SettingsButton onClick={onOpenSettings} />}
+        trailingAction={(
+          <div className={styles.actions}>
+            {themes.length > 0 ? <ThemeSortControl value={sortOrder} onChange={setSortOrder} /> : null}
+            <SettingsButton onClick={onOpenSettings} />
+          </div>
+        )}
       />
 
       {isLoading ? (
@@ -64,12 +75,13 @@ export function ThemeSelectionScreen({
       ) : null}
 
       <div className={styles.list} role="group" aria-label="Доступные темы">
-        {themes.map((theme) => (
+        {sortByDifficulty(themes, sortOrder).map((theme) => (
           <InteractiveCard
             key={theme.id}
             Icon={getThemeIcon(theme.id)}
             title={theme.name}
             description={theme.description}
+            meta={<ThemeDifficultyBadge difficulty={theme.difficulty} />}
             onClick={() => onChooseTheme(theme.id)}
           />
         ))}
