@@ -64,7 +64,7 @@ checked-in Alias catalog under the same PolyForm Noncommercial terms and is now
 maintained independently. No commercial word deck was copied. Enabled words
 are globally unique after trimming and Russian case normalization.
 
-Six separately selectable curated packs add 1,250 words for the three-stage
+Seven separately selectable curated packs add 1,450 words for the three-stage
 loop. See [Curated word packs](../word-packs.md) for the editorial method,
 difficulty limits, and source attribution.
 

@@ -48,7 +48,7 @@ The theme catalog lives in `public/games/spy/themes` and is controlled by its
 manifest. Its format is described in the
 [shared theme document](../theme-format.md).
 
-Six separately selectable curated packs add 970 objects in groups that support
+Seven separately selectable curated packs add 1,170 objects in groups that support
 both modes. See [Curated word packs](../word-packs.md) for their scope,
 editorial method, and source attribution.
 

@@ -40,7 +40,7 @@ interface HatTheme {
 }
 
 describe("Hat theme catalog", () => {
-  it("publishes six separate expansion packs without repeating catalog words", () => {
+  it("publishes separate expansion packs without repeating catalog words", () => {
     checkExpansionPacks("hat");
   });
 

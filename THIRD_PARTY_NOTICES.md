@@ -28,7 +28,13 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## Lucide React
+## Lucide React and Lab artwork
+
+Hat's catalog icon uses the Lucide Lab
+[`hat-top` SVG](https://github.com/lucide-icons/lucide/blob/44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975/lab/hat-top.svg),
+adapted as local Lucide icon nodes in `src/games/hat/HatIcon.ts`. The source is
+pinned to commit `44bfe3f3ba0ec3667e1d282aa639e9f1c9bfb975` and uses the same
+ISC license below. No additional icon package is bundled.
 
 ISC License
 

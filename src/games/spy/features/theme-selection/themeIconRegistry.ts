@@ -12,6 +12,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { WORD_PACK_ICONS } from "../../../../shared/ui/wordPackIcons";
+
 const THEME_ICONS: Readonly<Partial<Record<string, LucideIcon>>> = {
   minecraft: Pickaxe,
   disney: Castle,
@@ -25,5 +27,5 @@ const THEME_ICONS: Readonly<Partial<Record<string, LucideIcon>>> = {
 };
 
 export function getThemeIcon(themeId: string): LucideIcon {
-  return THEME_ICONS[themeId] ?? Shapes;
+  return WORD_PACK_ICONS[themeId] ?? THEME_ICONS[themeId] ?? Shapes;
 }
