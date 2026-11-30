@@ -70,6 +70,7 @@ export function setHostByLot(
   enabled: boolean,
 ): MafiaGameState {
   if (state.phase.kind !== "setup") return state;
+  if (enabled && state.roleSetup.aiHost) return state;
   const minimum = enabled ? MIN_MAFIA_PLAYERS + 1 : MIN_MAFIA_PLAYERS;
   const maximum = enabled ? MAX_MAFIA_PARTICIPANTS : MAX_MAFIA_PLAYERS;
   const players = resizePlayers(state.players, state.players.length, minimum, maximum);
@@ -80,6 +81,12 @@ export function setHostByLot(
       players.length,
     ),
   });
+}
+
+export function setAiHost(state: MafiaGameState, enabled: boolean): MafiaGameState {
+  if (state.phase.kind !== "setup") return state;
+  const next = enabled && state.roleSetup.hostByLot ? setHostByLot(state, false) : state;
+  return setupOnly(next, { roleSetup: { ...next.roleSetup, aiHost: enabled } });
 }
 
 export function setupOnly(

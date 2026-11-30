@@ -38,6 +38,7 @@ describe("Mafia draw presentation", () => {
     expect(container.textContent).toContain("В городе не осталось выживших");
     expect(narrationForState({
       ...createInitialGameState(),
+      roleSetup: { ...createInitialGameState().roleSetup, aiHost: true },
       phase: { kind: "results", winner: "draw" },
     })).toEqual({
       clipId: "result-draw",

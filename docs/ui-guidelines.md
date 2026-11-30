@@ -8,8 +8,8 @@ the secret card.
 
 ## Palette
 
-- main background: graphite `#17191C`;
-- surface: `#22252A`;
+- main background: dark graphite `#151617`;
+- surface: graphite `#202123`;
 - primary text: warm white `#F4F3EF`;
 - secondary text: `#A9ADB5`;
 - round and ordinary-object accent: signal yellow `#F2C94C`;

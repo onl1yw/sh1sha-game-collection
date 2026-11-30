@@ -49,6 +49,7 @@ export function useMafiaCommands({
       dispatch({ type: "set-unique-role", role, count: enabled ? 1 : 0 }),
     setLoverMode: (mode) => dispatch({ type: "set-lover-mode", mode }),
     setHostByLot: (enabled: boolean) => dispatch({ type: "set-host-by-lot", enabled }),
+    setAiHost: (enabled: boolean) => dispatch({ type: "set-ai-host", enabled }),
     setRevealRoles: (reveal: boolean) => dispatch({ type: "set-death-reveal", reveal }),
     startGame,
     revealRole: () => dispatch({ type: "reveal-role" }),

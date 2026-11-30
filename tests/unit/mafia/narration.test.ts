@@ -12,6 +12,7 @@ describe("Mafia narration", () => {
     };
     const firstStep = {
       ...initial,
+      roleSetup: { ...initial.roleSetup, aiHost: true },
       phase: {
         kind: "night-step" as const,
         nightNumber: 1,
@@ -37,7 +38,7 @@ describe("Mafia narration", () => {
     const initial = createInitialGameState();
     const state = {
       ...initial,
-      roleSetup: { ...initial.roleSetup, lover: 1 as const, loverMode: "block-vote" as const },
+      roleSetup: { ...initial.roleSetup, aiHost: true, lover: 1 as const, loverMode: "block-vote" as const },
       phase: {
         kind: "night-step" as const,
         nightNumber: 1,

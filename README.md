@@ -10,10 +10,11 @@ phone. No registration, server, or in-game advertising.
 
 The collection includes Spy, Mafia, Alias, and Hat. Spy provides classic and
 alternative-word modes, fair role assignment, session recovery, and an
-extensible theme catalog. Mafia is phone-hosted, supports editable role sets,
-pre-generated offline night narration, hidden-role dealing, night actions,
-voting, and multiple win conditions. Alias supports editable teams, mixed word
-themes, timed explanation rounds, reviewable scoring, and two victory modes.
+extensible theme catalog. Mafia supports a human-host reference by default and
+optional phone hosting, editable role sets, offline night narration, private
+role dealing, night actions, voting, and multiple win conditions. Alias supports
+editable teams, mixed word themes, timed explanation rounds, reviewable scoring,
+and two victory modes.
 Hat reuses one fixed word pool across description, gesture, and one-word stages
 with unlimited alternating team turns.
 

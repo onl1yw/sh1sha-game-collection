@@ -15,6 +15,7 @@ import {
   playerById,
 } from "./state/selectors";
 import { useMafiaGame } from "./state/useMafiaGame";
+import { HumanHostGuide } from "./HumanHostGuide";
 import { DawnScreen } from "../features/day/DawnScreen";
 import { DiscussionScreen } from "../features/day/DiscussionScreen";
 import { EliminationScreen } from "../features/day/EliminationScreen";
@@ -70,6 +71,7 @@ export function MafiaScreenRouter({
         loverMode={state.roleSetup.loverMode}
         maniac={state.roleSetup.maniac === 1}
         hostByLot={state.roleSetup.hostByLot}
+        aiHost={state.roleSetup.aiHost}
         revealRoles={state.roleSetup.deathReveal === "always"}
         {...(errorMessage ? { errorMessage } : {})}
         onPlayerCountChange={actions.setPlayerCount}
@@ -82,6 +84,7 @@ export function MafiaScreenRouter({
         onLoverModeChange={actions.setLoverMode}
         onManiacChange={(enabled) => actions.setRoleEnabled("maniac", enabled)}
         onHostByLotChange={actions.setHostByLot}
+        onAiHostChange={actions.setAiHost}
         onRevealRolesChange={actions.setRevealRoles}
         onBack={onExit}
         onOpenSettings={onOpenSettings}
@@ -107,6 +110,10 @@ export function MafiaScreenRouter({
         onOpenSettings={onOpenSettings}
       />
     );
+  }
+
+  if (phase.kind === "host-guide") {
+    return <HumanHostGuide state={state} onFinish={actions.returnToSetup} onOpenSettings={onOpenSettings} />;
   }
 
   if (phase.kind === "night-cover") {

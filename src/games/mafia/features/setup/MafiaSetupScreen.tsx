@@ -80,9 +80,11 @@ export function MafiaSetupScreen(props: MafiaSetupScreenProps) {
 
       <Card>
         <RulesSettings
+          aiHost={props.aiHost}
           hostByLot={props.hostByLot}
           revealRoles={props.revealRoles}
           onHostByLotChange={props.onHostByLotChange}
+          onAiHostChange={props.onAiHostChange}
           onRevealRolesChange={props.onRevealRolesChange}
         />
       </Card>

@@ -36,7 +36,7 @@ describe("MafiaGameProvider narration", () => {
     expect(narrator.cancel).toHaveBeenCalled();
   });
 
-  it("does not cancel merely because the current phase has no narration", () => {
+  it("keeps human-host setup silent even when narration is available", () => {
     const narrator = fakeNarrator(true);
     act(() => root.render(
       <MafiaGameProvider narrator={narrator} soundEnabled soundVolume={0.6}>
@@ -46,7 +46,7 @@ describe("MafiaGameProvider narration", () => {
 
     expect(container.textContent).toBe("available:audible");
     expect(narrator.speak).not.toHaveBeenCalled();
-    expect(narrator.cancel).not.toHaveBeenCalled();
+    expect(narrator.cancel).toHaveBeenCalledOnce();
   });
 
   it("treats zero volume as muted and cancels narration", () => {
@@ -66,6 +66,7 @@ describe("MafiaGameProvider narration", () => {
     const narrator = fakeNarrator(true);
     renderProvider(narrator, true);
     expect(container.textContent).toBe("available:audible");
+    narrator.cancel.mockClear();
 
     renderProvider(narrator, false);
     expect(container.textContent).toBe("available:inaudible");

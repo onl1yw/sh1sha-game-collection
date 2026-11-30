@@ -8,6 +8,7 @@ import type { MafiaGameState } from "./state/gameState";
 import { currentNightStep } from "./state/selectors";
 
 export function narrationForState(state: MafiaGameState): NarrationCue | null {
+  if (!state.roleSetup.aiHost) return null;
   const phase = state.phase;
   if (phase.kind === "night-step") {
     const step = currentNightStep(state);

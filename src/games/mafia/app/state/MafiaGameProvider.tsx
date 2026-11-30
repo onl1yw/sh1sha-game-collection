@@ -43,14 +43,14 @@ export function MafiaGameProvider({
     && narrator.available;
 
   useEffect(() => {
-    if (!narrationAudible) {
+    if (!state.roleSetup.aiHost || !narrationAudible) {
       narrator.cancel();
       return;
     }
     if (narrationClipId && narrationText) {
       narrator.speak({ clipId: narrationClipId, text: narrationText });
     }
-  }, [narrationAudible, narrationClipId, narrationText, narrator]);
+  }, [state.roleSetup.aiHost, narrationAudible, narrationClipId, narrationText, narrator]);
 
   useEffect(() => () => narrator.cancel(), [narrator]);
 
