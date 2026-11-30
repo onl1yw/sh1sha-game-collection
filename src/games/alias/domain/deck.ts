@@ -1,3 +1,4 @@
+import { shuffleItems } from "../../../shared/lib/shuffleItems";
 import type { AliasWord } from "./types";
 
 export interface AliasThemeWords {
@@ -19,20 +20,27 @@ export function createWordDeck(
       }))
     : []);
 
-  return shuffle(words, random);
+  return shuffleItems(words, random);
 }
 
 export function reshuffleWordDeck(
   deck: readonly AliasWord[],
   random: () => number = Math.random,
 ): AliasWord[] {
-  const next = shuffle(deck, random);
-  if (next.length > 1 && next[0]?.id === deck.at(-1)?.id) {
-    const first = next[0];
-    const second = next[1];
-    if (first && second) [next[0], next[1]] = [second, first];
-  }
-  return next;
+  return shuffleItems(deck, random, deck.at(-1), wordKey);
+}
+
+export function deckForNextRound(
+  deck: readonly AliasWord[],
+  cursor: number,
+  random: () => number = Math.random,
+): { deck: AliasWord[]; cursor: number } {
+  const current = wordAt(deck, cursor);
+  const nextCursor = deck.slice(cursor).some((word) => wordKey(word) !== wordKey(current)) ? cursor : 0;
+  return {
+    deck: [...deck.slice(0, nextCursor), ...shuffleItems(deck.slice(nextCursor), random, current, wordKey)],
+    cursor: nextCursor,
+  };
 }
 
 export function wordAt(deck: readonly AliasWord[], cursor: number): AliasWord {
@@ -41,16 +49,6 @@ export function wordAt(deck: readonly AliasWord[], cursor: number): AliasWord {
   return word;
 }
 
-function shuffle<T>(items: readonly T[], random: () => number): T[] {
-  const shuffled = [...items];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const target = Math.floor(random() * (index + 1));
-    const current = shuffled[index];
-    const replacement = shuffled[target];
-    if (current && replacement) {
-      shuffled[index] = replacement;
-      shuffled[target] = current;
-    }
-  }
-  return shuffled;
+function wordKey(word: AliasWord): string {
+  return word.text.trim().toLocaleLowerCase("ru").replace(/ё/g, "е");
 }

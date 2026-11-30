@@ -3,7 +3,7 @@ import type { Dispatch } from "react";
 import { AppShell } from "../../../shared/ui/AppShell";
 import { Card } from "../../../shared/ui/Card";
 import { ScreenHeader } from "../../../shared/ui/ScreenHeader";
-import { createWordDeck, reshuffleWordDeck } from "../domain/deck";
+import { createWordDeck, deckForNextRound, reshuffleWordDeck } from "../domain/deck";
 import { aliasSetupError } from "../domain/setup";
 import type { AliasTheme } from "../domain/theme";
 import type { AliasGameState, WordOutcome } from "../domain/types";
@@ -101,12 +101,16 @@ export function AliasScreenRouter(props: AliasScreenRouterProps) {
     );
   }
   if (props.state.phase === "review") {
+    const { session } = props.state;
     return (
       <RoundReviewScreen
         session={props.state.session}
         entries={props.state.entries}
         onToggle={(entryId) => props.dispatch({ type: "toggle-result", entryId })}
-        onConfirm={() => props.dispatch({ type: "confirm-review" })}
+        onConfirm={() => props.dispatch({
+          type: "confirm-review",
+          nextWords: deckForNextRound(session.deck, session.cursor),
+        })}
         onExit={props.onExit}
         onOpenSettings={props.onOpenSettings}
       />

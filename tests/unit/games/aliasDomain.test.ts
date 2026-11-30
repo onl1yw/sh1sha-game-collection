@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   createWordDeck,
+  deckForNextRound,
   reshuffleWordDeck,
   wordAt,
 } from "../../../src/games/alias/domain/deck";
@@ -51,6 +52,39 @@ describe("Alias domain", () => {
     const entries = [entry("correct", 1), entry("skipped", 2)];
     expect(roundScore(entries, false)).toBe(1);
     expect(roundScore(entries, true)).toBe(0);
+  });
+
+  it("mixes only the remaining words and postpones the unfinished card", () => {
+    const deck = ["a", "b", "c", "d"].map((id) => ({ id, text: id, themeId: "one" }));
+    const next = deckForNextRound(deck, 1, () => 0.99);
+    expect(next.cursor).toBe(1);
+    expect(next.deck[0]).toBe(deck[0]);
+    expect(next.deck[next.cursor]?.id).not.toBe("b");
+    expect(next.deck.slice(1).map((word) => word.id).sort()).toEqual(["b", "c", "d"]);
+    expect(deck.map((word) => word.id)).toEqual(["a", "b", "c", "d"]);
+  });
+
+  it("starts a fresh cycle if the unfinished word was last without losing it", () => {
+    const deck = ["a", "b", "c"].map((id) => ({ id, text: id, themeId: "one" }));
+    const next = deckForNextRound(deck, 2, () => 0.5);
+    expect(next.cursor).toBe(0);
+    expect(next.deck[0]?.id).not.toBe("c");
+    expect(next.deck.map((word) => word.id).sort()).toEqual(["a", "b", "c"]);
+    expect(deckForNextRound(deck.slice(0, 1), 0, () => 0)).toEqual({ deck: deck.slice(0, 1), cursor: 0 });
+  });
+
+  it("treats identical words from different selected packs as the same boundary word", () => {
+    const deck = [
+      { id: "fruit:0", text: "Банан", themeId: "fruit" },
+      { id: "drink:0", text: "Чай", themeId: "drink" },
+      { id: "flavor:0", text: " банан ", themeId: "flavor" },
+    ];
+    const next = deckForNextRound(deck, 0, () => 0.99);
+    expect(next.deck[next.cursor]?.text).toBe("Чай");
+    expect(next.deck.map((word) => word.id).sort()).toEqual(deck.map((word) => word.id).sort());
+    const boundary = deckForNextRound([deck[1]!, deck[0]!, deck[2]!], 1, () => 0.99);
+    expect(boundary.cursor).toBe(0);
+    expect(boundary.deck[0]?.text).toBe("Чай");
   });
 
   it("supports both score and rounds victory conditions", () => {

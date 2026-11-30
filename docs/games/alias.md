@@ -48,6 +48,15 @@ that team reaches the target or completes its configured rounds.
 When every word in the selected deck has been shown, the deck is reshuffled.
 The first word of the new cycle cannot repeat the final word of the old cycle.
 
+After a timed round, the unplayed remainder is shuffled before the next team
+receives it. The unfinished card stays in the deck but cannot be first when
+another word is available. If no different word remains in the cycle, a fresh
+full cycle starts with a different card. The exclusion also covers matching
+words from different selected packs. An unfinished card is not recorded as a
+skip and carries no penalty. Shuffling happens on review confirmation, after
+any accepted swipe has completed, so expiry during animation uses the final
+cursor. A one-word deck necessarily repeats its only card.
+
 ## Scoring
 
 Every enabled review item is worth `+1`. A disabled item is worth `0` when

@@ -1,3 +1,4 @@
+import { shuffleItems } from "../../../shared/lib/shuffleItems";
 import type { CorrectClaim, HatWord } from "./types";
 
 export interface HatThemeWords {
@@ -53,7 +54,7 @@ export function reviewedWordQueue(
   const returned = claims
     .filter((claim) => !claim.included)
     .map((claim) => claim.wordId);
-  return shuffleWordIds([...queueWordIds, ...returned], random);
+  return shuffleItems([...queueWordIds, ...returned], random, queueWordIds[0]);
 }
 
 export function isWordIdPermutation(
@@ -89,20 +90,6 @@ function uniqueCandidates(
     });
   }
   return words;
-}
-
-function shuffleItems<T>(items: readonly T[], random: () => number): T[] {
-  const shuffled = [...items];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const target = Math.floor(normalizeRandom(random()) * (index + 1));
-    const current = shuffled[index];
-    const replacement = shuffled[target];
-    if (current !== undefined && replacement !== undefined) {
-      shuffled[index] = replacement;
-      shuffled[target] = current;
-    }
-  }
-  return shuffled;
 }
 
 function normalizeRandom(value: number): number {

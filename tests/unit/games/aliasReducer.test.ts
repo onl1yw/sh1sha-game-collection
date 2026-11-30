@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { aliasGameReducer } from "../../../src/games/alias/app/state/gameReducer";
+import { deckForNextRound } from "../../../src/games/alias/domain/deck";
 import { createInitialSetup } from "../../../src/games/alias/domain/setup";
 import type { AliasGameState, AliasWord } from "../../../src/games/alias/domain/types";
 
@@ -50,7 +51,7 @@ describe("Alias reducer", () => {
     state = aliasGameReducer(state, { type: "finish-round" });
     if (state.phase !== "review") throw new Error("Expected review");
     state = aliasGameReducer(state, { type: "toggle-result", entryId: state.entries[0]?.id ?? "" });
-    state = aliasGameReducer(state, { type: "confirm-review" });
+    state = confirmReview(state);
     expect(state.phase).toBe("results");
     if (state.phase === "results") expect(state.session.scores["team-1"]).toBe(1);
   });
@@ -89,5 +90,13 @@ function playOneCorrectRound(state: AliasGameState): AliasGameState {
   state = aliasGameReducer(state, { type: "start-round" });
   state = aliasGameReducer(state, { type: "record-word", outcome: "correct" });
   state = aliasGameReducer(state, { type: "finish-round" });
-  return aliasGameReducer(state, { type: "confirm-review" });
+  return confirmReview(state);
+}
+
+function confirmReview(state: AliasGameState): AliasGameState {
+  if (state.phase !== "review") throw new Error("Expected review");
+  return aliasGameReducer(state, {
+    type: "confirm-review",
+    nextWords: deckForNextRound(state.session.deck, state.session.cursor, () => 0.99),
+  });
 }

@@ -38,6 +38,11 @@ Every turn ends with a review of claimed answers. Disabled claims return to the
 pool and award no point. If the final claim is disabled while time remains, the
 same team resumes the same turn for the saved remainder.
 
+The unresolved pool is shuffled after review. The card left unfinished at
+timeout cannot be first for the next team if another unresolved word exists,
+including rejected claims returned during review. A single remaining word
+must stay in play; it is never discarded or scored automatically.
+
 When a reviewed pool is empty before the timer expires, the team chooses:
 
 - continue the next stage immediately with only the remaining time; or
