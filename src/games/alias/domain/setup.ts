@@ -15,11 +15,10 @@ export function createTeam(index: number): AliasTeam {
   return { id: `team-${index + 1}`, name: `Команда ${index + 1}` };
 }
 
-export function createInitialSetup(themeIds: readonly string[]): AliasSetup {
-  const preferredTheme = themeIds.includes("cinema") ? "cinema" : themeIds[0];
+export function createInitialSetup(): AliasSetup {
   return {
     teams: [createTeam(0), createTeam(1)],
-    selectedThemeIds: preferredTheme ? [preferredTheme] : [],
+    selectedThemeIds: [],
     durationSeconds: 60,
     penalizeSkips: false,
     winCondition: { type: "points", target: 30 },

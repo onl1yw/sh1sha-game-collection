@@ -171,7 +171,8 @@ describe("Hat reducer", () => {
 
 function baseSetup(): HatSetup {
   return {
-    ...createInitialHatSetup(["cinema"]),
+    ...createInitialHatSetup(),
+    selectedThemeIds: ["cinema"],
     wordCount: words.length,
     durationSeconds: 10,
   };

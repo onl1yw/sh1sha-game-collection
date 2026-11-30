@@ -15,7 +15,8 @@ describe("Alias reducer", () => {
     let state: AliasGameState = {
       phase: "setup",
       setup: {
-        ...createInitialSetup(["cinema"]),
+        ...createInitialSetup(),
+        selectedThemeIds: ["cinema"],
         winCondition: { type: "rounds", roundsPerTeam: 1 },
       },
     };
@@ -36,7 +37,8 @@ describe("Alias reducer", () => {
     let state: AliasGameState = {
       phase: "setup",
       setup: {
-        ...createInitialSetup(["cinema"]),
+        ...createInitialSetup(),
+        selectedThemeIds: ["cinema"],
         teams: [{ id: "team-1", name: "Одна команда" }],
         penalizeSkips: true,
         winCondition: { type: "points", target: 1 },
@@ -58,7 +60,7 @@ describe("Alias reducer", () => {
     let state: AliasGameState = {
       phase: "round",
       session: {
-        setup: createInitialSetup(["cinema"]),
+        setup: { ...createInitialSetup(), selectedThemeIds: ["cinema"] },
         deck: [deck[0] as AliasWord],
         cursor: 0,
         scores: { "team-1": 0, "team-2": 0 },

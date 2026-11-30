@@ -92,6 +92,9 @@ only display metadata (`id`, `name`, `description`, optional `difficulty`),
 selected IDs, a hint, and an `onToggle` callback. It owns sorting, accessible
 switch labels, badges, and list layout. Games still own pack loading, filtering,
 selection state, and validation. Spy keeps its single-choice screen.
+New Alias and Hat setups start with no packs selected; loading the catalog does
+not select any packs. Starting a game requires an explicit pack choice. Replaying
+an existing game keeps the player's previous choices.
 
 `getWordPackIcon` in `shared/ui/wordPackIcons` supplies the same Lucide icon for
 a pack ID across all three games and falls back to `Shapes` for unknown IDs.

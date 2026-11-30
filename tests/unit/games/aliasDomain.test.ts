@@ -10,6 +10,13 @@ import { createInitialSetup, setupIsValid } from "../../../src/games/alias/domai
 import type { AliasSession, RoundWord } from "../../../src/games/alias/domain/types";
 
 describe("Alias domain", () => {
+  it("requires a player to choose a theme before starting", () => {
+    const setup = createInitialSetup();
+    expect(setup.selectedThemeIds).toEqual([]);
+    expect(setupIsValid(setup)).toBe(false);
+    expect(setupIsValid({ ...setup, selectedThemeIds: ["cinema"] })).toBe(true);
+  });
+
   it("builds a deterministic deck from every selected theme", () => {
     const deck = createWordDeck([
       { id: "one", words: ["A", "B"] },
@@ -34,7 +41,7 @@ describe("Alias domain", () => {
   });
 
   it("validates teams and scores skipped words according to the setting", () => {
-    const setup = createInitialSetup(["cinema"]);
+    const setup = { ...createInitialSetup(), selectedThemeIds: ["cinema"] };
     expect(setupIsValid(setup)).toBe(true);
     expect(setupIsValid({
       ...setup,
@@ -72,7 +79,7 @@ function session(
   winCondition: AliasSession["setup"]["winCondition"],
   scores: Record<string, number>,
 ): AliasSession {
-  const setup = createInitialSetup(["cinema"]);
+  const setup = { ...createInitialSetup(), selectedThemeIds: ["cinema"] };
   return {
     setup: { ...setup, winCondition },
     scores,

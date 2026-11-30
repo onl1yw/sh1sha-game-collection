@@ -13,10 +13,10 @@ export function createHatTeam(index: number): HatTeam {
   return { id: `team-${index + 1}`, name: `Команда ${index + 1}` };
 }
 
-export function createInitialHatSetup(themeIds: readonly string[]): HatSetup {
+export function createInitialHatSetup(): HatSetup {
   return {
     teams: [createHatTeam(0), createHatTeam(1)],
-    selectedThemeIds: [...new Set(themeIds.filter(Boolean))],
+    selectedThemeIds: [],
     wordCount: 30,
     durationSeconds: 60,
   };

@@ -21,17 +21,13 @@ export default function AliasGame({
   }>({ status: "loading", themes: [], errors: [] });
   const [state, dispatch] = useReducer(
     aliasGameReducer,
-    { phase: "setup", setup: createInitialSetup([]) },
+    { phase: "setup", setup: createInitialSetup() },
   );
 
   useEffect(() => {
     const controller = new AbortController();
     void repository.loadThemes(controller.signal).then((result) => {
       setCatalog({ status: "ready", themes: result.themes, errors: result.errors });
-      dispatch({
-        type: "reset-setup",
-        setup: createInitialSetup(result.themes.map((theme) => theme.id)),
-      });
     });
     return () => controller.abort();
   }, [repository]);

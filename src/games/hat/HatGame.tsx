@@ -21,7 +21,7 @@ export default function HatGame({
   }>({ status: "loading", themes: [], errors: [] });
   const [state, dispatch] = useReducer(
     hatGameReducer,
-    { phase: "setup", setup: createInitialHatSetup([]) },
+    { phase: "setup", setup: createInitialHatSetup() },
   );
 
   useEffect(() => {
@@ -29,12 +29,6 @@ export default function HatGame({
     void repository.loadThemes(controller.signal).then((result) => {
       if (controller.signal.aborted) return;
       setCatalog({ status: "ready", themes: result.themes, errors: result.errors });
-      dispatch({
-        type: "reset-setup",
-        setup: createInitialHatSetup(result.themes
-          .filter((theme) => !theme.sensitive)
-          .map((theme) => theme.id)),
-      });
     });
     return () => controller.abort();
   }, [repository]);
