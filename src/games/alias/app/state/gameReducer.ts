@@ -50,7 +50,7 @@ export function aliasGameReducer(
     };
   }
   if (action.type === "confirm-review" && state.phase === "review") {
-    return confirmReview(state.session, state.entries);
+    return confirmReview(state.session, state.entries, action.nextWords);
   }
   return state;
 }
@@ -107,6 +107,7 @@ function createSession(setup: AliasSetup, deck: AliasSession["deck"]): AliasSess
 function confirmReview(
   session: AliasSession,
   entries: Extract<AliasGameState, { phase: "review" }>["entries"],
+  nextWords: Pick<AliasSession, "deck" | "cursor">,
 ): AliasGameState {
   const team = session.setup.teams[session.activeTeamIndex];
   if (!team) return { phase: "results", session };
@@ -127,6 +128,7 @@ function confirmReview(
     phase: "ready",
     session: {
       ...updated,
+      ...nextWords,
       activeTeamIndex: (updated.activeTeamIndex + 1) % updated.setup.teams.length,
       roundNumber: updated.roundNumber + 1,
     },

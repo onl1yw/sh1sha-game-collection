@@ -93,6 +93,18 @@ describe("Hat domain", () => {
     expect(expectedFinalHatScore(session)).toBe(15);
     expect(finalHatScoreIsComplete(session)).toBe(true);
   });
+
+  it("does not hand the unfinished word straight to the next team", () => {
+    const next = reviewedWordQueue(["unfinished", "other"], [
+      { wordId: "returned", included: false },
+      { wordId: "scored", included: true },
+    ], () => 0.99);
+    expect(next[0]).not.toBe("unfinished");
+    expect([...next].sort()).toEqual(["other", "returned", "unfinished"]);
+    expect(reviewedWordQueue(["last"], [], () => 0.99)).toEqual(["last"]);
+    expect(reviewedWordQueue(["last"], [{ wordId: "returned", included: false }], () => 0.99))
+      .toEqual(["returned", "last"]);
+  });
 });
 
 function scoringSession(): HatSession {

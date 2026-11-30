@@ -1,4 +1,4 @@
-import type { AliasSetup, AliasTeam, AliasWord, WinCondition, WordOutcome } from "../../domain/types";
+import type { AliasSession, AliasSetup, AliasTeam, AliasWord, WinCondition, WordOutcome } from "../../domain/types";
 
 export type AliasGameAction =
   | { type: "replace-teams"; teams: AliasTeam[] }
@@ -12,6 +12,6 @@ export type AliasGameAction =
   | { type: "record-word"; outcome: WordOutcome; nextDeck?: AliasWord[] }
   | { type: "finish-round" }
   | { type: "toggle-result"; entryId: string }
-  | { type: "confirm-review" }
+  | { type: "confirm-review"; nextWords: Pick<AliasSession, "deck" | "cursor"> }
   | { type: "play-again" }
   | { type: "reset-setup"; setup: AliasSetup };

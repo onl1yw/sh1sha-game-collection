@@ -118,6 +118,23 @@ different contracts from these strict flat catalogs.
 
 ### Small helpers
 
+`shuffleItems(items, random = Math.random, avoidFirst?, keyForItem?)` returns a new Fisher–Yates
+permutation, preserving all values and object references. If `avoidFirst` is
+supplied, the first item's key differs by strict equality whenever an alternative
+exists. The default key is the item itself; Alias supplies normalized word text
+to also exclude duplicate words from different packs. Empty, single-item, and
+all-identical pools remain valid. Inject a
+unit-interval random source for deterministic tests; out-of-range/non-finite
+values are bounded safely. Games decide when a new queue is needed and own
+their deck cursor, review decisions, scoring, and stage transitions.
+
+[Source](../src/shared/lib/shuffleItems.ts) ·
+[Tests](../tests/unit/shuffleItems.test.ts) ·
+[Alias usage](../src/games/alias/domain/deck.ts) ·
+[Hat usage](../src/games/hat/domain/pool.ts).
+For example, `shuffleItems(remainingIds, Math.random, unfinishedId)` prepares a
+queue without handing the unfinished card straight to the next team.
+
 | Module | Contract |
 | --- | --- |
 | [formatDuration](../src/shared/lib/formatDuration.ts) | Milliseconds to `M:SS`, rounding seconds up. |
