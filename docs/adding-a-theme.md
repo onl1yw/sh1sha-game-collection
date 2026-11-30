@@ -68,6 +68,9 @@ Optional `difficulty` metadata can be generated with the
 [offline difficulty audit](./word-difficulty.md). Unrated packs are allowed.
 When editing a previously rated theme, refresh its score or remove its stale
 `difficulty` metadata; validation checks the content hash and scoring evidence.
+An approved display-level exception must be recorded with its rationale in
+`scripts/word-difficulty/editorial.json`; never replace the numerical audit score
+to force a badge. The generator writes the separate `editorialLevel` field.
 
 Do not add drafts to `public`. You may keep unfinished local packs in the
 ignored `.local-themes/` directory.

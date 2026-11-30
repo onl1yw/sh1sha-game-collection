@@ -1,10 +1,10 @@
 # Word pack difficulty
 
-All 60 catalogs in Alias, Hat, and Spy have offline difficulty estimates.
-The November 29, 2026 audit covers 2,250 distinct normalized entries: 1,003
-matched published gameplay ratings and 1,247 use a pretrained RuBERT estimate.
+All 63 catalogs in Alias, Hat, and Spy have offline difficulty estimates.
+The November 30, 2026 snapshot covers 2,337 distinct normalized entries: 1,003
+matched published gameplay ratings and 1,334 use a pretrained RuBERT estimate.
 The original vocabulary and Spy groups are preserved; the separately added
-`insane` pack contributes 100 new words to each game.
+`insane` pack contributes 100 new words to each game, and `slang` adds 87.
 
 ## Sources and method
 
@@ -39,7 +39,8 @@ Local BERT config replaces the redundant base-weight download; all trained
 weights are loaded strictly from the pinned checkpoint. Token IDs matched
 the upstream tokenizer for all 2,150 entries; checked predictions matched
 the reference implementation within 0.0001 E in the initial audit. The same
-pipeline scored the 100 new words; no entry in either batch was truncated.
+pipeline scored the 100 insane words and later 87 slang entries; no entry in
+these batches was truncated.
 
 ## Labels and limitations
 
@@ -53,8 +54,14 @@ cutoffs are our display convention, not labels supplied by the dataset:
 | Above 50 and below 60 | Сложная |
 | 60 or more | Безумие |
 
-Sorting uses the score, so packs sharing a badge can still have a meaningful
-order. Ties preserve catalog order. Unrated future packs appear last in either
+An optional `editorialLevel` (1–4) overrides only the visible badge and its
+sorting group. The audited `score`, word-level evidence, and counts remain
+unchanged. Decisions and rationales live in `scripts/word-difficulty/editorial.json`;
+the aggregate generator retains them, and catalog validation checks them.
+
+Sorting uses the displayed level first and the audit score within each level,
+so packs sharing a badge still have a meaningful order. Ties preserve catalog
+order. Unrated future packs appear last in either
 direction. The compact icon control offers “Сначала сложнее” and “Сначала
 легче”. Sorting is local to the mounted selector and never changes selections
 or theme files. Badge bars use green, yellow, and red for the first three
@@ -78,6 +85,15 @@ deduction/alternative-word mechanics. Badges describe the words themselves;
 no win probability is implied.
 
 ## Findings from the current audit
+
+The approved **На сленге** pack has 87 entries with a model-only mean of 55.2 E
+(the score-derived label would be hard). Its owner-approved editorial label is
+easy. This is a product decision for a slang-familiar audience, not a revised
+model prediction or an empirical gameplay finding. All 87 model outputs are
+retained; 83 entries lack a corpus-frequency feature. Published matches for
+`аура` and `база` do not distinguish their slang meanings from ordinary noun
+senses, so these homographs are explicitly excluded from ratings-first matching
+in `editorial.json`. The extra run is recorded in `data/slang-audit.json`.
 
 | Pack | Alias / Hat mean E | Spy mean E |
 | --- | ---: | ---: |
@@ -140,6 +156,8 @@ that output directory's `source/` first; published ratings can change.
 
 Reports: `output/word-difficulty/pack-report.csv`, `word-scores.csv`, and
 `pack-report.json`. Source/provenance notes remain outside the game interface.
+Pack reports include both the displayed `level` and the score-derived
+`scoreLevel`, so an editorial label never masquerades as a model result.
 
 `npm run validate:themes` checks every supplied aggregate against the evidence,
 counts, and SHA-256 of its actual theme file. After editing vocabulary, refresh

@@ -142,6 +142,18 @@ queue without handing the unfinished card straight to the next team.
 | [wordPackIcons](../src/shared/ui/wordPackIcons.ts) | `getWordPackIcon(id)` returns a shared Lucide icon, falling back to `Shapes`. |
 | [colorTheme](../src/shared/ui/colorTheme.ts) | The shared `ColorTheme = "dark" \| "light"` type. |
 
+`ThemeDifficulty` accepts optional `editorialLevel: 1 | 2 | 3 | 4` alongside
+the unchanged audit `score`. `difficultyLevel(score, editorialLevel?)` uses
+the explicit level when provided, otherwise the documented score cutoffs.
+`sortByDifficulty(themes, order)` sorts by visible level, then audit score;
+ties are stable, unrated packs stay last, and the input is not mutated.
+`ThemeDifficultyBadge` uses the same rule for its label, accessible name,
+color, and bars/skull. Example: `difficultyLevel(55.2, 1)` yields easy while
+`difficultyLevel(55.2)` yields hard. This is used by all three slang selectors.
+See [metadata tests](../tests/unit/themeDifficulty.test.ts),
+[UI tests](../tests/unit/themeDifficultyUi.test.tsx), and
+[auditing rules](word-difficulty.md). Editorial reasons stay in source docs.
+
 ## Usage examples
 
 ### Explain why a game cannot start

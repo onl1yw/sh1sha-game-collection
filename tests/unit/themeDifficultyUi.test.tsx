@@ -33,6 +33,17 @@ const themes: AliasTheme[] = [
 ];
 
 describe("word pack difficulty controls", () => {
+  it("shows the editorial easy badge with one green-level bar and no audit annotation", () => {
+    act(() => root.render(<ThemeDifficultyBadge
+      difficulty={{ ...evidence, score: 55.2, editorialLevel: 1 }}
+    />));
+    const badge = container.querySelector('[data-level="1"]');
+    expect(badge?.getAttribute("aria-label")).toBe("Сложность слов: лёгкая");
+    expect(badge?.textContent).toBe("Лёгкая");
+    expect(badge?.querySelectorAll('[data-filled="true"]')).toHaveLength(1);
+    expect(container.textContent).not.toMatch(/55|предварительн|редактор/);
+  });
+
   it("sorts without changing selected packs", () => {
     const toggle = vi.fn();
     act(() => root.render(<WordPackSelector

@@ -1,0 +1,18 @@
+{
+  "model": "nzinov/thehat-word-difficulty",
+  "revision": "9d82fc729f1aff64475e12c4921d0e577868d05e",
+  "checkpointSha256": "fc3b038cecf911749fdaa23c068968b0e28f0f3d1693cc07123ce2544e33e380",
+  "device": "mps",
+  "torch": "2.15.0",
+  "wordCount": 87,
+  "scoredOn": "2026-11-30",
+  "inputSha256": "961377311c1cf1aec42adbd2c522c83d16b1ddf1e4d3ca8dbee50e7aef8bce5f",
+  "modelMean": 55.2,
+  "missingFrequency": 83,
+  "truncatedWords": 0,
+  "notes": [
+    "The 87 approved words include verbs and recent slang outside the documented noun scope.",
+    "Display difficulty is editorially easy. The model-only word scores and mean remain unchanged.",
+    "Aura and baza gameplay homographs are excluded because their published ratings do not distinguish the slang senses."
+  ]
+}

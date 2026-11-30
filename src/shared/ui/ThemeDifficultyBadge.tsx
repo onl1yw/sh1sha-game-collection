@@ -4,7 +4,7 @@ import styles from "./ThemeDifficultyBadge.module.css";
 
 export function ThemeDifficultyBadge({ difficulty }: { difficulty: ThemeDifficulty | undefined }) {
   if (!difficulty) return <span className={styles.badge}>Пока без оценки</span>;
-  const { label, level } = difficultyLevel(difficulty.score);
+  const { label, level } = difficultyLevel(difficulty.score, difficulty.editorialLevel);
   const accessibleLabel = `Сложность слов: ${label.toLocaleLowerCase("ru")}`;
   return (
     <span className={styles.badge} data-level={level} aria-label={accessibleLabel}>

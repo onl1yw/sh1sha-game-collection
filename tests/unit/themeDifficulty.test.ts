@@ -25,6 +25,8 @@ describe("catalog difficulty metadata", () => {
     { ratedWords: 0, estimatedWords: 0 }, { ratedWords: 301 }, { ratedWords: 1.2 },
     { estimatedWords: -1 }, { contentHash: "old" }, { provisional: "yes" },
     { method: "unknown" }, { unexpected: true },
+    { editorialLevel: 0 }, { editorialLevel: 5 }, { editorialLevel: 1.5 },
+    { editorialLevel: "1" }, { editorialLevel: null },
   ])("rejects unusable evidence metadata: %j", (patch) => {
     expect(isThemeDifficulty({ ...difficulty, ...patch })).toBe(false);
   });
@@ -32,6 +34,14 @@ describe("catalog difficulty metadata", () => {
   it("does not accept incomplete metadata", () => {
     expect(isThemeDifficulty({ score: 45 })).toBe(false);
     expect(isThemeDifficulty(difficulty)).toBe(true);
+  });
+
+  it("allows a separate editorial label without changing the audit score", () => {
+    const slang = { ...difficulty, score: 55.2, editorialLevel: 1 as const };
+    expect(isThemeDifficulty(slang)).toBe(true);
+    expect(difficultyLevel(slang.score, slang.editorialLevel)).toEqual({ label: "Лёгкая", level: 1 });
+    expect(difficultyLevel(slang.score)).toEqual({ label: "Сложная", level: 3 });
+    expect(slang.score).toBe(55.2);
   });
 
   it.each([
@@ -61,5 +71,16 @@ describe("theme difficulty ordering", () => {
     const sorted = sortByDifficulty(themes, "hard-first");
     expect(themes.map((theme) => theme.id)).toEqual(["unknown", "hard", "easy", "tied"]);
     expect(sorted).not.toBe(themes);
+  });
+
+  it("sorts by the visible level before the unchanged audit score", () => {
+    const withEditorial = [...themes,
+      { id: "medium", difficulty: { ...difficulty, score: 49 } },
+      { id: "slang", difficulty: { ...difficulty, score: 55.2, editorialLevel: 1 as const } },
+    ];
+    expect(sortByDifficulty(withEditorial, "easy-first").map((theme) => theme.id))
+      .toEqual(["easy", "tied", "slang", "medium", "hard", "unknown"]);
+    expect(sortByDifficulty(withEditorial, "hard-first").map((theme) => theme.id))
+      .toEqual(["hard", "medium", "slang", "easy", "tied", "unknown"]);
   });
 });
