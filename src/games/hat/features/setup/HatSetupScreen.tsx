@@ -1,10 +1,9 @@
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
-import { NumberStepper } from "../../../../shared/ui/NumberStepper";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
-import { TeamNamesFieldset } from "../../../../shared/ui/TeamNamesFieldset";
+import { TeamSetupFields } from "../../../../shared/ui/TeamSetupFields";
 import { WordPackSelector } from "../../../../shared/ui/WordPackSelector";
 import { createHatTeam, HAT_LIMITS } from "../../domain/setup";
 import type { HatTheme } from "../../domain/theme";
@@ -30,11 +29,6 @@ export interface HatSetupScreenProps {
 }
 
 export function HatSetupScreen(props: HatSetupScreenProps) {
-  const changeTeamCount = (count: number) => {
-    const teams = props.setup.teams.slice(0, count);
-    while (teams.length < count) teams.push(createHatTeam(teams.length));
-    props.onTeamsChange(teams);
-  };
   const validationMessage = setupError(
     props.setup,
     props.availableWordCount,
@@ -54,21 +48,14 @@ export function HatSetupScreen(props: HatSetupScreenProps) {
         onBack={props.onBack}
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
-      <Card>
-        <NumberStepper
-          label="Команд"
-          value={props.setup.teams.length}
-          min={HAT_LIMITS.minTeams}
-          max={HAT_LIMITS.maxTeams}
-          onChange={changeTeamCount}
-        />
-      </Card>
-      <Card>
-        <TeamNamesFieldset
-          teams={props.setup.teams}
-          onRename={props.onTeamRename}
-        />
-      </Card>
+      <TeamSetupFields
+        teams={props.setup.teams}
+        min={HAT_LIMITS.minTeams}
+        max={HAT_LIMITS.maxTeams}
+        createTeam={createHatTeam}
+        onTeamsChange={props.onTeamsChange}
+        onRename={props.onTeamRename}
+      />
       <Card>
         <WordPackSelector
           themes={props.themes}

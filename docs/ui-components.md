@@ -3,6 +3,9 @@
 Shared interface elements live in `src/shared/ui`. Feature screens compose
 these elements and define layout only. They should not redraw custom buttons,
 cards, or switches when an existing contract already fits the need.
+For a complete source index, hooks, adapters, and usage examples, start with the
+[shared-module catalog](shared-modules.md). New shared controls must be added to
+that catalog in the same PR; keep both documents current when contracts change.
 
 ## Tokens
 
@@ -163,6 +166,22 @@ An accessible preset grid with a compact custom `NumberField` in its final
 slot. Use it when a bounded number has three common values plus direct entry,
 such as turn duration or word-pool size. The shared grid keeps preset and custom
 controls exactly aligned across games.
+
+## DurationField
+
+A complete duration setting: clock icon, heading, 15/30/60-second presets, and
+custom input. Takes `label`, `customLabel`, `value`, `min`, `max`, and `onChange`;
+all numeric values are seconds. Games provide wording and bounds. It composes
+`PresetNumberField` and preserves its keyboard, selection, and range behavior.
+Alias and Hat use it in their rules sections.
+
+## TeamSetupFields
+
+The shared count-and-name editor used by Alias and Hat. It composes a
+`NumberStepper` and `TeamNamesFieldset` in two `Card` surfaces. Takes `teams`,
+`min`, `max`, `createTeam(index)`, `onTeamsChange`, and `onRename`. It preserves
+existing names, IDs, and extra team fields when resizing. The game owns state,
+validation, bounds, and new-team data. Do not wrap it in another card.
 
 ## TeamNamesFieldset
 

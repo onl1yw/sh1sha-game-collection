@@ -11,6 +11,8 @@ fixes, new games, new themes, and improvements to shared components.
   large implementation begins.
 - Read the [guide to adding a game](docs/adding-a-game.md) or the
   [guide to adding a theme](docs/adding-a-theme.md).
+- Check the [shared-module catalog](docs/shared-modules.md) before implementing
+  UI, hooks, helpers, or loaders. It links reusable contracts and examples.
 - First-time contributors can follow the
   [end-to-end walkthrough](docs/first-contribution.md).
 - Discussions and code must follow the [Code of Conduct](CODE_OF_CONDUCT.md).
@@ -53,6 +55,11 @@ without understanding what it changes.
 - Add or update tests for rules, state, persistence, and fixed regressions.
 - Update documentation whenever a public contract, data format, or contribution
   workflow changes.
+- Document every new shared component, hook, helper, or adapter in
+  `docs/shared-modules.md` in the same PR. Include its purpose, public inputs
+  and callbacks, defaults and units, state ownership, source/test links, and a
+  usage example. Update those descriptions when the public contract changes;
+  remove stale entries after a rename or deletion.
 - Do not add secrets, personal data, generated build artifacts, or unnecessary
   dependencies.
 

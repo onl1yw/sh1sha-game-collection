@@ -34,7 +34,10 @@ src/games/mafia/     self-contained Mafia module
 src/games/alias/     self-contained Alias module
 src/games/hat/       self-contained Hat module
 src/app/             shell, settings, and game registry
-src/shared/ui/       reusable UI primitives
+src/shared/ui/       reusable controls and setup components
+src/shared/hooks/    catalog loading, timers, and interaction lifecycle
+src/shared/lib/      pure formatting and metadata helpers
+src/shared/infrastructure/ shared HTTP and catalog adapters
 public/games/spy/    Spy theme catalogs in JSON
 public/games/alias/  Alias word catalogs in JSON
 public/games/hat/    Hat word catalogs in JSON
@@ -42,6 +45,23 @@ public/games/hat/    Hat word catalogs in JSON
 
 Adding a game means adding its own directory; the central router and menu do not
 need to change. The selected game is loaded lazily in a separate chunk.
+
+## Reusable building blocks
+
+Before adding controls or copying code from a game, check the
+[shared-module catalog](docs/shared-modules.md). It lists available modules,
+their inputs and ownership boundaries, examples, source files, and tests.
+The [`src/shared` guide](src/shared/README.md) explains the folder structure;
+the [UI reference](docs/ui-components.md) covers visual and accessibility behavior.
+
+Alias and Hat share team setup, duration controls, pack selection, swipe cards,
+countdowns, and flat-catalog loading. Spy also uses shared HTTP transport and
+pack presentation helpers. Import shared modules directly; they do not need a
+game descriptor or registry entry.
+
+Every new shared component, hook, helper, or adapter must be described in the
+catalog in the same pull request. Keep the documentation current when its
+public contract changes.
 
 ## Getting started
 
@@ -93,6 +113,7 @@ creates a real module only when a contributor runs it.
 - [Word pack difficulty](docs/word-difficulty.md)
 - [Your first contribution](docs/first-contribution.md)
 - [Architecture](docs/architecture.md)
+- [Shared-module catalog and examples](docs/shared-modules.md)
 - [UI components](docs/ui-components.md)
 - [Spy theme format](docs/theme-format.md)
 - [UI guidelines](docs/ui-guidelines.md)

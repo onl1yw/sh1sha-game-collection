@@ -1,3 +1,4 @@
+import { HttpJsonClient } from "../../../../shared/infrastructure/HttpJsonClient";
 import type {
   CatalogTheme,
   ThemeCatalogResult,
@@ -13,27 +14,23 @@ import { isThemeDifficulty } from "../../../../shared/lib/themeDifficulty";
 
 type Fetcher = typeof fetch;
 
-interface JsonResult {
-  data?: unknown;
-  error?: ThemeLoadError;
-}
-
 const ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const FILE_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*\.json$/;
 const MANIFEST_KEYS = ["schemaVersion", "themes"];
 const MANIFEST_ENTRY_KEYS = ["id", "file", "enabled", "sensitive", "difficulty"];
 
 export class HttpThemeRepository implements ThemeRepository {
+  private readonly json: HttpJsonClient;
+
   public constructor(
-    private readonly baseUrl = "./games/spy/themes",
-    private readonly fetcher: Fetcher = globalThis.fetch.bind(globalThis),
-  ) {}
+    baseUrl = "./games/spy/themes",
+    fetcher: Fetcher = globalThis.fetch.bind(globalThis),
+  ) {
+    this.json = new HttpJsonClient(baseUrl, fetcher);
+  }
 
   public async loadThemes(signal?: AbortSignal): Promise<ThemeCatalogResult> {
-    const manifestResult = await this.fetchJson(
-      this.pathFor("manifest.json"),
-      signal,
-    );
+    const manifestResult = await this.json.read("manifest.json", signal);
     if (manifestResult.error) {
       return { themes: [], errors: [manifestResult.error] };
     }
@@ -63,7 +60,7 @@ export class HttpThemeRepository implements ThemeRepository {
     entry: ThemeManifestEntry,
     signal?: AbortSignal,
   ): Promise<{ theme?: CatalogTheme; errors: ThemeLoadError[] }> {
-    const jsonResult = await this.fetchJson(this.pathFor(entry.file), signal);
+    const jsonResult = await this.json.read(entry.file, signal);
     if (jsonResult.error) {
       return { errors: [{ ...jsonResult.error, themeId: entry.id }] };
     }
@@ -102,42 +99,6 @@ export class HttpThemeRepository implements ThemeRepository {
       },
       errors: [],
     };
-  }
-
-  private async fetchJson(
-    url: string,
-    signal?: AbortSignal,
-  ): Promise<JsonResult> {
-    let response: Response;
-    try {
-      const options = signal ? { signal } : undefined;
-      response = await this.fetcher(url, options);
-    } catch {
-      return {
-        error: { code: "network", message: `Could not load ${url}` },
-      };
-    }
-
-    if (!response.ok) {
-      return {
-        error: {
-          code: "http",
-          message: `Could not load ${url}: HTTP ${response.status}`,
-        },
-      };
-    }
-
-    try {
-      return { data: (await response.json()) as unknown };
-    } catch {
-      return {
-        error: { code: "invalid-json", message: `${url} is not valid JSON` },
-      };
-    }
-  }
-
-  private pathFor(file: string): string {
-    return `${this.baseUrl.replace(/\/$/, "")}/${file}`;
   }
 }
 

@@ -48,7 +48,8 @@ these files before changing code:
 1. `AGENTS.md`
 2. `CONTRIBUTING.md`
 3. `docs/architecture.md`
-4. the task-specific guide linked below
+4. `docs/shared-modules.md`
+5. the task-specific guide linked below
 
 Keep the agent on one bounded task. Require it to run `npm run check` and report
 the exact files it changed.
@@ -60,6 +61,9 @@ the exact files it changed.
 Find the owner under `src/app`, `src/features`, `src/shared`, or
 `src/games/<game-id>`. Preserve the dependency boundaries in
 `docs/architecture.md`, then add a focused test under `tests/unit`.
+Check the [shared-module catalog](shared-modules.md) before adding another
+control or loader. New shared modules must be documented there in the same PR,
+with their purpose, contract, usage example, source, and tests.
 
 ### New Spy theme
 

@@ -94,6 +94,17 @@ navigation commands. Timed interactions must suspend while `paused` is true.
 The platform must not know about a particular game's rounds, teams, roles, or
 other rules.
 
+## Reuse shared modules first
+
+Read the [shared-module catalog](shared-modules.md) before implementing screens,
+timers, or catalog loading. It includes team and duration controls, pack
+selection, swipe cards, countdown hooks, and JSON adapters with examples.
+Import shared modules directly; they do not need `gameModule.ts` descriptors.
+
+When adding a new shared component, hook, helper, or adapter, document it in the
+catalog in the same PR: purpose, inputs/callbacks, defaults and units, ownership,
+source/test links, and a usage example. Update that entry when its API changes.
+
 ## Responsibility boundaries
 
 - `domain` contains pure rules with no React, DOM, `fetch`, or

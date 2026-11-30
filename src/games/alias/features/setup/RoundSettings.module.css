@@ -19,7 +19,6 @@
   gap: var(--space-md);
 }
 
-.settingTitle,
 .toggleRow {
   align-items: center;
   display: grid;
@@ -27,7 +26,6 @@
   grid-template-columns: 2rem minmax(0, 1fr);
 }
 
-.settingTitle svg,
 .toggleRow svg {
   color: var(--color-accent-strong);
 }
