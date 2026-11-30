@@ -71,15 +71,17 @@ describe("word pack difficulty controls", () => {
 
   it("shows distinct levels without exposing audit qualifications to players", () => {
     act(() => root.render(<>
-      {[45, 52, 60].map((score) => <ThemeDifficultyBadge
+      {[47.6, 49, 50.8, 60.3].map((score) => <ThemeDifficultyBadge
         key={score} difficulty={{ ...evidence, score }}
       />)}
     </>));
     const badges = Array.from(container.querySelectorAll("[data-level]"));
-    expect(badges.map((badge) => badge.getAttribute("data-level"))).toEqual(["1", "2", "3"]);
-    expect(badges.map((badge) => badge.textContent)).toEqual(["Лёгкая", "Средняя", "Сложная"]);
+    expect(badges.map((badge) => badge.getAttribute("data-level"))).toEqual(["1", "2", "3", "4"]);
+    expect(badges.map((badge) => badge.textContent)).toEqual(["Лёгкая", "Средняя", "Сложная", "Безумие"]);
     expect(badges.map((badge) => badge.querySelectorAll('[data-filled="true"]').length))
-      .toEqual([1, 2, 3]);
+      .toEqual([1, 2, 3, 0]);
+    expect(badges[3]?.getAttribute("aria-label")).toBe("Сложность слов: безумие");
+    expect(badges[3]?.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
     expect(container.innerHTML).not.toMatch(/≈|предварительн/);
   });
 

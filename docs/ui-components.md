@@ -72,7 +72,9 @@ Set icon color with `iconTone`: `accent` by default or the semantic red
 
 `ThemeDifficultyBadge` displays the catalog's optional word difficulty with a
 text label and one to three bars: green for easy, yellow for medium, and red
-for hard. It uses existing semantic color tokens in both appearance modes.
+for hard. At 60 or higher it shows “Безумие” with a red Lucide `Skull` instead
+of bars. The medium band is 48–50 inclusive; scores above 50 and below 60 are
+hard. It uses existing semantic color tokens in both appearance modes.
 Provenance and provisional flags remain in the audit data, not in player copy.
 Missing metadata gets an explicit unrated label.
 

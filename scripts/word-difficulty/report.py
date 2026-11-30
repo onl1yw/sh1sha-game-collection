@@ -14,7 +14,11 @@ ENTITY_PACKS = {"famous-characters", "disney", "minecraft", "phone-apps", "polit
 
 
 def level(score):
-    return "Лёгкая" if score < 50 else "Средняя" if score < 55 else "Сложная"
+    if score < 48:
+        return "Лёгкая"
+    if score <= 50:
+        return "Средняя"
+    return "Сложная" if score < 60 else "Безумие"
 
 
 def limited(word, pack_id):
@@ -50,7 +54,8 @@ def publish_evidence():
         "model": predictions["model"], "modelRevision": MODEL_REVISION,
         "checkpointSha256": predictions["checkpointSha256"],
         "aggregation": "arithmetic mean over unique normalized entries",
-        "levelBoundaries": [50, 55],
+        "levelBoundaries": [48, 50, 60],
+        "levelBoundaryRules": ["score < 48", "48 <= score <= 50", "50 < score < 60", "score >= 60"],
         "provisionalRule": "more than half predicted, or more than a quarter outside common-noun scope",
         "entityPacks": sorted(ENTITY_PACKS),
         "torch": predictions["torch"], "device": predictions["device"],

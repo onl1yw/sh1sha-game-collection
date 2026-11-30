@@ -34,11 +34,13 @@ describe("catalog difficulty metadata", () => {
     expect(isThemeDifficulty(difficulty)).toBe(true);
   });
 
-  it("uses explicit boundaries without making provisional a difficulty level", () => {
-    expect(difficultyLevel(49.9).label).toBe("Лёгкая");
-    expect(difficultyLevel(50).label).toBe("Средняя");
-    expect(difficultyLevel(54.9).label).toBe("Средняя");
-    expect(difficultyLevel(55).label).toBe("Сложная");
+  it.each([
+    [47.6, "Лёгкая"], [47.9, "Лёгкая"],
+    [48, "Средняя"], [49.9, "Средняя"], [50, "Средняя"],
+    [50.1, "Сложная"], [50.8, "Сложная"], [59.9, "Сложная"],
+    [60, "Безумие"], [60.3, "Безумие"],
+  ])("labels score %s as %s with an inclusive medium ceiling", (score, label) => {
+    expect(difficultyLevel(score as number).label).toBe(label);
   });
 });
 

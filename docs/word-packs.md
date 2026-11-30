@@ -18,8 +18,8 @@ the application; there is no online dictionary dependency.
 
 ## Difficulty and icons
 
-The catalog includes four difficulty-oriented choices: everyday, medium,
-harder, and insane. The medium pack mixes familiar inventions, recreation, culture,
+The catalog includes four difficulty-oriented choices: everyday, think-a-little,
+explain-harder, and insane. The think-a-little pack mixes familiar inventions, recreation, culture,
 and less obvious objects, such as a funicular, scuba gear, and a double bass.
 Its 200 words form 20 groups of ten in Spy and remain a flat list in Alias and
 Hat. Pack composition was selected editorially. The catalog now also shows
@@ -71,7 +71,7 @@ The vocabulary reference is the MIT-licensed
 
 The everyday, people/activity, nature, food, and harder packs combine original
 editorial selection and additions with vocabulary cross-checked against this
-reference. The medium, celebrity, and insane selections are original. The topics,
+reference. The think-a-little, celebrity, and insane selections are original. The topics,
 ordering, descriptions, and Spy groupings are original
 contributions under the repository's PolyForm Noncommercial terms. The source
 MIT notice is preserved in `THIRD_PARTY_NOTICES.md` and shipped in the build.
