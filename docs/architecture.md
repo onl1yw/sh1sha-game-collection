@@ -40,7 +40,9 @@ src/
     mafia/                    independent roles, narration, voting, and night game
     alias/                    independent team, timer, scoring, and word game
     hat/                      fixed-pool, three-stage team word game
-  shared/ui/                 shared visual primitives
+  shared/ui/                 shared visual primitives and word-game controls
+  shared/hooks/              reusable countdown and animation coordination
+  shared/lib/                pure display and metadata helpers
 ```
 
 ## Platform
@@ -103,10 +105,14 @@ use `shared/ui`, and do not access infrastructure directly.
 
 ## Shared UI
 
-`src/shared/ui` contains universal visual primitives only. Shared code does
-not import the platform or any game, and knows nothing about roles, themes, or
-rounds. Component contracts are documented in
-`docs/ui-components.md`.
+`src/shared/ui` contains reusable visual primitives and presentation components
+with small structural contracts, such as word text and pack display metadata.
+`src/shared/hooks` owns reusable countdown and animation coordination. Shared
+code does not import the platform or any game and does not implement game
+rules, scoring, content loading, or persistence. Alias and Hat reuse the same
+swipe card, outcome controls, pack selector, and timed-card coordination;
+their domain models and state machines remain separate. Component contracts
+are documented in `docs/ui-components.md`.
 
 ## Game content
 

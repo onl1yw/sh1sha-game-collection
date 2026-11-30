@@ -1,9 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useTurnTimer(
+export interface CountdownOptions {
+  tickMs?: number;
+  resolutionMs?: number;
+}
+
+export function useCountdown(
   durationMs: number,
   onExpire: () => void,
   paused = false,
+  { tickMs = 100, resolutionMs = 1 }: CountdownOptions = {},
 ): number {
   const [remainingMs, setRemainingMs] = useState(durationMs);
   const onExpireRef = useRef(onExpire);
@@ -22,32 +28,26 @@ export function useTurnTimer(
       expiredRef.current = false;
       setRemainingMs(durationMs);
     }
+    const displayTime = (remaining: number) => Math.ceil(remaining / resolutionMs) * resolutionMs;
     if (paused) {
-      setRemainingMs(remainingRef.current);
+      setRemainingMs(displayTime(remainingRef.current));
       return;
     }
 
     const deadline = performance.now() + remainingRef.current;
-    const update = () => {
-      const remaining = Math.max(0, Math.ceil(deadline - performance.now()));
-      remainingRef.current = remaining;
-      setRemainingMs(remaining);
+    const interval = window.setInterval(() => {
+      const remaining = Math.max(0, deadline - performance.now());
+      setRemainingMs(displayTime(remaining));
       if (remaining === 0 && !expiredRef.current) {
         expiredRef.current = true;
         onExpireRef.current();
       }
-    };
-    const interval = window.setInterval(update, 100);
+    }, tickMs);
     return () => {
-      remainingRef.current = Math.max(0, Math.ceil(deadline - performance.now()));
+      remainingRef.current = Math.max(0, deadline - performance.now());
       window.clearInterval(interval);
     };
-  }, [durationMs, paused]);
+  }, [durationMs, paused, resolutionMs, tickMs]);
 
   return remainingMs;
-}
-
-export function formatDuration(milliseconds: number): string {
-  const seconds = Math.ceil(milliseconds / 1000);
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

@@ -73,8 +73,8 @@ Do not add drafts to `public`. You may keep unfinished local packs in the
 ignored `.local-themes/` directory.
 
 A new theme receives a neutral icon automatically. A custom icon is optional.
-Curated packs shared by several games use `src/shared/ui/wordPackIcons.ts`;
-other themes can extend the game's local icon registry.
+Register it in `src/shared/ui/wordPackIcons.ts`; Spy, Alias, and Hat all use this
+registry, so the same pack ID keeps the same icon across games.
 
 ## 4. Validate the contribution
 

@@ -1,16 +1,43 @@
 import {
+  Atom,
   Brain,
   BriefcaseBusiness,
+  Calculator,
+  Castle,
+  Cherry,
+  Clapperboard,
   CookingPot,
+  CupSoda,
+  Globe2,
   House,
+  Landmark,
   Leaf,
   Lightbulb,
+  MapPin,
+  Pickaxe,
+  Pill,
+  Popcorn,
+  Shapes,
   Skull,
+  Smartphone,
   Star,
   type LucideIcon,
 } from "lucide-react";
 
-export const WORD_PACK_ICONS: Readonly<Partial<Record<string, LucideIcon>>> = {
+const WORD_PACK_ICONS: Readonly<Partial<Record<string, LucideIcon>>> = {
+  cinema: Clapperboard,
+  physics: Atom,
+  mathematics: Calculator,
+  places: MapPin,
+  minecraft: Pickaxe,
+  disney: Castle,
+  "phone-apps": Smartphone,
+  "chip-flavors": Popcorn,
+  drinks: CupSoda,
+  politicians: Landmark,
+  countries: Globe2,
+  berries: Cherry,
+  drugs: Pill,
   everyday: House,
   "think-a-little": Lightbulb,
   "explain-harder": Brain,
@@ -20,3 +47,7 @@ export const WORD_PACK_ICONS: Readonly<Partial<Record<string, LucideIcon>>> = {
   "food-kitchen": CookingPot,
   "famous-characters": Star,
 };
+
+export function getWordPackIcon(themeId: string): LucideIcon {
+  return WORD_PACK_ICONS[themeId] ?? Shapes;
+}

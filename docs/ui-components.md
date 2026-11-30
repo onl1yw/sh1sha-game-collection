@@ -81,9 +81,52 @@ Missing metadata gets an explicit unrated label.
 `ThemeSortControl` is an icon-only button with a 44-pixel target and a two-option
 radio menu: hardest first or easiest first. It supports arrow/Home/End keys,
 Escape, Tab, outside dismissal, and focus return after selection. It sits
-beside the theme heading or in Spy's navigation actions. Each game owns its
-local sort state and keeps selected theme IDs unchanged.
+beside the theme heading or in Spy's navigation actions. Sorting stays local
+to the mounted selector or screen and keeps selected theme IDs unchanged.
 The pure ordering and validation helpers live in `shared/lib/themeDifficulty`.
+
+## WordPackSelector and wordPackIcons
+
+`WordPackSelector` is the multi-select pack list used by Alias and Hat. It takes
+only display metadata (`id`, `name`, `description`, optional `difficulty`),
+selected IDs, a hint, and an `onToggle` callback. It owns sorting, accessible
+switch labels, badges, and list layout. Games still own pack loading, filtering,
+selection state, and validation. Spy keeps its single-choice screen.
+
+`getWordPackIcon` in `shared/ui/wordPackIcons` supplies the same Lucide icon for
+a pack ID across all three games and falls back to `Shapes` for unknown IDs.
+Add shared pack icons there instead of copying registries into games.
+
+## SwipeWordCard and WordOutcomeControls
+
+`SwipeWordCard` renders `{ id, text }` and a prompt. A swipe of at least 64 px
+accepts `correct` to the right or `skipped` to the left. The card owns drag
+feedback, pointer tracking, an outgoing-word snapshot, and the exit animation.
+Its `onOutcome` fires once after the card's own animation ends. A ref exposes
+`exit(outcome)` so buttons can use the same animation. `onTransitionChange`
+reports whether an exit is in flight. Disabled cards reject new gestures and
+cancel partial drags; already accepted outcomes still finish. Reduced motion
+uses the same completion path with a 1 ms animation.
+
+`WordOutcomeControls` provides accessible skip/correct buttons and their compact
+layout. Place it in `AppShell.actions` as the keyboard alternative to dragging.
+
+Both games connect these components through `shared/hooks/useTimedWordCard`.
+The hook supplies card/control props and remaining milliseconds. Swipes and
+button actions commit after animation in both games, with the clock still
+running. If the clock expires during an exit, the hook commits that outcome
+with zero time remaining, then reports expiry. New input is blocked at zero.
+Each game callback retains ownership of scoring, queues, and stage transitions.
+
+## Countdown
+
+`shared/hooks/useCountdown` takes a millisecond budget, expiry callback, pause
+flag, and optional tick/display resolution. It uses a monotonic deadline,
+preserves elapsed fractions when paused, and expires once per budget. Changing
+the duration starts a fresh budget; changing the callback does not restart it.
+Alias uses 200 ms ticks and whole-second display resolution; Hat uses 100 ms
+ticks and millisecond values for time credits. Both use
+`shared/lib/formatDuration` to display `M:SS` with seconds rounded up.
 
 ## Switch
 

@@ -5,12 +5,12 @@ import { NumberStepper } from "../../../../shared/ui/NumberStepper";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
 import { TeamNamesFieldset } from "../../../../shared/ui/TeamNamesFieldset";
+import { WordPackSelector } from "../../../../shared/ui/WordPackSelector";
 import { createHatTeam, HAT_LIMITS } from "../../domain/setup";
 import type { HatTheme } from "../../domain/theme";
 import type { HatSetup, HatTeam } from "../../domain/types";
 import { formatHatWords } from "../stagePresentation";
 import { HatRules } from "./HatRules";
-import { HatThemeSelector } from "./HatThemeSelector";
 import styles from "./HatSetupScreen.module.css";
 
 export interface HatSetupScreenProps {
@@ -70,9 +70,10 @@ export function HatSetupScreen(props: HatSetupScreenProps) {
         />
       </Card>
       <Card>
-        <HatThemeSelector
+        <WordPackSelector
           themes={props.themes}
           selectedIds={props.setup.selectedThemeIds}
+          hint="Можно смешать несколько наборов в одной шляпе."
           onToggle={props.onThemeToggle}
         />
       </Card>

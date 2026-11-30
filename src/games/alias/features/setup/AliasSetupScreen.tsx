@@ -4,12 +4,12 @@ import { Card } from "../../../../shared/ui/Card";
 import { NumberStepper } from "../../../../shared/ui/NumberStepper";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { WordPackSelector } from "../../../../shared/ui/WordPackSelector";
 import { ALIAS_LIMITS, createTeam } from "../../domain/setup";
 import type { AliasTheme } from "../../domain/theme";
 import type { AliasSetup, AliasTeam, WinCondition } from "../../domain/types";
 import { RoundSettings } from "./RoundSettings";
 import { TeamEditor } from "./TeamEditor";
-import { ThemeSelector } from "./ThemeSelector";
 import styles from "./AliasSetupScreen.module.css";
 
 export interface AliasSetupScreenProps {
@@ -67,9 +67,10 @@ export function AliasSetupScreen(props: AliasSetupScreenProps) {
         />
       </Card>
       <Card>
-        <ThemeSelector
+        <WordPackSelector
           themes={props.themes}
           selectedIds={props.setup.selectedThemeIds}
+          hint="Можно смешать несколько наборов в одной партии."
           onToggle={props.onThemeToggle}
         />
       </Card>
