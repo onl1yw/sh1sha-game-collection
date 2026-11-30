@@ -10,7 +10,8 @@
   place-content: center;
   position: relative;
   text-align: center;
-  touch-action: pan-y;
+  /* Keep diagonal drags on the card while preserving two-finger zoom. */
+  touch-action: pinch-zoom;
   user-select: none;
   will-change: translate, rotate;
 }

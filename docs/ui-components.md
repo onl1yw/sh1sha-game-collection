@@ -102,6 +102,10 @@ Add shared pack icons there instead of copying registries into games.
 `SwipeWordCard` renders `{ id, text }` and a prompt. A swipe of at least 64 px
 accepts `correct` to the right or `skipped` to the left. The card owns drag
 feedback, pointer tracking, an outgoing-word snapshot, and the exit animation.
+Single-finger movement that starts on the card stays with the card, so vertical
+scrolling cannot cancel a diagonal swipe. Direction depends only on horizontal
+displacement. `touch-action: pinch-zoom` preserves multi-finger zoom, while
+ordinary page scrolling remains available outside the card.
 Its `onOutcome` fires once after the card's own animation ends. A ref exposes
 `exit(outcome)` so buttons can use the same animation. `onTransitionChange`
 reports whether an exit is in flight. Disabled cards reject new gestures and
