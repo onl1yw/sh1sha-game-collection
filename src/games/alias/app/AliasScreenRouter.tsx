@@ -4,7 +4,7 @@ import { AppShell } from "../../../shared/ui/AppShell";
 import { Card } from "../../../shared/ui/Card";
 import { ScreenHeader } from "../../../shared/ui/ScreenHeader";
 import { createWordDeck, reshuffleWordDeck } from "../domain/deck";
-import { setupIsValid } from "../domain/setup";
+import { aliasSetupError } from "../domain/setup";
 import type { AliasTheme } from "../domain/theme";
 import type { AliasGameState, WordOutcome } from "../domain/types";
 import { ActiveRoundScreen } from "../features/round/ActiveRoundScreen";
@@ -49,9 +49,8 @@ export function AliasScreenRouter(props: AliasScreenRouterProps) {
         setup={setup}
         themes={props.themes}
         catalogWarnings={props.catalogWarnings}
-        canStart={setupIsValid(setup) && props.themes.some(
-          (theme) => setup.selectedThemeIds.includes(theme.id),
-        )}
+        disabledReason={props.themes.some((theme) => setup.selectedThemeIds.includes(theme.id))
+          ? aliasSetupError(setup) : "Выберите тему"}
         onBack={props.onExit}
         onOpenSettings={props.onOpenSettings}
         onTeamsChange={(teams) => props.dispatch({ type: "replace-teams", teams })}

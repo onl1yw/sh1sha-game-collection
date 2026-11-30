@@ -39,6 +39,19 @@ afterEach(() => {
 });
 
 describe("MafiaSetupScreen", () => {
+  it("puts the blocking role constraint on the action instead of an enabled start", () => {
+    const reason = "В игре должно остаться хотя бы два мирных жителя";
+    renderSetup(7, false, reason);
+    const action = () => container.querySelector<HTMLButtonElement>('[data-ui="action-bar"] button');
+    expect(action()?.textContent).toBe(reason);
+    expect(action()?.disabled).toBe(true);
+    act(() => action()?.click());
+    expect(callbacks.onStart).not.toHaveBeenCalled();
+    renderSetup(7);
+    expect(action()?.textContent).toBe("Раздать роли");
+    expect(action()?.disabled).toBe(false);
+  });
+
   it("exposes role and reveal settings while sound lives in collection settings", () => {
     renderSetup(9);
 
@@ -92,7 +105,7 @@ describe("MafiaSetupScreen", () => {
   });
 });
 
-function renderSetup(playerCount: number, lover = false): void {
+function renderSetup(playerCount: number, lover = false, disabledReason: string | null = null): void {
   const players = Array.from({ length: playerCount }, (_, index) => ({
     id: `player-${index + 1}`,
     name: `Игрок ${index + 1}`,
@@ -104,7 +117,7 @@ function renderSetup(playerCount: number, lover = false): void {
       minPlayers={5}
       maxPlayers={12}
       activePlayerCount={playerCount}
-      canStart
+      disabledReason={disabledReason}
       ordinaryMafiaCount={2}
       maxOrdinaryMafia={4}
       civilianCount={playerCount - 5}

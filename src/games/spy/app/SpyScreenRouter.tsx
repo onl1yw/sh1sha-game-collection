@@ -1,4 +1,5 @@
 import type { GameRound, RoleAssignment } from "../domain/game/types";
+import { validateGameSetup } from "../domain/game/validateGameSetup";
 import type { Player } from "../domain/player/types";
 import { GameSetupScreen } from "../features/game-setup/GameSetupScreen";
 import type { RevealedRole } from "../features/role-reveal/RoleRevealScreen";
@@ -11,6 +12,7 @@ import { LoadingScreen } from "./LoadingScreen";
 import { filterVisibleThemes } from "./filterThemes";
 import { RecoveryScreen } from "./RecoveryScreen";
 import { useGame } from "./state/useGame";
+import { normalizePlayerNames } from "./state/gameState";
 
 export interface SpyScreenRouterProps {
   onExit: () => void;
@@ -60,12 +62,14 @@ export function SpyScreenRouter({
     if (!selectedTheme) {
       return recovery("Выбранная тематика больше недоступна", actions.resetGame);
     }
+    const validation = validateGameSetup(normalizePlayerNames(state.players), state.settings);
     return (
       <GameSetupScreen
         themeName={selectedTheme.name}
         players={state.players}
         spyCount={state.settings.spyCount}
         spyMode={state.settings.spyMode}
+        disabledReason={validation.errors[0] ?? null}
         {...(state.errorMessage ? { errorMessage: state.errorMessage } : {})}
         onPlayerCountChange={actions.setPlayerCount}
         onPlayerNameChange={actions.setPlayerName}

@@ -26,14 +26,20 @@ export function createInitialSetup(): AliasSetup {
 }
 
 export function setupIsValid(setup: AliasSetup): boolean {
+  return aliasSetupError(setup) === null;
+}
+
+export function aliasSetupError(setup: AliasSetup): string | null {
+  if (setup.selectedThemeIds.length === 0) return "Выберите тему";
+  if (setup.teams.length < ALIAS_LIMITS.minTeams || setup.teams.length > ALIAS_LIMITS.maxTeams) {
+    return `Команд должно быть от ${ALIAS_LIMITS.minTeams} до ${ALIAS_LIMITS.maxTeams}`;
+  }
   const names = setup.teams.map((team) => team.name.trim().toLocaleLowerCase("ru"));
-  return (
-    setup.teams.length >= ALIAS_LIMITS.minTeams &&
-    setup.teams.length <= ALIAS_LIMITS.maxTeams &&
-    names.every(Boolean) &&
-    new Set(names).size === names.length &&
-    setup.selectedThemeIds.length > 0 &&
-    setup.durationSeconds >= ALIAS_LIMITS.minDurationSeconds &&
-    setup.durationSeconds <= ALIAS_LIMITS.maxDurationSeconds
-  );
+  if (!names.every(Boolean)) return "Назовите все команды";
+  if (new Set(names).size !== names.length) return "Названия команд не должны повторяться";
+  if (!(setup.durationSeconds >= ALIAS_LIMITS.minDurationSeconds
+    && setup.durationSeconds <= ALIAS_LIMITS.maxDurationSeconds)) {
+    return `Время раунда: от ${ALIAS_LIMITS.minDurationSeconds} до ${ALIAS_LIMITS.maxDurationSeconds} сек`;
+  }
+  return null;
 }

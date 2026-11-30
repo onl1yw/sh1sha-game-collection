@@ -197,6 +197,16 @@ preferences such as volume. Supply explicit `min`, `max`, and `step` values;
 the component reports numeric values and exposes the formatted `valueText` to
 assistive technology.
 
+## SetupStartButton
+
+The setup action used by all games. `disabledReason` is a nonempty blocking
+message or `null` when ready; the game owns validation. While blocked, the
+button is natively disabled, uses neutral surface and muted text colors, and
+shows that message instead of a start label. Reasons wrap on narrow screens.
+When ready it restores the primary accent and `label` (default `Начать игру`).
+`onStart` runs only on an enabled action. A polite, atomic live region announces
+label changes without moving focus. See the [catalog example](shared-modules.md#explain-why-a-game-cannot-start).
+
 ## SettingsButton
 
 The shared settings action. It provides the Lucide settings icon, quiet button

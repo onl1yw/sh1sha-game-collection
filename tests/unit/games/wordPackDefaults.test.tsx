@@ -40,19 +40,48 @@ afterEach(() => {
 });
 
 describe.each([alias, hat])("$title word-pack defaults", (module) => {
+  it("shows missing and duplicate team names on the action until corrected", async () => {
+    const { default: Game } = await module.load();
+    await renderGame(Game);
+    togglePack("Кино");
+    renameTeam(0, " ");
+    expect(startButton().textContent).toBe("Назовите все команды");
+    expect(startButton().disabled).toBe(true);
+    renameTeam(0, " команда 2 ");
+    expect(startButton().textContent).toBe("Названия команд не должны повторяться");
+    expect(startButton().disabled).toBe(true);
+    renameTeam(0, "Первая");
+    expect(startButton().textContent).toBe("Начать игру");
+    expect(startButton().disabled).toBe(false);
+  });
+
+  it("requires an available theme when the only selected pack becomes hidden", async () => {
+    const { default: Game } = await module.load();
+    await renderGame(Game, true);
+    togglePack("Политики");
+    expect(startButton().disabled).toBe(false);
+    await renderGame(Game, false);
+    expect(startButton().textContent).toBe("Выберите тему");
+    expect(startButton().disabled).toBe(true);
+    togglePack("Кино");
+    expect(startButton().textContent).toBe("Начать игру");
+    expect(startButton().disabled).toBe(false);
+  });
+
   it("starts empty and requires explicit choices, including after reopening", async () => {
     const { default: Game } = await module.load();
     await renderGame(Game);
     expect(packSwitches()).toHaveLength(2);
     expect(selectedPacks()).toEqual([]);
     expect(startButton().disabled).toBe(true);
-    expect(container.textContent).toContain("Выберите хотя бы одну тему");
+    expect(startButton().textContent).toBe("Выберите тему");
 
     act(() => startButton().click());
     expect(packSwitches()).toHaveLength(2);
     togglePack("Кино");
     expect(selectedPacks()).toEqual(["Убрать тему «Кино»"]);
     expect(startButton().disabled).toBe(false);
+    expect(startButton().textContent).toBe("Начать игру");
     togglePack("Природа");
     expect(selectedPacks()).toHaveLength(2);
 
@@ -66,6 +95,7 @@ describe.each([alias, hat])("$title word-pack defaults", (module) => {
     togglePack("Природа");
     expect(selectedPacks()).toEqual([]);
     expect(startButton().disabled).toBe(true);
+    expect(startButton().textContent).toBe("Выберите тему");
     togglePack("Природа");
     act(() => startButton().click());
     expect(packSwitches()).toHaveLength(0);
@@ -75,7 +105,25 @@ describe.each([alias, hat])("$title word-pack defaults", (module) => {
     expect(packSwitches()).toHaveLength(3);
     expect(selectedPacks()).toEqual([]);
     expect(startButton().disabled).toBe(true);
+    expect(startButton().textContent).toBe("Выберите тему");
   });
+});
+
+it("explains Hat's word shortage and enables start after adding enough words", async () => {
+  const { default: Game } = await hat.load();
+  await renderGame(Game);
+  togglePack("Кино");
+  togglePack("Природа");
+  const fifty = Array.from(container.querySelectorAll("button"))
+    .find((button) => button.textContent === "50 слов");
+  if (!fifty) throw new Error("Missing word-count preset");
+  act(() => fifty.click());
+  togglePack("Природа");
+  expect(startButton().textContent).toBe("Недостаточно слов: 40 из 50");
+  expect(startButton().disabled).toBe(true);
+  togglePack("Природа");
+  expect(startButton().textContent).toBe("Начать игру");
+  expect(startButton().disabled).toBe(false);
 });
 
 async function renderGame(Game: ComponentType<GameHostProps>, showSensitiveContent = false): Promise<void> {
@@ -101,8 +149,16 @@ function togglePack(name: string): void {
 }
 
 function startButton(): HTMLButtonElement {
-  const button = Array.from(container.querySelectorAll("button"))
-    .find((candidate) => candidate.textContent === "Начать игру");
+  const button = container.querySelector<HTMLButtonElement>('[data-ui="action-bar"] button');
   if (!button) throw new Error("Missing start button");
   return button;
+}
+
+function renameTeam(index: number, value: string): void {
+  const input = container.querySelectorAll<HTMLInputElement>('input[type="text"]')[index];
+  if (!input) throw new Error("Missing team name");
+  act(() => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  });
 }

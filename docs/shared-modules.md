@@ -32,6 +32,7 @@ source link below opens the implementation and its exported props.
 | [AppShell](../src/shared/ui/AppShell.tsx), [AppBar](../src/shared/ui/AppBar.tsx), [ActionBar](../src/shared/ui/ActionBar.tsx) | Screen width, safe areas, sticky chrome, and primary actions. |
 | [ScreenHeader](../src/shared/ui/ScreenHeader.tsx) | Titles, back navigation, settings, and compound header actions. |
 | [Button](../src/shared/ui/Button.tsx), [Switch](../src/shared/ui/Switch.tsx) | Standard actions and accessible on/off controls. |
+| [SetupStartButton](../src/shared/ui/SetupStartButton.tsx) | Setup action showing the game's blocking reason in a neutral disabled button; otherwise the normal start label. |
 | [Card](../src/shared/ui/Card.tsx), [InteractiveCard](../src/shared/ui/InteractiveCard.tsx) | Static grouped content or selectable catalog entries. |
 | [ChoiceGroup](../src/shared/ui/ChoiceGroup.tsx) | One choice from labeled radio options. |
 | [NumberStepper](../src/shared/ui/NumberStepper.tsx), [NumberField](../src/shared/ui/NumberField.tsx), [RangeField](../src/shared/ui/RangeField.tsx) | Bounded values through steps, typing, or a slider. |
@@ -125,6 +126,25 @@ different contracts from these strict flat catalogs.
 | [colorTheme](../src/shared/ui/colorTheme.ts) | The shared `ColorTheme = "dark" \| "light"` type. |
 
 ## Usage examples
+
+### Explain why a game cannot start
+
+[`SetupStartButton`](../src/shared/ui/SetupStartButton.tsx) takes
+`disabledReason: string | null`, `onStart`, and an optional `label` (default:
+`Начать игру`). Pass a nonempty reason to disable the button, or `null` to enable
+it. The game supplies the first actionable validation error; the component owns
+only presentation and never validates rules or selects packs.
+
+```tsx
+<SetupStartButton disabledReason={validation.errors[0] ?? null} onStart={start} />
+```
+
+It uses neutral theme colors while blocked and the primary accent when ready.
+Long reasons wrap, and a polite live region announces changes without moving
+focus. Used by all four game setup screens; Spy and Mafia pass `Раздать роли`.
+See [component tests](../tests/unit/setupStartButton.test.tsx),
+[word-game integration](../tests/unit/games/wordPackDefaults.test.tsx), and
+[Mafia setup](../src/games/mafia/features/setup/MafiaSetupScreen.tsx).
 
 ### Compose setup controls
 

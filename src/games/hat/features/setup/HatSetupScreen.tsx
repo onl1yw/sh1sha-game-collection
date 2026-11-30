@@ -1,14 +1,13 @@
 import { AppShell } from "../../../../shared/ui/AppShell";
-import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { SetupStartButton } from "../../../../shared/ui/SetupStartButton";
 import { TeamSetupFields } from "../../../../shared/ui/TeamSetupFields";
 import { WordPackSelector } from "../../../../shared/ui/WordPackSelector";
 import { createHatTeam, HAT_LIMITS } from "../../domain/setup";
 import type { HatTheme } from "../../domain/theme";
 import type { HatSetup, HatTeam } from "../../domain/types";
-import { formatHatWords } from "../stagePresentation";
 import { HatRules } from "./HatRules";
 import styles from "./HatSetupScreen.module.css";
 
@@ -17,7 +16,7 @@ export interface HatSetupScreenProps {
   themes: readonly HatTheme[];
   availableWordCount: number;
   catalogWarnings: readonly string[];
-  canStart: boolean;
+  disabledReason: string | null;
   onBack: () => void;
   onOpenSettings: () => void;
   onTeamsChange: (teams: HatTeam[]) => void;
@@ -29,17 +28,11 @@ export interface HatSetupScreenProps {
 }
 
 export function HatSetupScreen(props: HatSetupScreenProps) {
-  const validationMessage = setupError(
-    props.setup,
-    props.availableWordCount,
-  );
   return (
     <AppShell
       ariaLabel="Настройка Шляпы"
       actions={(
-        <Button fullWidth disabled={!props.canStart} onClick={props.onStart}>
-          Начать игру
-        </Button>
+        <SetupStartButton disabledReason={props.disabledReason} onStart={props.onStart} />
       )}
     >
       <ScreenHeader
@@ -73,9 +66,6 @@ export function HatSetupScreen(props: HatSetupScreenProps) {
           onDurationChange={props.onDurationChange}
         />
       </Card>
-      {validationMessage ? (
-        <p className={styles.error} role="status">{validationMessage}</p>
-      ) : null}
       {props.catalogWarnings.length > 0 ? (
         <p className={styles.warning} role="status">
           Некоторые темы пропущены, но остальные доступны.
@@ -83,17 +73,4 @@ export function HatSetupScreen(props: HatSetupScreenProps) {
       ) : null}
     </AppShell>
   );
-}
-
-function setupError(setup: HatSetup, availableWordCount: number): string | null {
-  if (setup.selectedThemeIds.length === 0) return "Выберите хотя бы одну тему";
-  if (setup.teams.some((team) => !team.name.trim())) return "Назовите все команды";
-  const names = setup.teams.map((team) => team.name.trim().toLocaleLowerCase("ru"));
-  if (new Set(names).size !== names.length) {
-    return "Названия команд не должны повторяться";
-  }
-  if (setup.wordCount > availableWordCount) {
-    return `В выбранных темах доступно: ${formatHatWords(availableWordCount)}`;
-  }
-  return null;
 }

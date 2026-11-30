@@ -1,8 +1,8 @@
 import { AppShell } from "../../../../shared/ui/AppShell";
-import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { SetupStartButton } from "../../../../shared/ui/SetupStartButton";
 import { TeamSetupFields } from "../../../../shared/ui/TeamSetupFields";
 import { WordPackSelector } from "../../../../shared/ui/WordPackSelector";
 import { ALIAS_LIMITS, createTeam } from "../../domain/setup";
@@ -15,7 +15,7 @@ export interface AliasSetupScreenProps {
   setup: AliasSetup;
   themes: readonly AliasTheme[];
   catalogWarnings: readonly string[];
-  canStart: boolean;
+  disabledReason: string | null;
   onBack: () => void;
   onOpenSettings: () => void;
   onTeamsChange: (teams: AliasTeam[]) => void;
@@ -28,15 +28,11 @@ export interface AliasSetupScreenProps {
 }
 
 export function AliasSetupScreen(props: AliasSetupScreenProps) {
-  const validationMessage = setupError(props.setup, props.themes);
-
   return (
     <AppShell
       ariaLabel="Настройка Alias"
       actions={(
-        <Button fullWidth disabled={!props.canStart} onClick={props.onStart}>
-          Начать игру
-        </Button>
+        <SetupStartButton disabledReason={props.disabledReason} onStart={props.onStart} />
       )}
     >
       <ScreenHeader
@@ -71,7 +67,6 @@ export function AliasSetupScreen(props: AliasSetupScreenProps) {
           onWinConditionChange={props.onWinConditionChange}
         />
       </Card>
-      {validationMessage ? <p className={styles.error} role="status">{validationMessage}</p> : null}
       {props.catalogWarnings.length > 0 ? (
         <p className={styles.warning} role="status">
           Некоторые темы пропущены, но остальные доступны.
@@ -79,14 +74,4 @@ export function AliasSetupScreen(props: AliasSetupScreenProps) {
       ) : null}
     </AppShell>
   );
-}
-
-function setupError(setup: AliasSetup, themes: readonly AliasTheme[]): string | null {
-  if (!themes.some((theme) => setup.selectedThemeIds.includes(theme.id))) {
-    return "Выберите хотя бы одну тему";
-  }
-  if (setup.teams.some((team) => !team.name.trim())) return "Назовите все команды";
-  const names = setup.teams.map((team) => team.name.trim().toLocaleLowerCase("ru"));
-  if (new Set(names).size !== names.length) return "Названия команд не должны повторяться";
-  return null;
 }
