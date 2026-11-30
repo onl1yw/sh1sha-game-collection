@@ -65,7 +65,7 @@ describe("Hat feature screens", () => {
         themes={themes}
         availableWordCount={80}
         catalogWarnings={[]}
-        canStart
+        disabledReason={null}
         onBack={vi.fn()}
         onOpenSettings={vi.fn()}
         onTeamsChange={vi.fn()}

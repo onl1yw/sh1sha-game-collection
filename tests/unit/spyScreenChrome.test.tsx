@@ -35,6 +35,7 @@ describe("Spy screen chrome", () => {
         ]}
         spyCount={1}
         spyMode="classic"
+        disabledReason={null}
         onPlayerCountChange={vi.fn()}
         onPlayerNameChange={vi.fn()}
         onSpyCountChange={vi.fn()}

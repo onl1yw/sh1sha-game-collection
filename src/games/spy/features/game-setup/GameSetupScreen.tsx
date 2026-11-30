@@ -1,11 +1,11 @@
 import { MAX_PLAYERS, MIN_PLAYERS } from "../../domain/game/playerLimits";
 import { AppShell } from "../../../../shared/ui/AppShell";
-import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
 import { ConfirmAction } from "../../../../shared/ui/ConfirmAction";
 import { NumberStepper } from "../../../../shared/ui/NumberStepper";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { SetupStartButton } from "../../../../shared/ui/SetupStartButton";
 import {
   PlayerListEditor,
   type EditablePlayer,
@@ -23,7 +23,7 @@ export interface GameSetupScreenProps {
   spyMode: SpyModeValue;
   minPlayers?: number;
   maxPlayers?: number;
-  canStart?: boolean;
+  disabledReason: string | null;
   errorMessage?: string;
   onPlayerCountChange: (count: number) => void;
   onPlayerNameChange: (playerId: string, name: string) => void;
@@ -42,7 +42,7 @@ export function GameSetupScreen({
   spyMode,
   minPlayers = MIN_PLAYERS,
   maxPlayers = MAX_PLAYERS,
-  canStart = true,
+  disabledReason,
   errorMessage,
   onPlayerCountChange,
   onPlayerNameChange,
@@ -59,9 +59,7 @@ export function GameSetupScreen({
     <AppShell
       ariaLabel="Настройка игры"
       actions={
-        <Button fullWidth disabled={!canStart} onClick={onStart}>
-          Раздать роли
-        </Button>
+        <SetupStartButton label="Раздать роли" disabledReason={disabledReason} onStart={onStart} />
       }
     >
       <ScreenHeader
@@ -99,7 +97,7 @@ export function GameSetupScreen({
         <SpyModeSelector value={spyMode} onChange={onSpyModeChange} />
       </Card>
 
-      {errorMessage ? (
+      {errorMessage && errorMessage !== disabledReason ? (
         <p className={styles.error} role="alert">
           {errorMessage}
         </p>

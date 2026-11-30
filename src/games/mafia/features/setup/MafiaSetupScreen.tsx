@@ -1,9 +1,9 @@
 import { AppShell } from "../../../../shared/ui/AppShell";
-import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
 import { NumberStepper } from "../../../../shared/ui/NumberStepper";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { SetupStartButton } from "../../../../shared/ui/SetupStartButton";
 import { PlayerEditor, type EditablePlayer } from "./PlayerEditor";
 import { RoleSettings, type RoleSettingsProps } from "./RoleSettings";
 import { RulesSettings, type RulesSettingsProps } from "./RulesSettings";
@@ -16,7 +16,7 @@ export interface MafiaSetupScreenProps
   minPlayers: number;
   maxPlayers: number;
   activePlayerCount: number;
-  canStart: boolean;
+  disabledReason: string | null;
   errorMessage?: string;
   onPlayerCountChange: (count: number) => void;
   onPlayerNameChange: (playerId: string, name: string) => void;
@@ -30,9 +30,7 @@ export function MafiaSetupScreen(props: MafiaSetupScreenProps) {
     <AppShell
       ariaLabel="Настройка Мафии"
       actions={(
-        <Button fullWidth disabled={!props.canStart} onClick={props.onStart}>
-          Раздать роли
-        </Button>
+        <SetupStartButton label="Раздать роли" disabledReason={props.disabledReason} onStart={props.onStart} />
       )}
     >
       <ScreenHeader
@@ -89,7 +87,7 @@ export function MafiaSetupScreen(props: MafiaSetupScreenProps) {
         />
       </Card>
 
-      {props.errorMessage ? (
+      {props.errorMessage && props.errorMessage !== props.disabledReason ? (
         <p className={styles.error} role="alert">{props.errorMessage}</p>
       ) : null}
     </AppShell>

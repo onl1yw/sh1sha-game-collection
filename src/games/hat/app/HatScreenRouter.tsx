@@ -11,7 +11,7 @@ import {
   reviewedWordQueue,
   shuffleWordIds,
 } from "../domain/pool";
-import { hatSetupIsValid } from "../domain/setup";
+import { hatSetupError } from "../domain/setup";
 import type { HatTheme } from "../domain/theme";
 import type { HatGameState, HatSession } from "../domain/types";
 import { HatResultsScreen } from "../features/results/HatResultsScreen";
@@ -119,9 +119,10 @@ function setupScreen(props: HatScreenRouterProps) {
     props.themes,
     setup.selectedThemeIds,
   );
-  const canStart = hatSetupIsValid(setup, availableWordCount);
+  const disabledReason = props.themes.some((theme) => setup.selectedThemeIds.includes(theme.id))
+    ? hatSetupError(setup, availableWordCount) : "Выберите тему";
   const start = () => {
-    if (!canStart) return;
+    if (disabledReason !== null) return;
     props.dispatch({
       type: "start-game",
       masterWords: createHatWordPool(
@@ -137,7 +138,7 @@ function setupScreen(props: HatScreenRouterProps) {
       themes={props.themes}
       availableWordCount={availableWordCount}
       catalogWarnings={props.catalogWarnings}
-      canStart={canStart}
+      disabledReason={disabledReason}
       onBack={props.onExit}
       onOpenSettings={props.onOpenSettings}
       onTeamsChange={(teams) => props.dispatch({ type: "replace-teams", teams })}

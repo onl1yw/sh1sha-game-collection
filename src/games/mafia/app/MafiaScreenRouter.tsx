@@ -50,7 +50,7 @@ export function MafiaScreenRouter({
 
   if (phase.kind === "setup") {
     const validation = validateSetup(state.roleSetup);
-    const errorMessage = state.errorMessage ?? validation.errors[0];
+    const errorMessage = state.errorMessage;
     return (
       <MafiaSetupScreen
         players={state.players}
@@ -59,7 +59,7 @@ export function MafiaScreenRouter({
           ? MAX_MAFIA_PARTICIPANTS
           : MAX_MAFIA_PLAYERS}
         activePlayerCount={activePlayerCount(state)}
-        canStart={validation.valid}
+        disabledReason={validation.errors[0] ?? null}
         ordinaryMafiaCount={state.roleSetup.ordinaryMafiaCount}
         maxOrdinaryMafia={maxOrdinaryMafiaCount(state)}
         civilianCount={civilianCount(state)}
