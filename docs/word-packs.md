@@ -1,12 +1,13 @@
 # Curated word pack expansion
 
-Eight separately selectable Russian packs are registered in Alias, Hat, and Spy.
+Nine separately selectable Russian packs are registered in Alias, Hat, and Spy.
 Each game owns its JSON files and manifest entries. Catalogs load locally from
 the application; there is no online dictionary dependency.
 
 | ID | Player-facing name | Alias | Hat | Spy |
 | --- | --- | ---: | ---: | ---: |
 | `everyday` | На каждый день | 250 | 250 | 160 |
+| `slang` | На сленге | 87 | 87 | 87 |
 | `think-a-little` | Есть над чем подумать | 200 | 200 | 200 |
 | `explain-harder` | Объясни посложнее | 250 | 250 | 100 |
 | `insane` | Зубодробительный | 100 | 100 | 100 |
@@ -14,7 +15,7 @@ the application; there is no online dictionary dependency.
 | `animals-nature` | Животные и природа | 200 | 200 | 200 |
 | `food-kitchen` | Еда и кухня | 200 | 200 | 200 |
 | `famous-characters` | Знаменитости и персонажи | 150 | 150 | 150 |
-| Total added | | 1,550 | 1,550 | 1,270 |
+| Total added | | 1,637 | 1,637 | 1,357 |
 
 ## Difficulty and icons
 
@@ -31,6 +32,9 @@ curated packs use `BriefcaseBusiness` (people), `Leaf` (nature), `CookingPot`
 (food), and `Star` (famous people and characters). Shared presentation metadata
 in `src/shared/ui/wordPackIcons.ts` keeps these icons consistent across games;
 each game still owns its catalog, rules, and other theme icons.
+
+The slang pack uses Lucide `MessagesSquare`. Its approved label is **Лёгкая**
+through separate editorial metadata; the original RuBERT mean remains 55.2 E.
 
 ## Editorial method
 
@@ -54,7 +58,7 @@ each game still owns its catalog, rules, and other theme icons.
   dedicated optical-device and musical-accessory groups. Every group supports
   alternative-word mode.
 
-All eight packs are enabled and have no sensitive-content flag. Hat is visible in
+All nine packs are enabled and have no sensitive-content flag. Hat is visible in
 the main catalog by default. The original word packs and their
 enablement/sensitivity settings are preserved.
 
@@ -89,6 +93,28 @@ The separate insane expansion was selected from original specialist-vocabulary
 candidates, ranked with the same ratings-first method. It contains 100 words
 in 12 original semantic groups, with no overlaps with the existing packs.
 
+## Slang selection and provenance
+
+`slang` contains the approved 87-word selection, including 24 additional verbs
+such as `Чилить`, `Спойлерить`, `Шипперить`, and `Ливнуть`. The same vocabulary
+appears as flat Alias/Hat decks and 11 original Spy groups of seven or eight
+items. Existing packs are unchanged. Related noun/verb forms were retained
+as part of the approved list; exact normalized duplicates are excluded.
+
+These public glossaries were consulted for usage and spelling on November 30,
+2026: [SberBusiness](https://sberbusiness.live/publications/slovar-molodezhnogo-slenga),
+[Englex](https://englex.ru/slang-of-the-zoomers-and-alpha-generation/),
+[Synergy](https://school.synergy.ru/parent/slovar-sovremennogo-slenga), and
+[NSPortal](https://nsportal.ru/ap/library/drugoe/2022/11/21/slovar-molodezhnogo-slenga).
+The selection, grouping, and short game description are original contributions
+under the repository license. No source definitions, example sentences,
+articles, artwork, or commercial game decks are reproduced.
+
+The noun regressor is outside its documented scope for verbs and recent slang;
+83 of these words have no corpus-frequency feature. See the
+[audit](./word-difficulty.md) for the preserved numerical results and the
+independent editorial display decision.
+
 ## Maintenance
 
 Edit each game's owned catalog when changing its vocabulary. A change in one
@@ -99,5 +125,5 @@ unknown metadata fields. Optional aggregate `difficulty` metadata belongs in
 the manifest, with a content hash to detect stale estimates.
 
 Run `npm run validate:themes` for catalog validation, then `npm run check`.
-Focused tests also protect the eight visible entries, word counts, normalized
+Focused tests also protect the nine visible entries, word counts, normalized
 uniqueness, clean Unicode, and playability of every new Spy group in both modes.

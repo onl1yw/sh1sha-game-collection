@@ -5,6 +5,7 @@ import { createServer } from "vite";
 
 const evidenceDirectory = "scripts/word-difficulty/data";
 const method = JSON.parse(await readFile(join(evidenceDirectory, "method.json"), "utf8"));
+const editorial = JSON.parse(await readFile("scripts/word-difficulty/editorial.json", "utf8"));
 const records = new Map();
 const errors = [];
 for (const file of await readdir(evidenceDirectory)) {
@@ -45,6 +46,9 @@ try {
       if (!isThemeDifficulty(difficulty)) {
         errors.push(`${prefix}: invalid metadata`);
         continue;
+      }
+      if (difficulty.editorialLevel !== editorial[entry.id]?.level) {
+        errors.push(`${prefix}: editorial level disagrees with the recorded decision`);
       }
       const raw = await readFile(join(directory, entry.file));
       if (createHash("sha256").update(raw).digest("hex") !== difficulty.contentHash) {

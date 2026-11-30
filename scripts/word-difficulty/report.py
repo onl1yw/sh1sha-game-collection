@@ -11,9 +11,12 @@ from catalog import MODEL_REVISION, OUTPUT, ROOT, normalize, read_catalogs, save
 
 DATA = ROOT / "scripts/word-difficulty/data"
 ENTITY_PACKS = {"famous-characters", "disney", "minecraft", "phone-apps", "politicians", "countries"}
+EDITORIAL = json.loads((ROOT / "scripts/word-difficulty/editorial.json").read_text())
 
 
-def level(score):
+def level(score, editorial_level=None):
+    if editorial_level is not None:
+        return {1: "Лёгкая", 2: "Средняя", 3: "Сложная", 4: "Безумие"}[editorial_level]
     if score < 48:
         return "Лёгкая"
     if score <= 50:
@@ -29,8 +32,10 @@ def publish_evidence():
     ratings = json.loads((OUTPUT / "ratings.json").read_text())
     predictions = json.loads((OUTPUT / "predictions.json").read_text())
     records = []
+    excluded_ratings = {normalize(word) for rule in EDITORIAL.values()
+                        for word in rule.get("excludedGameplayWords", [])}
     for key, word in vocabulary(read_catalogs()).items():
-        measured = ratings["ratings"].get(key)
+        measured = None if key in excluded_ratings else ratings["ratings"].get(key)
         predicted = predictions["predictions"][key]
         records.append({
             "key": key, "word": word,
@@ -63,6 +68,7 @@ def publish_evidence():
         "ratedWords": sum(record["source"] == "gameplay" for record in records),
         "estimatedWords": sum(record["source"] == "rubert" for record in records),
         "notes": [
+            "Editorial display labels and homograph exclusions are recorded in editorial.json; model scores remain unchanged.",
             "Published E ratings and model outputs share a scale; dictionary diff buckets do not.",
             "No model was trained or fine-tuned in this project.",
             "In-sample overlap diagnostics are not a held-out evaluation.",
@@ -88,14 +94,17 @@ def aggregate(write_manifests):
         out_of_scope = sum(limited(key, pack["id"]) for key in keys)
         provisional = rated < len(keys) / 2 or out_of_scope > len(keys) / 4
         score = round(statistics.mean(scores), 1)
+        editorial_level = EDITORIAL.get(pack["id"], {}).get("level")
         difficulty = {
             "method": "sombrero-rubert-v1", "score": score,
             "ratedWords": rated, "estimatedWords": len(keys) - rated,
             "provisional": provisional, "contentHash": pack["sha256"],
+            **({"editorialLevel": editorial_level} if editorial_level is not None else {}),
         }
         packs.append({
             "game": pack["game"], "id": pack["id"], "name": pack["name"],
-            "words": len(keys), "score": score, "level": level(score),
+            "words": len(keys), "score": score, "level": level(score, editorial_level),
+            "scoreLevel": level(score),
             "median": round(statistics.median(scores), 1),
             "min": round(min(scores), 1), "max": round(max(scores), 1),
             "ratedWords": rated, "estimatedWords": len(keys) - rated,

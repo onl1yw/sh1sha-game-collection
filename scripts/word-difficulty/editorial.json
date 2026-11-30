@@ -1,0 +1,8 @@
+{
+  "slang": {
+    "level": 1,
+    "reason": "User-approved easy label for familiar youth slang; the noun regressor score is retained unchanged.",
+    "excludedGameplayWords": ["аура", "база"],
+    "exclusionReason": "Published homograph ratings do not distinguish ordinary noun meanings from the slang senses in this pack."
+  }
+}

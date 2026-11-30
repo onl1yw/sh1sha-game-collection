@@ -78,6 +78,8 @@ text label and one to three bars: green for easy, yellow for medium, and red
 for hard. At 60 or higher it shows “Безумие” with a red Lucide `Skull` instead
 of bars. The medium band is 48–50 inclusive; scores above 50 and below 60 are
 hard. It uses existing semantic color tokens in both appearance modes.
+An optional editorial level takes precedence for the badge and sorting group
+without changing its audited score; level 1 uses the same green easy treatment.
 Provenance and provisional flags remain in the audit data, not in player copy.
 Missing metadata gets an explicit unrated label.
 

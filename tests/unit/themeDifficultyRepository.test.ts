@@ -6,7 +6,7 @@ import type { ThemeDifficulty } from "../../src/shared/lib/themeDifficulty";
 
 const difficulty: ThemeDifficulty = {
   method: "sombrero-rubert-v1", score: 49.3, ratedWords: 8, estimatedWords: 2,
-  provisional: false, contentHash: "a".repeat(64),
+  provisional: false, contentHash: "a".repeat(64), editorialLevel: 1,
 };
 const words = Array.from({ length: 10 }, (_, index) => `Слово ${index}`);
 

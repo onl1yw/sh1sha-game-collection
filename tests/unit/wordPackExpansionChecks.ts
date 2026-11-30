@@ -5,6 +5,7 @@ import { expect } from "vitest";
 
 export const EXPANSION_PACKS = [
   { id: "everyday", name: "На каждый день", words: 250, spy: 160 },
+  { id: "slang", name: "На сленге", words: 87, spy: 87 },
   { id: "think-a-little", name: "Есть над чем подумать", words: 200, spy: 200 },
   { id: "explain-harder", name: "Объясни посложнее", words: 250, spy: 100 },
   { id: "insane", name: "Зубодробительный", words: 100, spy: 100 },

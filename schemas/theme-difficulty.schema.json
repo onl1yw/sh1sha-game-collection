@@ -8,6 +8,7 @@
   "properties": {
     "method": { "const": "sombrero-rubert-v1" },
     "score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "editorialLevel": { "type": "integer", "enum": [1, 2, 3, 4] },
     "ratedWords": { "type": "integer", "minimum": 0, "maximum": 300 },
     "estimatedWords": { "type": "integer", "minimum": 0, "maximum": 300 },
     "provisional": { "type": "boolean" },

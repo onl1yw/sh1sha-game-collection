@@ -30,14 +30,15 @@
   ],
   "torch": "2.15.0",
   "device": "mps",
-  "uniqueWords": 2250,
+  "uniqueWords": 2337,
   "ratedWords": 1003,
-  "estimatedWords": 1247,
+  "estimatedWords": 1334,
   "notes": [
     "Published E ratings and model outputs share a scale; dictionary diff buckets do not.",
     "No model was trained or fine-tuned in this project.",
     "In-sample overlap diagnostics are not a held-out evaluation.",
     "Names, brands and phrases are outside the model's documented Russian-noun scope.",
-    "Scores estimate explanation difficulty, not gesture difficulty or Spy win probability."
+    "Scores estimate explanation difficulty, not gesture difficulty or Spy win probability.",
+    "87 approved slang entries were scored on November 30, 2026 with the same pinned model. Editorial labels and homograph exclusions are recorded in editorial.json; numerical scores are unchanged."
   ]
 }
