@@ -25,19 +25,23 @@ afterEach(() => {
 
 describe("shared swipe word card", () => {
   it.each([
-    { endX: 164, outcome: "correct" },
-    { endX: 36, outcome: "skipped" },
-  ] as const)("commits $outcome once after animation and preserves the outgoing word", ({ endX, outcome }) => {
+    { endX: 164, endY: 0, outcome: "correct" },
+    { endX: 36, endY: 0, outcome: "skipped" },
+    { endX: 164, endY: 240, outcome: "correct" },
+    { endX: 164, endY: -240, outcome: "correct" },
+    { endX: 36, endY: 240, outcome: "skipped" },
+    { endX: 36, endY: -240, outcome: "skipped" },
+  ] as const)("commits $outcome at ($endX, $endY) after animation and preserves the outgoing word", ({ endX, endY, outcome }) => {
     const onOutcome = vi.fn();
     const onTransitionChange = vi.fn();
     const props = { onOutcome, onTransitionChange };
     const card = renderCard(props);
     act(() => {
       pointer(card, "pointerdown", 100);
-      pointer(card, "pointermove", endX);
+      pointer(card, "pointermove", endX, { clientY: endY });
     });
     expect(card.dataset.direction).toBe(outcome);
-    act(() => pointer(card, "pointerup", endX));
+    act(() => pointer(card, "pointerup", endX, { clientY: endY }));
     expect(card.dataset.exiting).toBe(outcome);
     expect(onOutcome).not.toHaveBeenCalled();
     expect(onTransitionChange).toHaveBeenCalledWith(true);
