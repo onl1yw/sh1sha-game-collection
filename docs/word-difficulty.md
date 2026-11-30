@@ -48,15 +48,17 @@ cutoffs are our display convention, not labels supplied by the dataset:
 
 | Pack mean E | Badge |
 | --- | --- |
-| Below 50 | Лёгкая |
-| 50 to below 55 | Средняя |
-| 55 or more | Сложная |
+| Below 48 | Лёгкая |
+| 48 through 50, inclusive | Средняя |
+| Above 50 and below 60 | Сложная |
+| 60 or more | Безумие |
 
 Sorting uses the score, so packs sharing a badge can still have a meaningful
 order. Ties preserve catalog order. Unrated future packs appear last in either
 direction. The compact icon control offers “Сначала сложнее” and “Сначала
 легче”. Sorting is local to the mounted selector and never changes selections
-or theme files. Badge bars use green, yellow, and red respectively.
+or theme files. Badge bars use green, yellow, and red for the first three
+levels. “Безумие” uses a red Lucide `Skull` instead of bars.
 
 The internal `provisional` flag is set when more than half the words are model
 estimates, or more than a quarter are outside common-noun scope. Neither this
@@ -84,8 +86,9 @@ no win probability is implied.
 | Объясни посложнее | 53.4 | 53.0 |
 | Зубодробительный | 60.3 | 60.3 |
 
-The intended order is supported, but the packs overlap. The harder pack falls
-inside the medium display band. For example, the published rating for
+The intended order is supported, but the packs overlap. The everyday pack is
+easy, both think-a-little and explain-harder are hard, and insane has its own
+top label. These labels do not change the underlying scores. For example, the published rating for
 `синоним` is 42.5 while the model predicts about 57.6; the published rating
 takes priority. `шпингалет`, in the everyday pack, has a published rating of
 59.7. These existing packs keep their vocabulary.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "themes": [
     {"id": "everyday", "file": "everyday.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 46.8, "ratedWords": 119, "estimatedWords": 41, "provisional": false, "contentHash": "c36cbfd26c4c8dc067d51d77d568c3e92fd3e4643389e2c60c249373a78cbfb6"}},
-    {"id": "think-a-little", "file": "think-a-little.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 50.8, "ratedWords": 131, "estimatedWords": 69, "provisional": false, "contentHash": "3af8a17bf366d9866fc826c9ca517275ebcdd0501d1f7bde7709a3f9af58da25"}},
+    {"id": "think-a-little", "file": "think-a-little.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 50.8, "ratedWords": 131, "estimatedWords": 69, "provisional": false, "contentHash": "c0799b3d38ed451c16ad33be67bd8c4ee1a6ea5a5ab9ca9b837058292189c8a6"}},
     {"id": "explain-harder", "file": "explain-harder.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 53.0, "ratedWords": 75, "estimatedWords": 25, "provisional": false, "contentHash": "a62c4f44137f67d5b75f46108380c1585e72dbeab9b625f55c46d6483091adfe"}},
     {"id": "insane", "file": "insane.json", "enabled": true, "sensitive": false, "difficulty": {"method": "sombrero-rubert-v1", "score": 60.3, "ratedWords": 10, "estimatedWords": 90, "provisional": true, "contentHash": "18d4d2bb4aea802fbdfb2b1d351ef18feffe0658bbbc01911534fdb8c7f3b981"}},
     {"id": "people-activities", "file": "people-activities.json", "enabled": true, "difficulty": {"method": "sombrero-rubert-v1", "score": 48.5, "ratedWords": 100, "estimatedWords": 60, "provisional": false, "contentHash": "5ad4ddb2e2ba07aa26bfc5e4f9072de149b5a35d6d6d5404f76d28097085ade7"}},

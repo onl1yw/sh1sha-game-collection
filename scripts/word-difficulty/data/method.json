@@ -9,8 +9,15 @@
   "checkpointSha256": "fc3b038cecf911749fdaa23c068968b0e28f0f3d1693cc07123ce2544e33e380",
   "aggregation": "arithmetic mean over unique normalized entries",
   "levelBoundaries": [
+    48,
     50,
-    55
+    60
+  ],
+  "levelBoundaryRules": [
+    "score < 48",
+    "48 <= score <= 50",
+    "50 < score < 60",
+    "score >= 60"
   ],
   "provisionalRule": "more than half predicted, or more than a quarter outside common-noun scope",
   "entityPacks": [

@@ -31,10 +31,11 @@ function isCount(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= 0;
 }
 
-export function difficultyLevel(score: number): { label: string; bars: number } {
-  if (score < 50) return { label: "Лёгкая", bars: 1 };
-  if (score < 55) return { label: "Средняя", bars: 2 };
-  return { label: "Сложная", bars: 3 };
+export function difficultyLevel(score: number): { label: string; level: 1 | 2 | 3 | 4 } {
+  if (score < 48) return { label: "Лёгкая", level: 1 };
+  if (score <= 50) return { label: "Средняя", level: 2 };
+  if (score < 60) return { label: "Сложная", level: 3 };
+  return { label: "Безумие", level: 4 };
 }
 
 export function sortByDifficulty<T extends { difficulty?: ThemeDifficulty }>(

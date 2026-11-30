@@ -31,5 +31,11 @@
 .scale > span:nth-child(3) { height: 12px; }
 .badge[data-level="1"] { --difficulty-color: var(--color-success); }
 .badge[data-level="2"] { --difficulty-color: var(--color-accent-strong); }
-.badge[data-level="3"] { --difficulty-color: var(--color-danger); }
+.badge[data-level="3"],
+.badge[data-level="4"] { --difficulty-color: var(--color-danger); }
 .scale > span[data-filled="true"] { background: var(--difficulty-color); }
+
+.skull {
+  color: var(--difficulty-color);
+  flex-shrink: 0;
+}
