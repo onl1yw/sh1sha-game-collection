@@ -1,5 +1,6 @@
 import { Clock3, Medal } from "lucide-react";
 
+import { formatDuration } from "../../../../shared/lib/formatDuration";
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
@@ -8,7 +9,6 @@ import { SettingsButton } from "../../../../shared/ui/SettingsButton";
 import { leadingHatTeamIds } from "../../domain/scoring";
 import type { HatSession } from "../../domain/types";
 import { formatHatTurns, formatHatWords } from "../stagePresentation";
-import { formatDuration } from "../turn/useTurnTimer";
 import styles from "./HatResultsScreen.module.css";
 
 export interface HatResultsScreenProps {

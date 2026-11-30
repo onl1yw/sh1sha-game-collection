@@ -97,11 +97,30 @@ describe("Hat active turn screen", () => {
     expect(onCorrect).toHaveBeenCalledWith(0);
     expect(onExpire).toHaveBeenCalledOnce();
   });
+
+  it("commits a skip before deferred expiry and ignores more input at zero", () => {
+    const calls: string[] = [];
+    renderActive({ onSkip: () => calls.push("skipped"), onExpire: () => calls.push("expired") });
+    act(() => findButton("Пропустить слово").click());
+    act(() => vi.advanceTimersByTime(10_200));
+    expect(calls).toEqual([]);
+    const card = container.querySelector<HTMLElement>('[role="group"]');
+    act(() => {
+      card?.dispatchEvent(new Event("animationend", { bubbles: true }));
+      card?.dispatchEvent(new Event("animationend", { bubbles: true }));
+      card?.dispatchEvent(new Event("webkitAnimationEnd", { bubbles: true }));
+    });
+    expect(calls).toEqual(["skipped", "expired"]);
+    expect(findButton("Пропустить слово").disabled).toBe(true);
+    act(() => findButton("Пропустить слово").click());
+    expect(calls).toEqual(["skipped", "expired"]);
+  });
 });
 
 function renderActive(overrides: {
   paused?: boolean;
   onCorrect?: (remainingMs: number) => void;
+  onSkip?: () => void;
   onExpire?: () => void;
 } = {}): void {
   act(() => root.render(
@@ -112,7 +131,7 @@ function renderActive(overrides: {
       onExit={vi.fn()}
       onOpenSettings={vi.fn()}
       onCorrect={overrides.onCorrect ?? vi.fn()}
-      onSkip={vi.fn()}
+      onSkip={overrides.onSkip ?? vi.fn()}
       onExpire={overrides.onExpire ?? vi.fn()}
     />,
   ));

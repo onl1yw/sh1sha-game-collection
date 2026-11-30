@@ -3,8 +3,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { ThemeSelector } from "../../src/games/alias/features/setup/ThemeSelector";
-import { HatThemeSelector } from "../../src/games/hat/features/setup/HatThemeSelector";
+import { WordPackSelector } from "../../src/shared/ui/WordPackSelector";
 import { ThemeSelectionScreen } from "../../src/games/spy/features/theme-selection/ThemeSelectionScreen";
 import type { AliasTheme } from "../../src/games/alias/domain/theme";
 import type { ThemeDifficulty } from "../../src/shared/lib/themeDifficulty";
@@ -34,9 +33,12 @@ const themes: AliasTheme[] = [
 ];
 
 describe("word pack difficulty controls", () => {
-  it.each([ThemeSelector, HatThemeSelector])("sorts without changing selected packs", (Selector) => {
+  it("sorts without changing selected packs", () => {
     const toggle = vi.fn();
-    act(() => root.render(<Selector themes={themes} selectedIds={["hard"]} onToggle={toggle} />));
+    act(() => root.render(<WordPackSelector
+      themes={themes} selectedIds={["hard"]} hint="Можно смешать наборы." onToggle={toggle}
+    />));
+    expect(container.textContent).toContain("Можно смешать наборы.");
     expect(titles()).toEqual(["Простая тема", "Трудная тема", "Новая тема"]);
     const selected = container.querySelector('[role="switch"][aria-checked="true"]');
     expect(selected?.getAttribute("aria-label")).toContain("Трудная тема");

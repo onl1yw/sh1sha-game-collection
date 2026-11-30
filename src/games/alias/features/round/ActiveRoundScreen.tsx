@@ -1,16 +1,15 @@
-import { Check, X } from "lucide-react";
 import { useState } from "react";
 
+import { useTimedWordCard } from "../../../../shared/hooks/useTimedWordCard";
+import { formatDuration } from "../../../../shared/lib/formatDuration";
 import { AppShell } from "../../../../shared/ui/AppShell";
-import { Button } from "../../../../shared/ui/Button";
 import { GameExitAction } from "../../../../shared/ui/GameExitAction";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { SwipeWordCard } from "../../../../shared/ui/SwipeWordCard";
+import { WordOutcomeControls } from "../../../../shared/ui/WordOutcomeControls";
 import { wordAt } from "../../domain/deck";
 import type { AliasSession, WordOutcome } from "../../domain/types";
-import { useRoundTimer } from "./useRoundTimer";
-import { WordCard } from "./WordCard";
-import styles from "./ActiveRoundScreen.module.css";
 
 export interface ActiveRoundScreenProps {
   session: AliasSession;
@@ -22,46 +21,24 @@ export interface ActiveRoundScreenProps {
 }
 
 export function ActiveRoundScreen(props: ActiveRoundScreenProps) {
-  const [cardExiting, setCardExiting] = useState(false);
   const [exitConfirming, setExitConfirming] = useState(false);
-  const interactionsPaused = props.paused || exitConfirming;
-  const remaining = useRoundTimer(
-    props.session.setup.durationSeconds,
-    props.onExpire,
-    interactionsPaused,
-  );
+  const { remainingMs, cardProps, controlsProps } = useTimedWordCard({
+    durationMs: props.session.setup.durationSeconds * 1000,
+    paused: props.paused || exitConfirming,
+    onOutcome: (outcome) => props.onMark(outcome),
+    onExpire: props.onExpire,
+    countdownOptions: { tickMs: 200, resolutionMs: 1000 },
+  });
   const team = props.session.setup.teams[props.session.activeTeamIndex];
   const word = wordAt(props.session.deck, props.session.cursor);
   return (
     <AppShell
       ariaLabel="Раунд Alias"
-      actions={(
-        <div className={styles.actions}>
-          <Button
-            className={styles.action}
-            variant="secondary"
-            aria-label="Пропустить слово"
-            disabled={cardExiting || interactionsPaused}
-            onClick={() => props.onMark("skipped")}
-          >
-            <X aria-hidden="true" size={28} />
-            <span>Пропустить</span>
-          </Button>
-          <Button
-            className={styles.action}
-            aria-label="Слово угадано"
-            disabled={cardExiting || interactionsPaused}
-            onClick={() => props.onMark("correct")}
-          >
-            <Check aria-hidden="true" size={30} />
-            <span>Угадано</span>
-          </Button>
-        </div>
-      )}
+      actions={<WordOutcomeControls {...controlsProps} />}
     >
       <ScreenHeader
         eyebrow={team?.name ?? "Команда"}
-        title={formatTime(remaining)}
+        title={formatDuration(remainingMs)}
         description="Осталось времени"
         leadingAction={(
           <GameExitAction
@@ -71,15 +48,11 @@ export function ActiveRoundScreen(props: ActiveRoundScreenProps) {
         )}
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
-      <WordCard
+      <SwipeWordCard
+        {...cardProps}
         word={word}
-        onSwipe={props.onMark}
-        onTransitionChange={setCardExiting}
+        prompt="Объясните слово"
       />
     </AppShell>
   );
-}
-
-function formatTime(seconds: number): string {
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

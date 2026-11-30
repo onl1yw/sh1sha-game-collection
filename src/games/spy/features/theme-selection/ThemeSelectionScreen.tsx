@@ -8,7 +8,7 @@ import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
 import { ThemeDifficultyBadge } from "../../../../shared/ui/ThemeDifficultyBadge";
 import { ThemeSortControl } from "../../../../shared/ui/ThemeSortControl";
-import { getThemeIcon } from "./themeIconRegistry";
+import { getWordPackIcon } from "../../../../shared/ui/wordPackIcons";
 import styles from "./ThemeSelectionScreen.module.css";
 
 export interface ThemeOption {
@@ -78,7 +78,7 @@ export function ThemeSelectionScreen({
         {sortByDifficulty(themes, sortOrder).map((theme) => (
           <InteractiveCard
             key={theme.id}
-            Icon={getThemeIcon(theme.id)}
+            Icon={getWordPackIcon(theme.id)}
             title={theme.name}
             description={theme.description}
             meta={<ThemeDifficultyBadge difficulty={theme.difficulty} />}
