@@ -22,7 +22,8 @@ import type { HatSession } from "../../../src/games/hat/domain/types";
 describe("Hat domain", () => {
   it("accepts one team and validates word and timer limits", () => {
     const setup = {
-      ...createInitialHatSetup(["cinema"]),
+      ...createInitialHatSetup(),
+      selectedThemeIds: ["cinema"],
       teams: [{ id: "solo", name: "Одна команда" }],
       wordCount: 10,
       durationSeconds: 30,
@@ -41,9 +42,11 @@ describe("Hat domain", () => {
     }, 10)).toBe(false);
   });
 
-  it("starts with every supplied theme selected for a mixed pool", () => {
-    expect(createInitialHatSetup(["cinema", "physics", "cinema"]).selectedThemeIds)
-      .toEqual(["cinema", "physics"]);
+  it("requires a player to choose a theme before starting", () => {
+    const setup = createInitialHatSetup();
+    expect(setup.selectedThemeIds).toEqual([]);
+    expect(hatSetupIsValid(setup, 40)).toBe(false);
+    expect(hatSetupIsValid({ ...setup, selectedThemeIds: ["cinema"] }, 40)).toBe(true);
   });
 
   it("selects an exact unique master pool across chosen themes", () => {
