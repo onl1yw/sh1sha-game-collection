@@ -20,6 +20,7 @@ const callbacks = {
   onLoverModeChange: vi.fn(),
   onManiacChange: vi.fn(),
   onHostByLotChange: vi.fn(),
+  onAiHostChange: vi.fn(),
   onRevealRolesChange: vi.fn(),
   onBack: vi.fn(),
   onOpenSettings: vi.fn(),
@@ -61,6 +62,7 @@ describe("MafiaSetupScreen", () => {
     const maniac = switchByLabel("Включить: Маньяк");
     const lover = switchByLabel("Включить: Любовница");
     const host = switchByLabel("Выбирать ведущего по жеребьёвке");
+    const aiHost = switchByLabel("ИИ-ведущий");
     const reveal = switchByLabel("Раскрывать роли выбывших игроков");
 
     expect([don, commissioner, doctor, lover, maniac, host, reveal].every(
@@ -68,15 +70,18 @@ describe("MafiaSetupScreen", () => {
     )).toBe(true);
     expect(don.getAttribute("aria-checked")).toBe("false");
     expect(host.getAttribute("aria-checked")).toBe("false");
+    expect(aiHost.getAttribute("aria-checked")).toBe("false");
     expect(reveal.getAttribute("aria-checked")).toBe("true");
 
     act(() => don.click());
     act(() => lover.click());
     act(() => host.click());
     act(() => reveal.click());
+    act(() => aiHost.click());
     expect(callbacks.onDonChange).toHaveBeenCalledWith(true);
     expect(callbacks.onLoverChange).toHaveBeenCalledWith(true);
     expect(callbacks.onHostByLotChange).toHaveBeenCalledWith(true);
+    expect(callbacks.onAiHostChange).toHaveBeenCalledWith(true);
     expect(callbacks.onRevealRolesChange).toHaveBeenCalledWith(false);
   });
 
@@ -128,6 +133,7 @@ function renderSetup(playerCount: number, lover = false, disabledReason: string 
       loverMode="protect-and-link"
       maniac={false}
       hostByLot={false}
+      aiHost={false}
       revealRoles
     />,
   ));

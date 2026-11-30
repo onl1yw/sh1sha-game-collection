@@ -1,9 +1,9 @@
 # Mafia
 
-Mafia is a social deduction game for 5–12 active players. The phone deals
-secret roles, resolves actions, records public eliminations, and determines the
-winning team. It can guide the night by itself, or one additional participant
-can be selected as Host by the same private role lottery.
+Mafia is a social deduction game for 5–12 active players. By default, the phone
+deals secret roles and then shows a night-order reference for a human moderator.
+The optional **AI host** setting enables the existing narrated flow: the phone
+resolves actions, records eliminations, and determines the winning team.
 
 Player-facing copy is intentionally Russian. Source code, tests, and this
 documentation follow the repository's English contribution contract.
@@ -14,6 +14,7 @@ documentation follow the repository's English contribution contract.
 - editable ordinary Mafia count;
 - optional Don, Commissioner, Doctor, Lover, and Maniac roles;
 - optional neutral Host selected by lot;
+- human-host reference screen by default, with optional AI hosting;
 - Civilians automatically fill every unused seat;
 - click-to-flip secret role cards with reduced-motion support;
 - pre-generated offline Russian narration with browser Speech Synthesis as a
@@ -58,24 +59,36 @@ valid minimum roster.
 
 ## Host modes
 
-With **Host by lot** disabled, the phone is the moderator and spoken narration
-is required during the closed-eye night. With it enabled, setup adds a single
-neutral Host card to the shuffled deck. Enabling it at the five-player minimum
-automatically adds a sixth name. Up to 13 participants are accepted for 12
-active players plus the Host.
+**AI host** (`aiHost`) defaults to `false`. After the final private role card is
+hidden, human mode enters `host-guide`: only a numbered list of configured roles
+and their actions. It reuses the domain night plan and existing role copy, with
+the title `Мафия` and subtitle `Памятка для ведущего`. It has no introductory
+panels, night/day headings, player names, or secret assignments.
+The human moderator handles actions, deaths, discussion, and voting offline.
+The reference remains available until the user confirms finishing the game.
+No narration or automatic night timers run in this mode, and sound is optional.
 
-The selected Host receives the same private flip-card deal, then stays outside
-the alive-player set. The Host cannot be targeted, vote, be eliminated, or
-affect a team's win calculation, but remains visible in the final role list.
-During the night the Host keeps the phone, reads its prompts, and hands it to
-the called role. This mode may start while speech is muted or unsupported.
+With **Host by lot** enabled, setup adds a neutral Host card to the private
+lottery. At the five-player minimum it adds a sixth participant; at most 13
+participants are allowed for 12 active players plus the Host. Otherwise the
+group chooses a moderator in advance and excludes them from the player roster.
+The lottery Host stays outside the alive-player set and does not vote.
+
+Enabling **AI host** clears and disables **Host by lot**. If necessary, a
+13-person roster is reduced to the 12-player limit using the normal setup
+constraints. Both the reducer and domain validation reject the combination.
+The AI setting selects the existing prerecorded/fallback narration and game
+state machine; it does not introduce a generative AI service.
 
 ## Game loop
 
 ```text
 setup
 → private role deal
-→ night cover
+→ human-host guide (default)
+
+With AI host enabled:
+private role deal → night cover
 → ordered night actions
 → dawn
 → discussion
@@ -121,7 +134,7 @@ other night actions and still resolves if she is killed later that night. If the
 role is already dead while roles remain hidden, its ordinary dummy step keeps
 the wake order private.
 
-Every night starts with a three-second eyes-closed countdown. A living role then
+In AI mode every night starts with a three-second eyes-closed countdown. A living role then
 waits for an explicit target confirmation and is never skipped by a timer.
 Private checks stay visible until that player explicitly hides the result.
 Every completed role is followed by the same visible `3 → 2 → 1 → 0` closing
@@ -154,8 +167,7 @@ injected into `MafiaGameProvider` for tests.
 Every spoken instruction also appears on screen. During a phone-hosted
 closed-eye night, spoken role calls are the private coordination channel. That
 mode cannot start while sound is muted or neither recorded playback nor the
-fallback is available. A selected human Host can instead read the same prompts
-without speech.
+fallback is available. Human mode shows its reference without speech.
 
 The settings action remains available throughout the game. Opening it pauses
 narration without unmounting the active Mafia state. Sound enablement and a
@@ -176,7 +188,7 @@ is intentionally kept under ignored `.local-audio-tools/`.
 src/games/mafia/
   domain/           pure roles, validation, dealing, night resolution, wins
   app/              reducer, phase transitions, commands, narration port
-  features/         setup, secret deal, night, day, vote, and results screens
+  features/         setup, secret deal, host guide, night, day, and results
   infrastructure/   cryptographic randomness and audio playback
 ```
 
@@ -190,6 +202,9 @@ interaction. The game does not import Spy or any other concrete game.
 Focused tests cover:
 
 - default and custom role composition;
+- human hosting by default, AI/lottery exclusion, and mode-specific deal exits;
+- ordered host references without secret assignments, finish confirmation,
+  and silent human-mode narration;
 - Host dealing, active-player exclusion, and neutral win accounting;
 - setup validation and role constraints;
 - deterministic dealing with injected randomness;

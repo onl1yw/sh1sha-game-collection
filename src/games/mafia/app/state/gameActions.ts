@@ -13,6 +13,7 @@ export type MafiaGameAction =
   | { type: "set-unique-role"; role: EditableUniqueRole; count: UniqueRoleCount }
   | { type: "set-lover-mode"; mode: LoverMode }
   | { type: "set-host-by-lot"; enabled: boolean }
+  | { type: "set-ai-host"; enabled: boolean }
   | { type: "set-death-reveal"; reveal: boolean }
   | { type: "roles-dealt"; assignments: RoleAssignment[]; playerNames: ReadonlyMap<string, string> }
   | { type: "reveal-role" }

@@ -17,6 +17,7 @@
   gap: var(--space-sm);
   grid-template-columns: 2.25rem minmax(0, 1fr) auto;
   min-height: 4rem;
+  padding-block: var(--space-sm);
 }
 
 .row + .row {
@@ -29,4 +30,20 @@
 
 .title {
   font-weight: 800;
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+.row[data-disabled="true"],
+.row[data-disabled="true"] > svg {
+  color: var(--color-text-muted);
 }

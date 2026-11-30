@@ -11,6 +11,7 @@ import {
 import {
   setMafiaCount,
   setHostByLot,
+  setAiHost,
   setPlayerCount,
   setupOnly,
   setUniqueRole,
@@ -39,6 +40,8 @@ export function mafiaGameReducer(
       });
     case "set-host-by-lot":
       return setHostByLot(state, action.enabled);
+    case "set-ai-host":
+      return setAiHost(state, action.enabled);
     case "set-death-reveal":
       return setupOnly(state, {
         roleSetup: {
@@ -118,5 +121,7 @@ function hideRole(state: MafiaGameState): MafiaGameState {
   const nextIndex = state.phase.playerIndex + 1;
   return nextIndex < state.players.length
     ? { ...state, phase: { kind: "deal-cover", playerIndex: nextIndex } }
-    : { ...state, phase: { kind: "night-cover", nightNumber: 1 } };
+    : { ...state, phase: state.roleSetup.aiHost
+      ? { kind: "night-cover", nightNumber: 1 }
+      : { kind: "host-guide" } };
 }

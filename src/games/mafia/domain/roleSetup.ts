@@ -75,6 +75,7 @@ function setup(
     lover: 0,
     loverMode: "protect-and-link",
     maniac: 0,
+    aiHost: false,
     hostByLot: false,
     deathReveal: "always",
   };

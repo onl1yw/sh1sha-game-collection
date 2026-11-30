@@ -13,6 +13,7 @@ export interface MafiaGameCommands {
   ) => void;
   setLoverMode: (mode: LoverMode) => void;
   setHostByLot: (enabled: boolean) => void;
+  setAiHost: (enabled: boolean) => void;
   setRevealRoles: (reveal: boolean) => void;
   startGame: () => void;
   revealRole: () => void;

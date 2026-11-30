@@ -12,7 +12,7 @@ export const gameModule = defineGame({
   title: "Alias",
   description: "Объясняйте слова своей команде",
   Icon: MessagesSquare,
-  iconTone: "danger",
+  iconTone: "accent",
   order: 30,
   load: () => import("./AliasGame"),
 });

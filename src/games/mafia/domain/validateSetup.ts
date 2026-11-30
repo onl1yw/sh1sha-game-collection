@@ -40,6 +40,11 @@ export function validateSetup(
   if (typeof roleSetup.hostByLot !== "boolean") {
     errors.push("Неизвестная настройка ведущего");
   }
+  if (typeof roleSetup.aiHost !== "boolean") {
+    errors.push("Неизвестная настройка ИИ-ведущего");
+  } else if (roleSetup.aiHost && roleSetup.hostByLot) {
+    errors.push("Выберите ИИ-ведущего или ведущего по жеребьёвке");
+  }
 
   if (!Number.isInteger(roleSetup.ordinaryMafiaCount)
     || roleSetup.ordinaryMafiaCount < 1) {

@@ -29,6 +29,7 @@ export interface RoleSetup {
   lover: UniqueRoleCount;
   loverMode: LoverMode;
   maniac: UniqueRoleCount;
+  aiHost: boolean;
   hostByLot: boolean;
   deathReveal: DeathReveal;
 }

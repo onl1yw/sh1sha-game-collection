@@ -9,6 +9,7 @@ export type MafiaGamePhase =
   | { kind: "setup" }
   | { kind: "deal-cover"; playerIndex: number }
   | { kind: "deal-role"; playerIndex: number }
+  | { kind: "host-guide" }
   | { kind: "night-cover"; nightNumber: number }
   | NightStepPhase
   | NightFeedbackPhase

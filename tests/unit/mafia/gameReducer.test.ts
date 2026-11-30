@@ -237,7 +237,7 @@ function stateForRoles(roles: readonly MafiaRole[]): MafiaGameState {
   return {
     ...createInitialGameState(),
     players,
-    roleSetup: getDefaultRoleSetup(roles.length),
+    roleSetup: { ...getDefaultRoleSetup(roles.length), aiHost: true },
     assignments: assignmentsFor(roles),
     alivePlayerIds: players.map((player) => player.id),
   };
