@@ -41,8 +41,9 @@ src/
     alias/                    independent team, timer, scoring, and word game
     hat/                      fixed-pool, three-stage team word game
   shared/ui/                 shared visual primitives and word-game controls
-  shared/hooks/              reusable countdown and animation coordination
+  shared/hooks/              catalog, countdown, and animation lifecycle
   shared/lib/                pure display and metadata helpers
+  shared/infrastructure/     HTTP JSON transport and flat-catalog orchestration
 ```
 
 ## Platform
@@ -103,16 +104,25 @@ or composition root.
 Screens and small UI components. They receive data and callbacks through props,
 use `shared/ui`, and do not access infrastructure directly.
 
-## Shared UI
+## Shared modules
 
 `src/shared/ui` contains reusable visual primitives and presentation components
 with small structural contracts, such as word text and pack display metadata.
-`src/shared/hooks` owns reusable countdown and animation coordination. Shared
-code does not import the platform or any game and does not implement game
-rules, scoring, content loading, or persistence. Alias and Hat reuse the same
-swipe card, outcome controls, pack selector, and timed-card coordination;
-their domain models and state machines remain separate. Component contracts
-are documented in `docs/ui-components.md`.
+`src/shared/hooks` owns catalog, countdown, and animation lifecycle. Shared code
+does not import the platform or any game and does not implement game rules,
+scoring, or persistence. Alias and Hat reuse setup fields, word-card controls,
+and lifecycle hooks; their domain models and state machines remain separate.
+
+`src/shared/infrastructure` provides generic JSON transport and flat-catalog
+loading. Game adapters inject their parsers, directories, and catalog messages.
+Spy reuses JSON transport while retaining its grouped schema and structured
+error reporting. Concrete adapters still belong in composition roots, never
+in domain or game UI. No architecture checks are relaxed for shared adapters.
+
+The [shared-module catalog](shared-modules.md) links APIs, examples, source, and
+tests. The [UI reference](ui-components.md) describes visual behavior. Every new
+shared module must be documented in the catalog in the same PR; update its
+entry when the contract changes.
 
 ## Game content
 

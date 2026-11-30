@@ -19,6 +19,8 @@ use the locale intentionally supported by that game.
 ## Start here
 
 1. Read `README.md` and `CONTRIBUTING.md`.
+   Before changing UI, hooks, helpers, or loaders, read `docs/shared-modules.md`
+   and reuse an existing shared contract when it fits.
 2. For a new game, read `docs/adding-a-game.md` and run:
 
    ```bash
@@ -57,6 +59,10 @@ checker to make a feature pass.
 - Keep every source, test, style, script, and documentation file at or below
   300 lines. Split by responsibility before reaching the limit.
 - Reuse components from `src/shared/ui/` before inventing game-local variants.
+- Document every new shared component, hook, helper, or adapter in
+  `docs/shared-modules.md` in the same PR. Describe its purpose, public inputs
+  and callbacks, defaults/units, and ownership; link source, tests, and a usage
+  example. Update the entry whenever its public contract changes.
 - Keep unrelated refactors out of a focused pull request.
 - Never commit secrets, local theme packs, build output, browser recordings, or
   copied commercial word lists and artwork.

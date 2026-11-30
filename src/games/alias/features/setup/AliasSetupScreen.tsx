@@ -1,15 +1,14 @@
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
-import { NumberStepper } from "../../../../shared/ui/NumberStepper";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { TeamSetupFields } from "../../../../shared/ui/TeamSetupFields";
 import { WordPackSelector } from "../../../../shared/ui/WordPackSelector";
 import { ALIAS_LIMITS, createTeam } from "../../domain/setup";
 import type { AliasTheme } from "../../domain/theme";
 import type { AliasSetup, AliasTeam, WinCondition } from "../../domain/types";
 import { RoundSettings } from "./RoundSettings";
-import { TeamEditor } from "./TeamEditor";
 import styles from "./AliasSetupScreen.module.css";
 
 export interface AliasSetupScreenProps {
@@ -29,11 +28,6 @@ export interface AliasSetupScreenProps {
 }
 
 export function AliasSetupScreen(props: AliasSetupScreenProps) {
-  const changeTeamCount = (count: number) => {
-    const teams = props.setup.teams.slice(0, count);
-    while (teams.length < count) teams.push(createTeam(teams.length));
-    props.onTeamsChange(teams);
-  };
   const validationMessage = setupError(props.setup, props.themes);
 
   return (
@@ -51,21 +45,14 @@ export function AliasSetupScreen(props: AliasSetupScreenProps) {
         onBack={props.onBack}
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
-      <Card>
-        <NumberStepper
-          label="Команд"
-          value={props.setup.teams.length}
-          min={ALIAS_LIMITS.minTeams}
-          max={ALIAS_LIMITS.maxTeams}
-          onChange={changeTeamCount}
-        />
-      </Card>
-      <Card>
-        <TeamEditor
-          teams={props.setup.teams}
-          onRename={props.onTeamRename}
-        />
-      </Card>
+      <TeamSetupFields
+        teams={props.setup.teams}
+        min={ALIAS_LIMITS.minTeams}
+        max={ALIAS_LIMITS.maxTeams}
+        createTeam={createTeam}
+        onTeamsChange={props.onTeamsChange}
+        onRename={props.onTeamRename}
+      />
       <Card>
         <WordPackSelector
           themes={props.themes}

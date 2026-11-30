@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useReducer, useState } from "react";
+import { useMemo, useReducer } from "react";
 
 import type { GameHostProps } from "../../app/gameModule";
+import { useThemeCatalog } from "../../shared/hooks/useThemeCatalog";
 import { AliasScreenRouter } from "./app/AliasScreenRouter";
 import { aliasGameReducer } from "./app/state/gameReducer";
 import { createInitialSetup } from "./domain/setup";
-import type { AliasTheme } from "./domain/theme";
 import { HttpAliasThemeRepository } from "./infrastructure/themes/HttpAliasThemeRepository";
 
 export default function AliasGame({
@@ -14,23 +14,11 @@ export default function AliasGame({
   onOpenSettings,
 }: GameHostProps) {
   const repository = useMemo(() => new HttpAliasThemeRepository(), []);
-  const [catalog, setCatalog] = useState<{
-    status: "loading" | "ready";
-    themes: AliasTheme[];
-    errors: string[];
-  }>({ status: "loading", themes: [], errors: [] });
+  const catalog = useThemeCatalog(repository);
   const [state, dispatch] = useReducer(
     aliasGameReducer,
     { phase: "setup", setup: createInitialSetup() },
   );
-
-  useEffect(() => {
-    const controller = new AbortController();
-    void repository.loadThemes(controller.signal).then((result) => {
-      setCatalog({ status: "ready", themes: result.themes, errors: result.errors });
-    });
-    return () => controller.abort();
-  }, [repository]);
 
   const visibleThemes = catalog.themes.filter(
     (theme) => preferences.showSensitiveContent || !theme.sensitive,

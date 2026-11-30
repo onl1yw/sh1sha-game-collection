@@ -1,0 +1,15 @@
+.root {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.title {
+  align-items: center;
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: 2rem minmax(0, 1fr);
+}
+
+.title svg {
+  color: var(--color-accent-strong);
+}

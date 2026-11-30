@@ -1,8 +1,8 @@
-import { Clock3, MinusCircle } from "lucide-react";
+import { MinusCircle } from "lucide-react";
 
 import { ChoiceGroup } from "../../../../shared/ui/ChoiceGroup";
+import { DurationField } from "../../../../shared/ui/DurationField";
 import { NumberField } from "../../../../shared/ui/NumberField";
-import { PresetNumberField } from "../../../../shared/ui/PresetNumberField";
 import { Switch } from "../../../../shared/ui/Switch";
 import { ALIAS_LIMITS } from "../../domain/setup";
 import type { WinCondition } from "../../domain/types";
@@ -21,26 +21,14 @@ export function RoundSettings(props: RoundSettingsProps) {
   return (
     <div className={styles.root}>
       <h2 className={styles.title}>Правила</h2>
-      <div className={styles.setting}>
-        <div className={styles.settingTitle}>
-          <Clock3 aria-hidden="true" size={22} />
-          <strong>Время раунда</strong>
-        </div>
-        <PresetNumberField
-          label="Время раунда"
-          value={props.durationSeconds}
-          presets={[15, 30, 60].map((seconds) => ({
-            value: seconds,
-            label: `${seconds} сек`,
-          }))}
-          min={ALIAS_LIMITS.minDurationSeconds}
-          max={ALIAS_LIMITS.maxDurationSeconds}
-          customLabel="Своё время раунда"
-          customPlaceholder="XX"
-          suffix="сек"
-          onChange={props.onDurationChange}
-        />
-      </div>
+      <DurationField
+        label="Время раунда"
+        customLabel="Своё время раунда"
+        value={props.durationSeconds}
+        min={ALIAS_LIMITS.minDurationSeconds}
+        max={ALIAS_LIMITS.maxDurationSeconds}
+        onChange={props.onDurationChange}
+      />
       <div className={styles.setting}>
         <h3 className={styles.subtitle}>Пропуски</h3>
         <div className={styles.toggleRow}>
