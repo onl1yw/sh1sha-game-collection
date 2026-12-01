@@ -58,6 +58,11 @@ Appearance, sound, and content preferences live in the single platform
 [`SettingsScreen`](../src/features/settings/SettingsScreen.tsx). Games request
 it through `GameHostProps.onOpenSettings`, without importing the platform screen.
 
+`AppShell.focusOnMount` defaults to `true`, focusing its main region when mounted.
+Set it to `false` when the caller owns focus and scroll restoration, as in the
+[collection return flow](collection-intro.md). The caller must then choose an
+accessible focus target. See the [host-flow regression tests](../tests/unit/appSettingsFlow.test.tsx).
+
 ## Hooks, helpers, and adapters
 
 ### `useFitText`

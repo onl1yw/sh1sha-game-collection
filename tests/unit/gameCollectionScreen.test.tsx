@@ -11,6 +11,7 @@ let container: HTMLDivElement;
 let root: Root;
 
 beforeEach(() => {
+  vi.useFakeTimers();
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -20,18 +21,22 @@ afterEach(() => {
   act(() => root.unmount());
   container.remove();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("GameCollectionScreen", () => {
   it.each([false, true])("scrolls to the games and transfers focus (reduced motion: %s)", (reducedMotion) => {
     vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: reducedMotion })));
+    vi.stubGlobal("scrollTo", vi.fn());
     act(() => root.render(<GameCollectionScreen games={[]} onOpenSettings={vi.fn()} onOpenGame={vi.fn()} />));
     const games = container.querySelector<HTMLElement>('section[aria-label="Игры"]')!;
-    games.scrollIntoView = vi.fn();
+    games.style.scrollMarginTop = "200px";
+    games.getBoundingClientRect = () => ({ top: 840, width: 300 }) as DOMRect;
     const cue = container.querySelector<HTMLButtonElement>('[aria-label="Перейти к играм"]')!;
     expect(cue.getAttribute("aria-controls")).toBe(games.id);
     act(() => cue.click());
-    expect(games.scrollIntoView).toHaveBeenCalledWith({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+    act(() => vi.advanceTimersByTime(600));
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 640, behavior: "instant" });
     expect(document.activeElement).toBe(games);
   });
 

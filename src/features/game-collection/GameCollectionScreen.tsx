@@ -1,6 +1,6 @@
 import { ArrowRight, ChevronDown, FolderGit2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { useId, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 
 import { AppShell } from "../../shared/ui/AppShell";
 import { AppBar } from "../../shared/ui/AppBar";
@@ -16,6 +16,7 @@ const REPOSITORY_URL = "https://github.com/onl1yw/sh1sha-game-collection";
 export interface GameCollectionScreenProps {
   games: readonly GameCollectionItem[];
   showIntro?: boolean;
+  restoreScroll?: { x: number; y: number };
   onOpenSettings: () => void;
   onOpenGame: (gameId: string) => void;
 }
@@ -33,6 +34,7 @@ export interface GameCollectionItem {
 export function GameCollectionScreen({
   games,
   showIntro = true,
+  restoreScroll,
   onOpenSettings,
   onOpenGame,
 }: GameCollectionScreenProps) {
@@ -40,15 +42,17 @@ export function GameCollectionScreen({
   const gamesRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const spacerRef = useRef<HTMLDivElement>(null);
-  useCollectionIntro(showIntro, titleRef, spacerRef);
-  useIntroSnap(showIntro, gamesRef);
+  useCollectionIntro(showIntro, titleRef, spacerRef, restoreScroll);
+  const settleToGames = useIntroSnap(showIntro, gamesRef);
+  useLayoutEffect(() => {
+    if (restoreScroll) gamesRef.current?.focus({ preventScroll: true });
+  }, [restoreScroll]);
   const scrollToGames = () => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     gamesRef.current?.focus({ preventScroll: true });
-    gamesRef.current?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+    settleToGames();
   };
   return (
-    <AppShell ariaLabel="Коллекция игр">
+    <AppShell ariaLabel="Коллекция игр" focusOnMount={!restoreScroll}>
       <AppBar>
         <header className={styles.header}>
           <div className={styles.toolbar}>

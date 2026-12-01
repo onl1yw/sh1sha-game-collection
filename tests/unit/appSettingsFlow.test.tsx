@@ -11,6 +11,10 @@ let root: Root;
 
 beforeEach(() => {
   localStorage.clear();
+  vi.spyOn(window, "scrollTo").mockImplementation((x: number | ScrollToOptions, y?: number) => {
+    if (typeof x === "number") setWindowScroll(x, y ?? 0);
+    else if (x) setWindowScroll(x.left ?? 0, x.top ?? 0);
+  });
   container = document.createElement("div");
   document.body.append(container);
   root = createRoot(container);
@@ -26,15 +30,20 @@ afterEach(() => {
 });
 
 describe("application settings flow", () => {
-  it("shows the collection intro on arrival but skips it when returning from a game", async () => {
+  it("preserves the intro and catalog position when returning from a game", async () => {
     expect(container.querySelector('[aria-label="Перейти к играм"]')).not.toBeNull();
+    setWindowScroll(0, 713);
     await act(async () => {
       buttonByText("Мафия").click();
       await import("../../src/games/mafia/MafiaGame");
     });
+    setWindowScroll(0, 0);
     act(() => buttonByText("Назад").click());
     expect(container.querySelector('main[aria-label="Коллекция игр"]')).not.toBeNull();
-    expect(container.querySelector('[aria-label="Перейти к играм"]')).toBeNull();
+    expect(container.querySelector('[aria-label="Перейти к играм"]')).not.toBeNull();
+    expect(window.scrollY).toBe(713);
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ left: 0, top: 713, behavior: "instant" });
+    expect(document.activeElement).toBe(container.querySelector('section[aria-label="Игры"]'));
   });
 
   it("keeps Hat visible by default and after changing sensitive-content visibility", () => {
