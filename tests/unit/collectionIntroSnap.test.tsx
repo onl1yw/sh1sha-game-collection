@@ -21,7 +21,7 @@ function scroll(y: number) {
 function wheel(deltaY: number) {
   window.dispatchEvent(new WheelEvent("wheel", { deltaY }));
 }
-function settle() { act(() => vi.advanceTimersByTime(150)); }
+function settle() { act(() => vi.advanceTimersByTime(700)); }
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -44,15 +44,20 @@ afterEach(() => {
 
 describe("collection intro gesture settling", () => {
   it("completes a deliberate downward gesture below the sticky header", () => {
-    wheel(100); scroll(100); settle();
-    expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 640, behavior: "smooth" });
+    wheel(100); scroll(100);
+    act(() => vi.advanceTimersByTime(69));
+    expect(scrollTo).not.toHaveBeenCalled();
+    settle();
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 640, behavior: "instant" });
+    const calls = scrollTo.mock.calls.length;
+    expect(calls).toBeGreaterThan(1);
     scroll(400); settle();
-    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).toHaveBeenCalledTimes(calls);
   });
 
   it("returns a short gesture to the centered intro", () => {
     wheel(20); scroll(20); settle();
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: "instant" });
   });
 
   it("waits for the finger to release before finishing a swipe", () => {
@@ -60,7 +65,7 @@ describe("collection intro gesture settling", () => {
     scroll(100); settle();
     expect(scrollTo).not.toHaveBeenCalled();
     window.dispatchEvent(new Event("touchend")); settle();
-    expect(scrollTo).toHaveBeenCalledWith({ top: 640, behavior: "smooth" });
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 640, behavior: "instant" });
   });
 
   it("does not settle a cancelled touch", () => {
@@ -71,7 +76,7 @@ describe("collection intro gesture settling", () => {
 
   it("can return to the intro on a deliberate upward gesture", () => {
     scroll(640); wheel(-100); scroll(530); settle();
-    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "smooth" });
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: "instant" });
   });
 
   it("leaves the game list and programmatic scrolling alone", () => {
@@ -92,5 +97,32 @@ describe("collection intro gesture settling", () => {
     wheel(100); scroll(100);
     act(() => root.render(<Fixture enabled={false} />)); settle();
     expect(scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("interrupts automatic motion as soon as the user touches the page", () => {
+    wheel(100); scroll(100);
+    act(() => vi.advanceTimersByTime(200));
+    expect(scrollTo.mock.lastCall?.[0].top).toBeGreaterThan(100);
+    expect(scrollTo.mock.lastCall?.[0].top).toBeLessThan(640);
+    const calls = scrollTo.mock.calls.length;
+    window.dispatchEvent(new Event("touchstart")); settle();
+    expect(scrollTo).toHaveBeenCalledTimes(calls);
+  });
+
+  it("cancels an active animation on unmount", () => {
+    wheel(100); scroll(100);
+    act(() => vi.advanceTimersByTime(200));
+    const calls = scrollTo.mock.calls.length;
+    act(() => root.render(<Fixture enabled={false} />)); settle();
+    expect(scrollTo).toHaveBeenCalledTimes(calls);
+  });
+
+  it("stops scrolling when settings hide the collection", () => {
+    wheel(100); scroll(100);
+    act(() => vi.advanceTimersByTime(200));
+    const calls = scrollTo.mock.calls.length;
+    container.querySelector("section")!.getBoundingClientRect = () => ({ width: 0 }) as DOMRect;
+    settle();
+    expect(scrollTo).toHaveBeenCalledTimes(calls);
   });
 });

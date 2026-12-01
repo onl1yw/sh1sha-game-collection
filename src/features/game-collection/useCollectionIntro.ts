@@ -1,10 +1,13 @@
 import { useLayoutEffect, type RefObject } from "react";
+import { getIntroTitleOffset } from "./collectionIntroOffset";
+import { getIntroScrollTarget } from "./collectionIntroGeometry";
 
 /** Move centered title lines into a left-aligned sticky header without reflow. */
 export function useCollectionIntro(
   enabled: boolean,
   titleRef: RefObject<HTMLHeadingElement | null>,
   spacerRef: RefObject<HTMLDivElement | null>,
+  restoreScroll?: { x: number; y: number },
 ) {
   useLayoutEffect(() => {
     const title = titleRef.current;
@@ -18,12 +21,14 @@ export function useCollectionIntro(
     let shiftX = 0;
     let shiftY = 0;
     let distance = 1;
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
     const words = Array.from(title.querySelectorAll<HTMLElement>('[data-intro-word]'));
     let lineOffsets: Array<{ word: HTMLElement; x: number }> = [];
     const update = () => {
       frame = 0;
       const progress = Math.min(1, Math.max(0, window.scrollY / distance));
-      title.style.transform = `translate(${shiftX * (1 - progress)}px, ${shiftY * (1 - progress)}px)`;
+      const y = getIntroTitleOffset(progress, shiftY, reducedMotion?.matches);
+      title.style.transform = `translate(${shiftX * (1 - progress)}px, ${y}px)`;
       for (const { word, x } of lineOffsets) {
         word.style.transform = `translateX(${x * (1 - progress)}px)`;
       }
@@ -41,7 +46,8 @@ export function useCollectionIntro(
       const height = Math.max(0, window.innerHeight - top - bottom - barRect.height - gap);
       spacer.style.height = `${height}px`;
       main.style.setProperty("--collection-header-height", `${barRect.height + gap}px`);
-      distance = Math.max(1, height);
+      const games = spacer.nextElementSibling;
+      distance = Math.max(1, games ? getIntroScrollTarget(games) : height);
       shiftX = (window.innerWidth - rect.width) / 2 - rect.left;
       const restingTop = rect.top + top - barRect.top;
       shiftY = Math.max(0, (window.innerHeight - rect.height) / 2 - restingTop);
@@ -71,6 +77,10 @@ export function useCollectionIntro(
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", measure);
     measure();
+    if (restoreScroll) {
+      window.scrollTo({ left: restoreScroll.x, top: restoreScroll.y, behavior: "instant" });
+      update();
+    }
     return () => {
       cancelAnimationFrame(frame);
       observer?.disconnect();
@@ -81,5 +91,5 @@ export function useCollectionIntro(
       spacer.style.height = "";
       main.style.removeProperty("--collection-header-height");
     };
-  }, [enabled, titleRef, spacerRef]);
+  }, [enabled, titleRef, spacerRef, restoreScroll]);
 }

@@ -7,14 +7,15 @@ export interface AppShellProps {
   children: ReactNode;
   actions?: ReactNode;
   ariaLabel?: string;
+  focusOnMount?: boolean;
 }
 
-export function AppShell({ children, actions, ariaLabel }: AppShellProps) {
+export function AppShell({ children, actions, ariaLabel, focusOnMount = true }: AppShellProps) {
   const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    mainRef.current?.focus();
-  }, []);
+    if (focusOnMount) mainRef.current?.focus();
+  }, [focusOnMount]);
 
   return (
     <div

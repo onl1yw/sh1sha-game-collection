@@ -29,7 +29,7 @@ type AppRoute =
 export function App() {
   const preferences = useAppPreferences();
   const [route, setRoute] = useState<AppRoute>({ screen: "collection" });
-  const [showCollectionIntro, setShowCollectionIntro] = useState(true);
+  const [collectionScroll, setCollectionScroll] = useState<{ x: number; y: number }>();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsTriggerRef = useRef<HTMLElement | null>(null);
   const settingsScrollRef = useRef({ x: 0, y: 0 });
@@ -101,7 +101,7 @@ export function App() {
 
   if (!activeScreen) {
     activeScreen = <GameCollectionScreen
-      showIntro={showCollectionIntro}
+      {...(collectionScroll ? { restoreScroll: collectionScroll } : {})}
       games={gameModules.filter((game) => gameIsVisibleInCatalog(
         game,
         preferences.showSensitiveThemes,
@@ -121,7 +121,7 @@ export function App() {
       }))}
       onOpenSettings={openSettings}
       onOpenGame={(gameId) => {
-        setShowCollectionIntro(false);
+        setCollectionScroll({ x: window.scrollX, y: window.scrollY });
         setRoute({ screen: "game", gameId });
       }}
     />;
