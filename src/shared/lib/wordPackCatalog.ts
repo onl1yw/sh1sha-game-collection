@@ -29,4 +29,3 @@ export function wordPackCategory(theme: Pick<WordPackOption, "id" | "difficulty"
     ? difficultyLevel(theme.difficulty.score, theme.difficulty.editorialLevel).level
     : null;
 }
-
