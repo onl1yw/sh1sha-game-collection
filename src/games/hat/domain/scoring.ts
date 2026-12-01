@@ -1,6 +1,6 @@
-import { HAT_STAGES, type CorrectClaim, type HatSession } from "./types";
+import { HAT_STAGES, type TurnClaim, type HatSession } from "./types";
 
-export function includedClaimCount(claims: readonly CorrectClaim[]): number {
+export function includedClaimCount(claims: readonly TurnClaim[]): number {
   return claims.filter((claim) => claim.included).length;
 }
 

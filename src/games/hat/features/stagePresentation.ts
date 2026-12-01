@@ -4,6 +4,7 @@ export interface HatStagePresentation {
   shortTitle: string;
   title: string;
   prompt: string;
+  instruction: string;
 }
 
 const PRESENTATION: Record<HatStage, HatStagePresentation> = {
@@ -11,16 +12,19 @@ const PRESENTATION: Record<HatStage, HatStagePresentation> = {
     shortTitle: "Слова",
     title: "Объясняйте словами",
     prompt: "Объясните слово",
+    instruction: "Не называйте само слово, однокоренные слова или перевод на другой язык.",
   },
   gestures: {
     shortTitle: "Жесты",
     title: "Показывайте жестами",
     prompt: "Покажите слово",
+    instruction: "Покажите слово без речи, звуков и букв.",
   },
   "one-word": {
     shortTitle: "Одно слово",
     title: "Подсказывайте одним словом",
     prompt: "Дайте подсказку одним словом",
+    instruction: "Дайте одну подсказку — без однокоренных слов и перевода.",
   },
 };
 
@@ -30,10 +34,6 @@ export function hatStageAt(index: number): HatStage {
 
 export function hatStagePresentation(index: number): HatStagePresentation {
   return PRESENTATION[hatStageAt(index)];
-}
-
-export function hatStageEyebrow(index: number): string {
-  return `Этап ${index + 1} из ${HAT_STAGES.length}`;
 }
 
 export function formatHatWords(count: number): string {

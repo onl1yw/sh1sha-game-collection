@@ -1,0 +1,29 @@
+.instruction {
+  align-content: center;
+  display: grid;
+  gap: var(--space-md);
+  justify-items: center;
+  padding-block: var(--space-lg);
+  text-align: center;
+}
+
+.instruction > svg {
+  color: var(--color-accent-strong);
+}
+
+.instruction h2 {
+  font-size: clamp(2.25rem, 9vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0;
+  max-width: 26rem;
+  text-wrap: balance;
+}
+
+.instruction p {
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin: 0;
+  max-width: 26rem;
+  text-wrap: balance;
+}

@@ -7,7 +7,6 @@ import { SettingsButton } from "../../../shared/ui/SettingsButton";
 import {
   availableHatWordCount,
   createHatWordPool,
-  requeueSkippedWord,
   reviewedWordQueue,
   shuffleWordIds,
 } from "../domain/pool";
@@ -74,9 +73,9 @@ export function HatScreenRouter(props: HatScreenRouterProps) {
           type: "mark-correct",
           remainingMs,
         })}
-        onSkip={() => props.dispatch({
+        onSkip={(remainingMs) => props.dispatch({
           type: "skip-word",
-          queueWordIds: requeueSkippedWord(draft.queueWordIds),
+          remainingMs,
         })}
         onExpire={() => props.dispatch({ type: "expire-turn" })}
       />
@@ -161,7 +160,7 @@ function reviewScreen(props: HatScreenRouterProps) {
   const confirm = () => {
     const remainingWordIds = reviewedWordQueue(
       draft.queueWordIds,
-      draft.correctClaims,
+      draft.claims,
     );
     const needsAutomaticStage = remainingWordIds.length === 0
       && end.remainingMs === 0

@@ -1,0 +1,77 @@
+.winner {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: center;
+  padding-block: var(--space-sm) var(--space-md);
+  text-align: center;
+}
+
+.medal {
+  border-radius: 50%;
+  color: var(--color-accent-strong);
+  min-height: 5rem;
+  min-width: 5rem;
+  padding: var(--space-sm);
+}
+
+.winner h2 {
+  font-size: clamp(2.25rem, 9vw, 3rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.winner p {
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.confetti {
+  /* The last launch (1520 ms) must finish its full 1800 ms flight. */
+  animation: burst-lifetime 3400ms linear;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 20;
+}
+
+.confetti i {
+  animation: confetti-fall 1800ms linear both;
+  background: var(--color-accent);
+  border-radius: 2px;
+  height: 1.2rem;
+  position: absolute;
+  top: -1.5rem;
+  width: 0.6rem;
+}
+
+.confetti i:nth-child(3n) {
+  background: var(--color-text);
+}
+
+.confetti i:nth-child(3n + 1) {
+  background: var(--color-text-muted);
+  border-radius: 50%;
+  height: 0.6rem;
+}
+
+@keyframes confetti-fall {
+  from { transform: translateY(0) rotate(0deg); }
+  to { transform: translate(var(--drift), calc(100dvh + 4rem)) rotate(var(--spin)); }
+}
+
+@keyframes burst-lifetime {
+  from { opacity: 1; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; animation: none; }
+  .confetti i { animation: none; }
+}

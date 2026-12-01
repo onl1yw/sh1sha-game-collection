@@ -4,7 +4,6 @@ import {
   availableHatWordCount,
   createHatWordPool,
   isWordIdPermutation,
-  requeueSkippedWord,
   reviewedWordQueue,
 } from "../../../src/games/hat/domain/pool";
 import {
@@ -65,25 +64,19 @@ describe("Hat domain", () => {
       .toThrow("every pool slot");
   });
 
-  it("requeues a skipped word without immediately repeating it", () => {
-    const queue = ["a", "b", "c"];
-    const next = requeueSkippedWord(queue, () => 0);
-
-    expect(next[0]).toBe("b");
-    expect(isWordIdPermutation(next, queue)).toBe(true);
-    expect(requeueSkippedWord(["last"], () => 0)).toEqual(["last"]);
-  });
-
   it("returns disabled review claims to the shuffled unresolved pool", () => {
     const next = reviewedWordQueue([
       "waiting",
     ], [
       { wordId: "correct", included: true },
       { wordId: "mistake", included: false },
+      { wordId: "skipped", included: false },
+      { wordId: "accepted-skip", included: true },
     ], () => 0);
 
-    expect(isWordIdPermutation(next, ["waiting", "mistake"])).toBe(true);
+    expect(isWordIdPermutation(next, ["waiting", "mistake", "skipped"])).toBe(true);
     expect(next).not.toContain("correct");
+    expect(next).not.toContain("accepted-skip");
   });
 
   it("reports leaders and the fixed three-stage final score", () => {

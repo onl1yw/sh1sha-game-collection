@@ -10,6 +10,7 @@ import {
   type PointerEvent,
 } from "react";
 
+import { useFitText } from "../hooks/useFitText";
 import styles from "./SwipeWordCard.module.css";
 
 export type SwipeWordOutcome = "correct" | "skipped";
@@ -37,6 +38,7 @@ export const SwipeWordCard = forwardRef<SwipeWordCardHandle, SwipeWordCardProps>
     const [exitOutcome, setExitOutcome] = useState<SwipeWordOutcome | null>(null);
     const [exitingWord, setExitingWord] = useState<SwipeWordCardProps["word"] | null>(null);
     const displayedWord = exitingWord ?? word;
+    const wordRef = useFitText<HTMLElement>(displayedWord.text);
 
     const resetPointer = useCallback(() => {
       pointerRef.current = null;
@@ -116,7 +118,10 @@ export const SwipeWordCard = forwardRef<SwipeWordCardHandle, SwipeWordCardProps>
           {visualDirection === "skipped" ? <X size={42} /> : null}
         </span>
         <p>{prompt}</p>
-        <strong aria-atomic="true" aria-live="polite">{displayedWord.text}</strong>
+        <strong ref={wordRef} aria-atomic="true" aria-live="polite">
+          {displayedWord.text.split(/(\s+)/).map((part, index) => /^\s+$/.test(part)
+            ? part : <span className={styles.wordPart} key={index}>{part}</span>)}
+        </strong>
       </div>
     );
   },

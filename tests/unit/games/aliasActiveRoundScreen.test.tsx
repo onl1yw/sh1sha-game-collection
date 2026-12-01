@@ -81,7 +81,7 @@ describe("Alias active round screen", () => {
     const onOpenSettings = vi.fn();
     act(() => root.render(
       <ActiveRoundScreen
-        session={session}
+        session={session} correctCount={0}
         paused={false}
         onExit={onExit}
         onOpenSettings={onOpenSettings}
@@ -107,7 +107,7 @@ describe("Alias active round screen", () => {
     const onExpire = vi.fn();
     act(() => root.render(
       <ActiveRoundScreen
-        session={session}
+        session={session} correctCount={0}
         paused={false}
         onExit={vi.fn()}
         onOpenSettings={vi.fn()}
@@ -121,7 +121,7 @@ describe("Alias active round screen", () => {
 
     act(() => root.render(
       <ActiveRoundScreen
-        session={session}
+        session={session} correctCount={0}
         paused
         onExit={vi.fn()}
         onOpenSettings={vi.fn()}
@@ -135,7 +135,7 @@ describe("Alias active round screen", () => {
 
     act(() => root.render(
       <ActiveRoundScreen
-        session={session}
+        session={session} correctCount={0}
         paused={false}
         onExit={vi.fn()}
         onOpenSettings={vi.fn()}
@@ -151,7 +151,7 @@ describe("Alias active round screen", () => {
     const onExpire = vi.fn();
     act(() => root.render(
       <ActiveRoundScreen
-        session={session}
+        session={session} correctCount={0}
         paused={false}
         onExit={vi.fn()}
         onOpenSettings={vi.fn()}
@@ -172,7 +172,7 @@ describe("Alias active round screen", () => {
 
 function renderActive(overrides: Partial<ActiveRoundScreenProps> = {}): void {
   act(() => root.render(<ActiveRoundScreen
-    session={session} paused={false} onExit={vi.fn()} onOpenSettings={vi.fn()}
+    session={session} correctCount={0} paused={false} onExit={vi.fn()} onOpenSettings={vi.fn()}
     onMark={vi.fn()} onExpire={vi.fn()} {...overrides}
   />));
 }

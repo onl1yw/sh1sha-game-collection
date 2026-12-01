@@ -38,7 +38,7 @@ describe("Hat reducer", () => {
     expect(sessionOf(state).activePlayMs.describe).toBe(10_000);
   });
 
-  it("keeps a skipped last word in play", () => {
+  it("reviews a skipped last word and passes it to the next team", () => {
     let state = startTurn(startGame());
     for (let index = 0; index < words.length - 1; index += 1) {
       state = hatGameReducer(state, { type: "mark-correct", remainingMs: 8_000 });
@@ -46,12 +46,20 @@ describe("Hat reducer", () => {
     expect(state.phase).toBe("turn");
     state = hatGameReducer(state, {
       type: "skip-word",
-      queueWordIds: [wordIds.at(-1) ?? ""],
+      remainingMs: 7_000,
     });
-    expect(state.phase).toBe("turn");
-    if (state.phase !== "turn") return;
+    expect(state.phase).toBe("review");
+    if (state.phase !== "review") return;
+    expect(state.draft.queueWordIds).toEqual([]);
+    expect(state.draft.claims.at(-1)).toEqual({
+      wordId: wordIds.at(-1), outcome: "skipped", included: false,
+    });
+    state = hatGameReducer(state, { type: "confirm-review", remainingWordIds: [wordIds.at(-1)!] });
+    expect(state.phase).toBe("ready");
+    expect(sessionOf(state).activeTeamIndex).toBe(1);
+    state = startTurn(state);
+    if (state.phase !== "turn") throw new Error("Expected the next team's turn");
     expect(state.draft.queueWordIds).toEqual([wordIds.at(-1)]);
-    expect(state.draft.skippedAttempts).toBe(1);
   });
 
   it("returns a rejected last claim and resumes the same timed turn", () => {

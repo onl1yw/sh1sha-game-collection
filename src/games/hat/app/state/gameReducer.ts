@@ -5,6 +5,7 @@ import type {
   HatSession,
   HatSetup,
   HatWord,
+  TurnDraft,
 } from "../../domain/types";
 import type { HatGameAction } from "./gameActions";
 import {
@@ -71,32 +72,18 @@ function reduceHatTurn(
   state: Extract<HatGameState, { phase: "turn" }>,
   action: HatGameAction,
 ): HatGameState {
-  if (action.type === "skip-word") {
-    const current = state.draft.queueWordIds[0];
-    const valid = current
-      && isWordIdPermutation(action.queueWordIds, state.draft.queueWordIds)
-      && (state.draft.queueWordIds.length === 1 || action.queueWordIds[0] !== current);
-    if (!valid) return state;
-    return {
-      ...state,
-      draft: {
-        ...state.draft,
-        queueWordIds: [...action.queueWordIds],
-        skippedAttempts: state.draft.skippedAttempts + 1,
-      },
-    };
-  }
-  if (action.type === "mark-correct") {
+  if (action.type === "mark-correct" || action.type === "skip-word") {
     const current = state.draft.queueWordIds[0];
     if (!current || !validRemainingMs(action.remainingMs, state.draft.segmentBudgetMs)) {
       return state;
     }
-    const draft = {
+    const correct = action.type === "mark-correct";
+    const draft: TurnDraft = {
       ...state.draft,
       queueWordIds: state.draft.queueWordIds.slice(1),
-      correctClaims: [
-        ...state.draft.correctClaims,
-        { wordId: current, included: true },
+      claims: [
+        ...state.draft.claims,
+        { wordId: current, outcome: correct ? "correct" : "skipped", included: correct },
       ],
     };
     return draft.queueWordIds.length === 0
@@ -104,7 +91,7 @@ function reduceHatTurn(
         phase: "review",
         session: state.session,
         draft,
-        end: { reason: "pool-empty", remainingMs: action.remainingMs },
+        end: { reason: "queue-empty", remainingMs: action.remainingMs },
       }
       : { ...state, draft };
   }
@@ -124,14 +111,14 @@ function reduceHatReview(
   action: HatGameAction,
 ): HatGameState {
   if (action.type === "toggle-claim") {
-    if (!state.draft.correctClaims.some((claim) => claim.wordId === action.wordId)) {
+    if (!state.draft.claims.some((claim) => claim.wordId === action.wordId)) {
       return state;
     }
     return {
       ...state,
       draft: {
         ...state.draft,
-        correctClaims: state.draft.correctClaims.map((claim) => (
+        claims: state.draft.claims.map((claim) => (
           claim.wordId === action.wordId
             ? { ...claim, included: !claim.included }
             : claim
@@ -149,7 +136,10 @@ function reduceHatReview(
     state.end.remainingMs,
   );
   if (session.remainingWordIds.length > 0) {
-    if (state.end.reason === "pool-empty" && state.end.remainingMs > 0) {
+    const skippedRemain = state.draft.claims.some(
+      (claim) => claim.outcome === "skipped" && !claim.included,
+    );
+    if (state.end.reason === "queue-empty" && state.end.remainingMs > 0 && !skippedRemain) {
       return {
         phase: "turn",
         session,

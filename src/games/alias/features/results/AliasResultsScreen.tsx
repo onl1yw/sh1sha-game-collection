@@ -1,12 +1,12 @@
-import { Medal } from "lucide-react";
-
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
+import { WinnerCelebration } from "../../../../shared/ui/WinnerCelebration";
 import { leadingTeamIds } from "../../domain/scoring";
 import type { AliasSession } from "../../domain/types";
+import { AliasLeaderboard } from "../AliasLeaderboard";
 import { formatPoints } from "../formatPoints";
 import styles from "./AliasResultsScreen.module.css";
 
@@ -19,10 +19,9 @@ export interface AliasResultsScreenProps {
 
 export function AliasResultsScreen(props: AliasResultsScreenProps) {
   const leaders = leadingTeamIds(props.session);
-  const sortedTeams = [...props.session.setup.teams]
-    .sort((left, right) => (props.session.scores[right.id] ?? 0)
-      - (props.session.scores[left.id] ?? 0));
-  const title = resultTitle(props.session, leaders);
+  const solo = props.session.setup.teams.length === 1;
+  const names = props.session.setup.teams.filter((team) => leaders.includes(team.id))
+    .map((team) => team.name);
   return (
     <AppShell
       ariaLabel="Результаты Alias"
@@ -34,33 +33,19 @@ export function AliasResultsScreen(props: AliasResultsScreenProps) {
       )}
     >
       <ScreenHeader
-        eyebrow="Игра окончена"
-        title={title}
-        description="Финальный счёт"
+        title="Итоги"
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
-      <Card className={styles.scoreboard}>
-        {sortedTeams.map((team, index) => (
-          <div className={styles.team} data-leading={leaders.includes(team.id)} key={team.id}>
-            <span className={styles.place}>
-              {leaders.includes(team.id)
-                ? <Medal aria-hidden="true" size={26} />
-                : index + 1}
-            </span>
-            <strong className={styles.name}>{team.name}</strong>
-            <span className={styles.score}>{props.session.scores[team.id] ?? 0}</span>
-          </div>
-        ))}
-      </Card>
+      {solo ? (
+        <Card className={styles.soloScore} tone="accent">
+          <strong>{formatPoints(props.session.scores[props.session.setup.teams[0]?.id ?? ""] ?? 0)}</strong>
+        </Card>
+      ) : (
+        <>
+          <WinnerCelebration names={names} />
+          <AliasLeaderboard session={props.session} final />
+        </>
+      )}
     </AppShell>
   );
-}
-
-function resultTitle(session: AliasSession, leaderIds: readonly string[]): string {
-  if (session.setup.teams.length === 1) {
-    return formatPoints(session.scores[session.setup.teams[0]?.id ?? ""] ?? 0);
-  }
-  if (leaderIds.length > 1) return "Ничья";
-  const leader = session.setup.teams.find((team) => team.id === leaderIds[0]);
-  return `Победила ${leader?.name ?? "команда"}`;
 }

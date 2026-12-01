@@ -1,0 +1,18 @@
+.remaining {
+  align-items: baseline;
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-xs);
+}
+
+.remaining strong {
+  font-size: clamp(2rem, 11vw, 3.25rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
+.remaining span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

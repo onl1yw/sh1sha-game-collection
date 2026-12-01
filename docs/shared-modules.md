@@ -30,7 +30,7 @@ source link below opens the implementation and its exported props.
 | Module | Use it for |
 | --- | --- |
 | [AppShell](../src/shared/ui/AppShell.tsx), [AppBar](../src/shared/ui/AppBar.tsx), [ActionBar](../src/shared/ui/ActionBar.tsx) | Screen width, safe areas, sticky chrome, and primary actions. |
-| [ScreenHeader](../src/shared/ui/ScreenHeader.tsx) | Titles, back navigation, settings, and compound header actions. |
+| [ScreenHeader](../src/shared/ui/ScreenHeader.tsx) | Titles, back navigation, settings, and compound header actions. Optional `titleAside: ReactNode` sits to the right of the title; callers own its data and accessible label. |
 | [Button](../src/shared/ui/Button.tsx), [Switch](../src/shared/ui/Switch.tsx) | Standard actions and accessible on/off controls. |
 | [SetupStartButton](../src/shared/ui/SetupStartButton.tsx) | Setup action showing the game's blocking reason in a neutral disabled button; otherwise the normal start label. |
 | [Card](../src/shared/ui/Card.tsx), [InteractiveCard](../src/shared/ui/InteractiveCard.tsx) | Static grouped content or selectable catalog entries. |
@@ -43,15 +43,40 @@ source link below opens the implementation and its exported props.
 | [WordPackSelector](../src/shared/ui/WordPackSelector.tsx) | Multiple choices, badges, icons, and sorting. Takes metadata, selected IDs, a hint, and `onToggle`; the game owns selection. |
 | [ThemeDifficultyBadge](../src/shared/ui/ThemeDifficultyBadge.tsx), [ThemeSortControl](../src/shared/ui/ThemeSortControl.tsx) | Difficulty presentation and the compact sorting menu. |
 | [SwipeWordCard](../src/shared/ui/SwipeWordCard.tsx) | A word, prompt, gestures, and animation. Reports an outcome after animation; buttons can call `ref.exit(outcome)`. |
+| [TeamLeaderboard](../src/shared/ui/TeamLeaderboard.tsx) | Scrollable scores with tied places; games supply leaders and the active team. |
+| [GameInstruction](../src/shared/ui/GameInstruction.tsx) | A Lucide icon, heading, and short game-owned rule on the page background. |
+| [GameHeaderStat](../src/shared/ui/GameHeaderStat.tsx) | A large number and short label alongside the timer. |
+| [WinnerCelebration](../src/shared/ui/WinnerCelebration.tsx) | Joint or single winners, tappable medal, and up to three independent confetti bursts. |
 | [WordOutcomeControls](../src/shared/ui/WordOutcomeControls.tsx) | Skip/correct buttons with `disabled`, `onSkip`, and `onCorrect`. |
 | [ConfirmAction](../src/shared/ui/ConfirmAction.tsx), [GameExitAction](../src/shared/ui/GameExitAction.tsx) | Confirmation and focus restoration; use `GameExitAction` for active-game exits. |
 | [SettingsButton](../src/shared/ui/SettingsButton.tsx), [SectionLabel](../src/shared/ui/SectionLabel.tsx) | Consistent settings actions and small section headings. |
+
+The four shared game-presentation components above are used by Alias and Hat.
+See [contracts, examples, ownership, and tests](shared-game-presentation.md).
 
 Appearance, sound, and content preferences live in the single platform
 [`SettingsScreen`](../src/features/settings/SettingsScreen.tsx). Games request
 it through `GameHostProps.onOpenSettings`, without importing the platform screen.
 
 ## Hooks, helpers, and adapters
+
+### `useFitText`
+
+[Source](../src/shared/hooks/useFitText.ts) · [Tests](../tests/unit/useFitText.test.tsx)
+
+`useFitText<T extends HTMLElement>(text)` returns a ref for a width-constrained
+text element. It restores the element's CSS font size, measures horizontal
+overflow, and shrinks only when necessary. It remeasures on text, element-width,
+viewport, and loaded-font changes, and cleans up observers on unmount. It never
+changes the text or the game's state. Attach it as `<strong ref={wordRef}>…</strong>`.
+The shared [SwipeWordCard](../src/shared/ui/SwipeWordCard.tsx) uses it in Alias
+and Hat, keeping each whitespace-delimited token intact while allowing phrases
+to wrap between tokens. Hidden elements are measured when width becomes available.
+
+`ScreenHeader` can pair a timer with a count: `<ScreenHeader title="0:30"
+titleAside={<span aria-label="Remaining words">30</span>} />`. It preserves a
+single `h1`; games supply count semantics through `GameHeaderStat`. See the
+[active-turn integration tests](../tests/unit/games/hatActiveTurnScreen.test.tsx).
 
 ### `useThemeCatalog`
 

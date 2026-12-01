@@ -1,4 +1,4 @@
-import { HAT_STAGES, type CorrectClaim, type HatSession, type HatSetup, type HatStage, type HatWord, type TurnDraft } from "../../domain/types";
+import { HAT_STAGES, type HatSession, type HatSetup, type HatStage, type HatWord, type TurnDraft } from "../../domain/types";
 
 export function createHatSession(
   setup: HatSetup,
@@ -55,8 +55,7 @@ export function createTurnDraft(
     teamId,
     segmentBudgetMs: budgetMs,
     queueWordIds: [...queueWordIds],
-    correctClaims: [],
-    skippedAttempts: 0,
+    claims: [],
   };
 }
 
@@ -66,7 +65,7 @@ export function commitHatReview(
   remainingWordIds: readonly string[],
   remainingMs: number,
 ): HatSession {
-  const points = draft.correctClaims.filter((claim) => claim.included).length;
+  const points = draft.claims.filter((claim) => claim.included).length;
   const stage = HAT_STAGES[session.stageIndex];
   const spentMs = draft.segmentBudgetMs - remainingMs;
   return {
@@ -122,8 +121,8 @@ export function unresolvedReviewWordIds(
 ): string[] {
   return [
     ...draft.queueWordIds,
-    ...draft.correctClaims
-      .filter((claim: CorrectClaim) => !claim.included)
+    ...draft.claims
+      .filter((claim) => !claim.included)
       .map((claim) => claim.wordId),
   ];
 }

@@ -92,6 +92,7 @@ export function AliasScreenRouter(props: AliasScreenRouterProps) {
     return (
       <ActiveRoundScreen
         session={props.state.session}
+        correctCount={props.state.entries.filter((entry) => entry.outcome === "correct").length}
         paused={props.paused}
         onExit={props.onExit}
         onOpenSettings={props.onOpenSettings}

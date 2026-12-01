@@ -1,0 +1,60 @@
+.scoreboard {
+  padding: var(--space-sm);
+}
+
+.list {
+  display: grid;
+  gap: var(--space-xs);
+  list-style: none;
+  margin: 0;
+  max-height: min(34dvh, 18rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 0;
+  scrollbar-width: thin;
+}
+
+.list:focus-visible {
+  border-radius: var(--radius-control);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.team {
+  align-items: center;
+  border-radius: var(--radius-control);
+  display: grid;
+  gap: var(--space-sm);
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  min-height: 4.5rem;
+  padding: var(--space-sm);
+}
+
+.team[data-leading="true"],
+.team[aria-current="true"] {
+  background: var(--color-background);
+}
+
+.team[data-leading="true"] .place,
+.team[data-leading="true"] .score {
+  color: var(--color-accent-strong);
+}
+
+.place {
+  align-items: center;
+  color: var(--color-text-muted);
+  display: flex;
+  font-variant-numeric: tabular-nums;
+  justify-content: center;
+}
+
+.name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.score {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+}

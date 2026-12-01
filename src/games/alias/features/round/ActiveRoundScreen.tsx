@@ -4,6 +4,7 @@ import { useTimedWordCard } from "../../../../shared/hooks/useTimedWordCard";
 import { formatDuration } from "../../../../shared/lib/formatDuration";
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { GameExitAction } from "../../../../shared/ui/GameExitAction";
+import { GameHeaderStat } from "../../../../shared/ui/GameHeaderStat";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
 import { SwipeWordCard } from "../../../../shared/ui/SwipeWordCard";
@@ -13,6 +14,7 @@ import type { AliasSession, WordOutcome } from "../../domain/types";
 
 export interface ActiveRoundScreenProps {
   session: AliasSession;
+  correctCount: number;
   paused: boolean;
   onExit: () => void;
   onOpenSettings: () => void;
@@ -29,7 +31,6 @@ export function ActiveRoundScreen(props: ActiveRoundScreenProps) {
     onExpire: props.onExpire,
     countdownOptions: { tickMs: 200, resolutionMs: 1000 },
   });
-  const team = props.session.setup.teams[props.session.activeTeamIndex];
   const word = wordAt(props.session.deck, props.session.cursor);
   return (
     <AppShell
@@ -37,9 +38,11 @@ export function ActiveRoundScreen(props: ActiveRoundScreenProps) {
       actions={<WordOutcomeControls {...controlsProps} />}
     >
       <ScreenHeader
-        eyebrow={team?.name ?? "Команда"}
         title={formatDuration(remainingMs)}
-        description="Осталось времени"
+        titleAside={(
+          <GameHeaderStat value={props.correctCount} label="угадано"
+            ariaLabel={`Угадано за ход: ${props.correctCount}`} />
+        )}
         leadingAction={(
           <GameExitAction
             onConfirm={props.onExit}
