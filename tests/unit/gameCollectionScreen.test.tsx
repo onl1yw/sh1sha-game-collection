@@ -19,9 +19,22 @@ beforeEach(() => {
 afterEach(() => {
   act(() => root.unmount());
   container.remove();
+  vi.unstubAllGlobals();
 });
 
 describe("GameCollectionScreen", () => {
+  it.each([false, true])("scrolls to the games and transfers focus (reduced motion: %s)", (reducedMotion) => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: reducedMotion })));
+    act(() => root.render(<GameCollectionScreen games={[]} onOpenSettings={vi.fn()} onOpenGame={vi.fn()} />));
+    const games = container.querySelector<HTMLElement>('section[aria-label="Игры"]')!;
+    games.scrollIntoView = vi.fn();
+    const cue = container.querySelector<HTMLButtonElement>('[aria-label="Перейти к играм"]')!;
+    expect(cue.getAttribute("aria-controls")).toBe(games.id);
+    act(() => cue.click());
+    expect(games.scrollIntoView).toHaveBeenCalledWith({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+    expect(document.activeElement).toBe(games);
+  });
+
   it("emphasizes the owner and uses the spy icon without a redundant heading", () => {
     act(() => root.render(
       <GameCollectionScreen

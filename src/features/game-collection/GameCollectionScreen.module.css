@@ -39,7 +39,12 @@
   max-width: 10ch;
   overflow-wrap: anywhere;
   font-weight: 800;
+  justify-self: start;
+  text-align: left;
+  width: 100%;
 }
+
+.word { display: inline-block; }
 
 .brand {
   color: var(--color-accent-strong);
@@ -49,4 +54,33 @@
 .games {
   display: grid;
   gap: var(--space-sm);
+  scroll-margin-top: var(--collection-header-height, 16rem);
+}
+
+.games:focus { outline: none; }
+
+.introSpace {
+  height: 55svh;
+  position: relative;
+}
+
+.scrollCue.scrollCue {
+  bottom: 0;
+  color: var(--color-accent-strong);
+  left: 50%;
+  min-width: var(--touch-target);
+  padding: 0;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.scrollCue svg { animation: scroll-cue 1.6s ease-in-out infinite; }
+
+@keyframes scroll-cue {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollCue svg { animation: none; }
 }

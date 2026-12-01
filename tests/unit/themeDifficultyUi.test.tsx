@@ -44,23 +44,21 @@ describe("word pack difficulty controls", () => {
     expect(container.textContent).not.toMatch(/55|предварительн|редактор/);
   });
 
-  it("sorts without changing selected packs", () => {
+  it("filters the catalog without removing selected chips or changing selection", () => {
     const toggle = vi.fn();
-    act(() => root.render(<WordPackSelector
-      themes={themes} selectedIds={["hard"]} hint="Можно смешать наборы." onToggle={toggle}
-    />));
-    expect(container.textContent).toContain("Можно смешать наборы.");
-    expect(titles()).toEqual(["Простая тема", "Трудная тема", "Новая тема"]);
-    const selected = container.querySelector('[role="switch"][aria-checked="true"]');
-    expect(selected?.getAttribute("aria-label")).toContain("Трудная тема");
-    changeSort("hard-first");
+    act(() => root.render(<WordPackSelector themes={themes} selectedIds={["hard"]} onToggle={toggle} />));
+    act(() => container.querySelector<HTMLButtonElement>('[data-category-filter="2"]')?.click());
     expect(titles()).toEqual(["Трудная тема", "Простая тема", "Новая тема"]);
-    expect(container.querySelector('[role="switch"][aria-checked="true"]')).toBe(selected);
+    const selected = container.querySelector<HTMLButtonElement>('[aria-label="Убрать тему «Трудная тема»"]')!;
+    const filter = container.querySelector<HTMLButtonElement>('[data-category-filter="1"]')!;
+    act(() => filter.click());
+    expect(titles()).toEqual(["Простая тема"]);
+    expect(selected.isConnected).toBe(true);
     expect(toggle).not.toHaveBeenCalled();
-    act(() => (selected as HTMLButtonElement).click());
+    act(() => selected.click());
     expect(toggle).toHaveBeenCalledWith("hard");
-    changeSort("easy-first");
-    expect(titles()).toEqual(["Простая тема", "Трудная тема", "Новая тема"]);
+    act(() => filter.click());
+    expect(titles()).toEqual(["Трудная тема", "Простая тема", "Новая тема"]);
   });
 
   it("keeps Spy choices functional with two compact sorting options", () => {

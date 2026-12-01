@@ -1,16 +1,21 @@
-import { ArrowRight, FolderGit2 } from "lucide-react";
+import { ArrowRight, ChevronDown, FolderGit2 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useId, useRef } from "react";
 
 import { AppShell } from "../../shared/ui/AppShell";
 import { AppBar } from "../../shared/ui/AppBar";
+import { Button } from "../../shared/ui/Button";
 import { InteractiveCard } from "../../shared/ui/InteractiveCard";
 import { SettingsButton } from "../../shared/ui/SettingsButton";
+import { useCollectionIntro } from "./useCollectionIntro";
+import { useIntroSnap } from "./useIntroSnap";
 import styles from "./GameCollectionScreen.module.css";
 
 const REPOSITORY_URL = "https://github.com/onl1yw/sh1sha-game-collection";
 
 export interface GameCollectionScreenProps {
   games: readonly GameCollectionItem[];
+  showIntro?: boolean;
   onOpenSettings: () => void;
   onOpenGame: (gameId: string) => void;
 }
@@ -27,9 +32,21 @@ export interface GameCollectionItem {
 
 export function GameCollectionScreen({
   games,
+  showIntro = true,
   onOpenSettings,
   onOpenGame,
 }: GameCollectionScreenProps) {
+  const gamesId = useId();
+  const gamesRef = useRef<HTMLElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const spacerRef = useRef<HTMLDivElement>(null);
+  useCollectionIntro(showIntro, titleRef, spacerRef);
+  useIntroSnap(showIntro, gamesRef);
+  const scrollToGames = () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    gamesRef.current?.focus({ preventScroll: true });
+    gamesRef.current?.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
+  };
   return (
     <AppShell ariaLabel="Коллекция игр">
       <AppBar>
@@ -48,13 +65,23 @@ export function GameCollectionScreen({
             </a>
             <SettingsButton showLabel onClick={onOpenSettings} />
           </div>
-          <h1 className={styles.title}>
-            <span className={styles.brand}>sh1sha&apos;s</span> game collection
+          <h1 ref={titleRef} className={styles.title}>
+            <span className={`${styles.word} ${styles.brand}`} data-intro-word>sh1sha&apos;s</span>{" "}
+            <span className={styles.word} data-intro-word>game</span>{" "}
+            <span className={styles.word} data-intro-word>collection</span>
           </h1>
         </header>
       </AppBar>
+      {showIntro ? (
+        <div ref={spacerRef} className={styles.introSpace}>
+          <Button className={styles.scrollCue} variant="quiet" aria-label="Перейти к играм"
+            aria-controls={gamesId} onClick={scrollToGames}>
+            <ChevronDown aria-hidden="true" size={32} strokeWidth={1.8} />
+          </Button>
+        </div>
+      ) : null}
 
-      <section className={styles.games} aria-label="Игры">
+      <section ref={gamesRef} id={gamesId} className={styles.games} aria-label="Игры" tabIndex={-1}>
         {games.map((game) => (
           <InteractiveCard
             key={game.id}

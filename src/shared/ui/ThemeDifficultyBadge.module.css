@@ -39,3 +39,8 @@
   color: var(--difficulty-color);
   flex-shrink: 0;
 }
+
+.spyIcon {
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}

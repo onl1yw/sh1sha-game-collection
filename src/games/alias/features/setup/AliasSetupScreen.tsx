@@ -37,7 +37,6 @@ export function AliasSetupScreen(props: AliasSetupScreenProps) {
     >
       <ScreenHeader
         title="Alias"
-        description="Объясняйте слова, не называя их напрямую"
         onBack={props.onBack}
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
@@ -49,14 +48,11 @@ export function AliasSetupScreen(props: AliasSetupScreenProps) {
         onTeamsChange={props.onTeamsChange}
         onRename={props.onTeamRename}
       />
-      <Card>
-        <WordPackSelector
-          themes={props.themes}
-          selectedIds={props.setup.selectedThemeIds}
-          hint="Можно смешать несколько наборов в одной партии."
-          onToggle={props.onThemeToggle}
-        />
-      </Card>
+      <WordPackSelector
+        themes={props.themes}
+        selectedIds={props.setup.selectedThemeIds}
+        onToggle={props.onThemeToggle}
+      />
       <Card>
         <RoundSettings
           durationSeconds={props.setup.durationSeconds}

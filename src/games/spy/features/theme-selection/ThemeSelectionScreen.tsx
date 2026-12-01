@@ -43,7 +43,6 @@ export function ThemeSelectionScreen({
     <AppShell ariaLabel="Выбор темы">
       <ScreenHeader
         title="Выберите тему"
-        backLabel="Все игры"
         onBack={onBack}
         trailingAction={(
           <div className={styles.actions}>

@@ -103,8 +103,10 @@ in `editorial.json`. The extra run is recorded in `data/slang-audit.json`.
 | Зубодробительный | 60.3 | 60.3 |
 
 The intended order is supported, but the packs overlap. The everyday pack is
-easy, both think-a-little and explain-harder are hard, and insane has its own
-top label. These labels do not change the underlying scores. For example, the published rating for
+easy, think-a-little has an owner-approved medium editorial label, explain-harder
+is hard, and insane has its own top label. The intermediate pack's 50.8 score
+is retained; its display decision is recorded in `editorial.json` for all three
+games. These labels do not change the underlying scores. For example, the published rating for
 `синоним` is 42.5 while the model predicts about 57.6; the published rating
 takes priority. `шпингалет`, in the everyday pack, has a published rating of
 59.7. These existing packs keep their vocabulary.

@@ -37,7 +37,6 @@ export function HatSetupScreen(props: HatSetupScreenProps) {
     >
       <ScreenHeader
         title="Шляпа"
-        description="Одни и те же слова: объясните, покажите и подскажите одним словом"
         onBack={props.onBack}
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
@@ -49,14 +48,11 @@ export function HatSetupScreen(props: HatSetupScreenProps) {
         onTeamsChange={props.onTeamsChange}
         onRename={props.onTeamRename}
       />
-      <Card>
-        <WordPackSelector
-          themes={props.themes}
-          selectedIds={props.setup.selectedThemeIds}
-          hint="Можно смешать несколько наборов в одной шляпе."
-          onToggle={props.onThemeToggle}
-        />
-      </Card>
+      <WordPackSelector
+        themes={props.themes}
+        selectedIds={props.setup.selectedThemeIds}
+        onToggle={props.onThemeToggle}
+      />
       <Card>
         <HatRules
           wordCount={props.setup.wordCount}
