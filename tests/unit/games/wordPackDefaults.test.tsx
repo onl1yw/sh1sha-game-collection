@@ -25,7 +25,10 @@ beforeEach(() => {
     const pack = packs.find((candidate) => `${candidate.id}.json` === file);
     return new Response(JSON.stringify(file === "manifest.json" ? {
       schemaVersion: 1,
-      themes: packs.map(({ id, sensitive }) => ({ id, sensitive, file: `${id}.json`, enabled: true })),
+      themes: packs.map(({ id, sensitive }) => ({ id, sensitive, file: `${id}.json`, enabled: true,
+        difficulty: { method: "sombrero-rubert-v1", score: 49, ratedWords: 40, estimatedWords: 0,
+          provisional: false, contentHash: "a".repeat(64) },
+      })),
     } : {
       schemaVersion: 1, id: pack?.id, name: pack?.name, description: "Слова для игры",
       words: Array.from({ length: 40 }, (_, index) => `${pack?.name} ${index}`),
@@ -40,6 +43,15 @@ afterEach(() => {
 });
 
 describe.each([alias, hat])("$title word-pack defaults", (module) => {
+  it("opens the medium category without automatically selecting its packs", async () => {
+    const { default: Game } = await module.load();
+    await renderGame(Game, false, false);
+    expect(container.querySelector('[data-category-filter="2"]')?.getAttribute("aria-pressed")).toBe("true");
+    expect(packTiles().map((tile) => tile.getAttribute("aria-label"))).toEqual(["Тема «Кино»", "Тема «Природа»"]);
+    expect(selectedPacks()).toEqual([]);
+    expect(startButton().disabled).toBe(true);
+  });
+
   it("shows missing and duplicate team names on the action until corrected", async () => {
     const { default: Game } = await module.load();
     await renderGame(Game);
@@ -71,25 +83,26 @@ describe.each([alias, hat])("$title word-pack defaults", (module) => {
   it("starts empty and requires explicit choices, including after reopening", async () => {
     const { default: Game } = await module.load();
     await renderGame(Game);
-    expect(packSwitches()).toHaveLength(2);
+    expect(container.textContent).not.toMatch(/Объясняйте слова, не называя|Одни и те же слова:/);
+    expect(packTiles()).toHaveLength(2);
     expect(selectedPacks()).toEqual([]);
     expect(startButton().disabled).toBe(true);
     expect(startButton().textContent).toBe("Выберите тему");
 
     act(() => startButton().click());
-    expect(packSwitches()).toHaveLength(2);
+    expect(packTiles()).toHaveLength(2);
     togglePack("Кино");
-    expect(selectedPacks()).toEqual(["Убрать тему «Кино»"]);
+    expect(selectedPacks()).toEqual(["Тема «Кино»"]);
     expect(startButton().disabled).toBe(false);
     expect(startButton().textContent).toBe("Начать игру");
     togglePack("Природа");
     expect(selectedPacks()).toHaveLength(2);
 
     await renderGame(Game, true);
-    expect(packSwitches()).toHaveLength(3);
-    expect(selectedPacks()).toEqual(["Убрать тему «Кино»", "Убрать тему «Природа»"]);
-    expect(packSwitches().find((button) => button.getAttribute("aria-label")?.includes("Политики"))
-      ?.getAttribute("aria-checked")).toBe("false");
+    expect(packTiles()).toHaveLength(3);
+    expect(selectedPacks()).toEqual(["Тема «Кино»", "Тема «Природа»"]);
+    expect(packTiles().find((button) => button.getAttribute("aria-label")?.includes("Политики"))
+      ?.getAttribute("aria-pressed")).toBe("false");
 
     togglePack("Кино");
     togglePack("Природа");
@@ -98,11 +111,11 @@ describe.each([alias, hat])("$title word-pack defaults", (module) => {
     expect(startButton().textContent).toBe("Выберите тему");
     togglePack("Природа");
     act(() => startButton().click());
-    expect(packSwitches()).toHaveLength(0);
+    expect(packTiles()).toHaveLength(0);
 
     act(() => root.render(null));
     await renderGame(Game, true);
-    expect(packSwitches()).toHaveLength(3);
+    expect(packTiles()).toHaveLength(3);
     expect(selectedPacks()).toEqual([]);
     expect(startButton().disabled).toBe(true);
     expect(startButton().textContent).toBe("Выберите тему");
@@ -126,24 +139,29 @@ it("explains Hat's word shortage and enables start after adding enough words", a
   expect(startButton().disabled).toBe(false);
 });
 
-async function renderGame(Game: ComponentType<GameHostProps>, showSensitiveContent = false): Promise<void> {
+async function renderGame(Game: ComponentType<GameHostProps>, showSensitiveContent = false, showAll = true): Promise<void> {
   await act(async () => root.render(<Game
     storage={null} paused={false} onExit={vi.fn()} onOpenSettings={vi.fn()}
     preferences={{ showSensitiveContent, soundEnabled: true, soundVolume: 70 }}
   />));
+  // Full-catalog scenarios explicitly clear the initial medium filter.
+  if (showAll) {
+    const active = container.querySelector<HTMLButtonElement>('[data-category-filter][aria-pressed="true"]');
+    if (active) act(() => active.click());
+  }
 }
 
-function packSwitches(): HTMLButtonElement[] {
-  return Array.from(container.querySelectorAll<HTMLButtonElement>('fieldset[aria-label="Темы"] [role="switch"]'));
+function packTiles(): HTMLButtonElement[] {
+  return Array.from(container.querySelectorAll<HTMLButtonElement>('fieldset[aria-label="Темы"] button[data-word-pack]'));
 }
 
 function selectedPacks(): Array<string | null> {
-  return packSwitches().filter((button) => button.getAttribute("aria-checked") === "true")
+  return packTiles().filter((button) => button.getAttribute("aria-pressed") === "true")
     .map((button) => button.getAttribute("aria-label"));
 }
 
 function togglePack(name: string): void {
-  const button = packSwitches().find((candidate) => candidate.getAttribute("aria-label")?.includes(`«${name}»`));
+  const button = packTiles().find((candidate) => candidate.getAttribute("aria-label")?.includes(`«${name}»`));
   if (!button) throw new Error(`Missing pack: ${name}`);
   act(() => button.click());
 }

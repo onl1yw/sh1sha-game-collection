@@ -9,6 +9,9 @@ that catalog in the same PR; keep both documents current when contracts change.
 
 ## Tokens
 
+The collection's first-visit brand movement is feature-owned; see the
+[collection intro contract](collection-intro.md) for scroll and motion behavior.
+
 Colors, spacing, radii, font sizes, and the minimum hit-target size are declared
 in `src/app/styles/tokens.css`. Components use CSS custom properties only.
 Light and dark modes change the values of the same tokens.
@@ -95,11 +98,23 @@ The pure ordering and validation helpers live in `shared/lib/themeDifficulty`.
 
 ## WordPackSelector and wordPackIcons
 
-`WordPackSelector` is the multi-select pack list used by Alias and Hat. It takes
-only display metadata (`id`, `name`, `description`, optional `difficulty`),
-selected IDs, a hint, and an `onToggle` callback. It owns sorting, accessible
-switch labels, badges, and list layout. Games still own pack loading, filtering,
-selection state, and validation. Spy keeps its single-choice screen.
+`WordPackSelector` is the multi-select catalog used by Alias and Hat. It takes
+`id`, `name`, optional `difficulty`, selected IDs, and `onToggle`.
+The selector owns two separate cards, “Выбранные темы” and “Банк тем”, with no
+divider. Selected packs appear first as removable wrapping chips with standard
+control corners, neutral text and borders, and an accent pack icon only. Wide
+toggle tiles remain highlighted in the catalog below.
+Tiles have equal heights, a bottom title limited to two lines, and no examples
+or checkbox indicators. Five category filter chips do not alter
+selection; medium is active initially. They reuse the tile badges and the Spy
+game's `HatGlasses` icon, with more padding, larger text, and tighter row spacing.
+Selection adds an outline only. Clicking the active filter restores all packs.
+The Spy display category groups legacy thematic packs; cinema, physics,
+mathematics, drinks, countries, and famous characters use difficulty categories.
+Audit values remain unchanged.
+Games own loading, sensitive-content filtering,
+selection, and validation. Spy keeps its single-choice screen and sorting.
+See the [picker contract](shared-word-pack-picker.md) for APIs and examples.
 New Alias and Hat setups start with no packs selected; loading the catalog does
 not select any packs. Starting a game requires an explicit pack choice. Replaying
 an existing game keeps the player's previous choices.

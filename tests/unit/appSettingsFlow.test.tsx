@@ -26,6 +26,17 @@ afterEach(() => {
 });
 
 describe("application settings flow", () => {
+  it("shows the collection intro on arrival but skips it when returning from a game", async () => {
+    expect(container.querySelector('[aria-label="Перейти к играм"]')).not.toBeNull();
+    await act(async () => {
+      buttonByText("Мафия").click();
+      await import("../../src/games/mafia/MafiaGame");
+    });
+    act(() => buttonByText("Назад").click());
+    expect(container.querySelector('main[aria-label="Коллекция игр"]')).not.toBeNull();
+    expect(container.querySelector('[aria-label="Перейти к играм"]')).toBeNull();
+  });
+
   it("keeps Hat visible by default and after changing sensitive-content visibility", () => {
     expect(optionalButtonByText("Шляпа")).toBeDefined();
 

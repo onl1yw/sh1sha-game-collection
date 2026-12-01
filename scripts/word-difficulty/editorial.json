@@ -1,4 +1,8 @@
 {
+  "think-a-little": {
+    "level": 2,
+    "reason": "User-approved medium label for the intermediate pack; its 50.8 audit score is retained unchanged."
+  },
   "slang": {
     "level": 1,
     "reason": "User-approved easy label for familiar youth slang; the noun regressor score is retained unchanged.",

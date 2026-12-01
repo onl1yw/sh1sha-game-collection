@@ -40,8 +40,8 @@ source link below opens the implementation and its exported props.
 | [DurationField](../src/shared/ui/DurationField.tsx) | Clock heading, 15/30/60-second presets, and custom duration. Takes labels, value, min/max, and `onChange`; all numbers are seconds. |
 | [TeamNamesFieldset](../src/shared/ui/TeamNamesFieldset.tsx) | Names only, with configurable labels and a callback by stable team ID. |
 | [TeamSetupFields](../src/shared/ui/TeamSetupFields.tsx) | Count and names in two cards. Takes teams, min/max, `createTeam(index)`, `onTeamsChange`, and `onRename`; retains existing objects and custom fields. |
-| [WordPackSelector](../src/shared/ui/WordPackSelector.tsx) | Multiple choices, badges, icons, and sorting. Takes metadata, selected IDs, a hint, and `onToggle`; the game owns selection. |
-| [ThemeDifficultyBadge](../src/shared/ui/ThemeDifficultyBadge.tsx), [ThemeSortControl](../src/shared/ui/ThemeSortControl.tsx) | Difficulty presentation and the compact sorting menu. |
+| [WordPackSelector](../src/shared/ui/WordPackSelector.tsx), [WordPackTile](../src/shared/ui/WordPackTile.tsx) | Two cards for selected packs and the theme bank, with removable chips, five filters, and uniform toggle tiles. Do not add an outer card. Games own selection; see the [picker contract](shared-word-pack-picker.md). |
+| [ThemeDifficultyBadge / DifficultyLevelBadge](../src/shared/ui/ThemeDifficultyBadge.tsx), [ThemeSortControl](../src/shared/ui/ThemeSortControl.tsx) | Difficulty presentation and the compact sorting menu. |
 | [SwipeWordCard](../src/shared/ui/SwipeWordCard.tsx) | A word, prompt, gestures, and animation. Reports an outcome after animation; buttons can call `ref.exit(outcome)`. |
 | [TeamLeaderboard](../src/shared/ui/TeamLeaderboard.tsx) | Scrollable scores with tied places; games supply leaders and the active team. |
 | [GameInstruction](../src/shared/ui/GameInstruction.tsx) | A Lucide icon, heading, and short game-owned rule on the page background. |
@@ -175,9 +175,18 @@ ties are stable, unrated packs stay last, and the input is not mutated.
 `ThemeDifficultyBadge` uses the same rule for its label, accessible name,
 color, and bars/skull. Example: `difficultyLevel(55.2, 1)` yields easy while
 `difficultyLevel(55.2)` yields hard. This is used by all three slang selectors.
+Its optional `label` overrides only the visible and accessible text, retaining
+the computed icon and color. The resolved-level renderer and
+[`WordPackCategoryBadge`](../src/shared/ui/WordPackCategoryBadge.tsx) keep Alias/Hat
+filter and card colors, icons, and labels consistent; filters have more padding.
+See the [picker contract](shared-word-pack-picker.md).
 See [metadata tests](../tests/unit/themeDifficulty.test.ts),
 [UI tests](../tests/unit/themeDifficultyUi.test.tsx), and
 [auditing rules](word-difficulty.md). Editorial reasons stay in source docs.
+
+[`wordPackCatalog`](../src/shared/lib/wordPackCatalog.ts) owns the Alias/Hat
+presentation categories. Its types, fallback
+behavior, tests, and consumers are documented in the [picker contract](shared-word-pack-picker.md).
 
 ## Usage examples
 
