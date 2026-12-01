@@ -85,7 +85,7 @@ describe("Hat feature screens", () => {
     expect(onStart).toHaveBeenCalledOnce();
   });
 
-  it("names stages separately from unlimited team turns", () => {
+  it("shows the stage rule without stage counters or handoff copy", () => {
     act(() => root.render(
       <TurnReadyScreen
         session={session}
@@ -95,12 +95,13 @@ describe("Hat feature screens", () => {
       />,
     ));
 
-    expect(container.textContent).toContain("Этап 1 из 3");
+    expect(container.textContent).not.toMatch(/Этап 1 из 3|Передайте телефон|В шляпе/);
     expect(container.querySelector("h1")?.textContent).toBe("Команда 1");
     expect(container.textContent).toContain("Объясняйте словами");
+    expect(container.textContent).toContain("однокоренные слова или перевод");
   });
 
-  it("reviews only correct claims and toggles by word id", () => {
+  it("reviews correct and skipped words with their initial switch states", () => {
     const onToggle = vi.fn();
     act(() => root.render(
       <TurnReviewScreen
@@ -114,9 +115,15 @@ describe("Hat feature screens", () => {
     ));
 
     expect(container.textContent).toContain("Комедия");
-    expect(container.textContent).not.toContain("Трейлер");
+    expect(container.textContent).toContain("Трейлер");
+    expect(container.querySelector("h1")?.textContent).toBe("Проверьте слова");
+    const switches = container.querySelectorAll<HTMLButtonElement>('[role="switch"]');
+    expect(Array.from(switches, (item) => item.getAttribute("aria-checked"))).toEqual(["true", "false"]);
+    expect(container.textContent).not.toMatch(/Этап|Выключите слова/);
     act(() => container.querySelector<HTMLButtonElement>('[role="switch"]')?.click());
     expect(onToggle).toHaveBeenCalledWith("word-1");
+    act(() => switches[1]?.click());
+    expect(onToggle).toHaveBeenCalledWith("word-2");
   });
 
   it("offers both leftover-time choices after a stage", () => {
@@ -134,13 +141,15 @@ describe("Hat feature screens", () => {
     ));
 
     expect(container.querySelector("h1")?.textContent).toBe("Стопка закончилась");
+    expect(container.textContent).toContain("Покажите слово без речи, звуков и букв");
+    expect(container.textContent).not.toMatch(/Следующий этап|Снова используем|Играть сейчас/);
     act(() => findButton("Играть дальше").click());
     act(() => findButton("Сохранить 0:06").click());
     expect(onContinueNow).toHaveBeenCalledOnce();
     expect(onCarryTime).toHaveBeenCalledOnce();
   });
 
-  it("describes carried time without another team in solo play", () => {
+  it("keeps solo time choices without explanatory option cards", () => {
     act(() => root.render(
       <StageCompleteScreen
         session={sessionFor([{ id: "solo", name: "Одна команда" }])}
@@ -152,10 +161,8 @@ describe("Hat feature screens", () => {
       />,
     ));
 
-    expect(container.textContent).toContain(
-      "Остаток добавится к полному следующему ходу",
-    );
-    expect(container.textContent).not.toContain("другая команда");
+    expect(findButton("Сохранить 0:06 для следующего хода")).toBeTruthy();
+    expect(container.textContent).not.toMatch(/Остаток добавится|другая команда/);
   });
 
   it("emphasizes turns and active time for one team", () => {
@@ -171,7 +178,7 @@ describe("Hat feature screens", () => {
       />,
     ));
 
-    expect(container.querySelector("h1")?.textContent).toBe("Все три этапа пройдены");
+    expect(container.querySelector("h1")?.textContent).toBe("Итоги");
     expect(container.textContent).toContain("Ходов4");
     expect(container.textContent).toContain("Игровое время1:10");
   });
@@ -226,9 +233,11 @@ const session = sessionFor(teams);
 const draft: TurnDraft = {
   teamId: "team-1",
   segmentBudgetMs: 60_000,
-  queueWordIds: ["word-2"],
-  correctClaims: [{ wordId: "word-1", included: true }],
-  skippedAttempts: 1,
+  queueWordIds: [],
+  claims: [
+    { wordId: "word-1", outcome: "correct", included: true },
+    { wordId: "word-2", outcome: "skipped", included: false },
+  ],
 };
 
 function sessionFor(gameTeams: HatTeam[]): HatSession {

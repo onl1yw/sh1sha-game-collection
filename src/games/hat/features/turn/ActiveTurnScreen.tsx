@@ -4,14 +4,15 @@ import { useTimedWordCard } from "../../../../shared/hooks/useTimedWordCard";
 import { formatDuration } from "../../../../shared/lib/formatDuration";
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { GameExitAction } from "../../../../shared/ui/GameExitAction";
+import { GameHeaderStat } from "../../../../shared/ui/GameHeaderStat";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
 import { SwipeWordCard } from "../../../../shared/ui/SwipeWordCard";
 import { WordOutcomeControls } from "../../../../shared/ui/WordOutcomeControls";
+import { includedClaimCount } from "../../domain/scoring";
 import type { HatSession, TurnDraft } from "../../domain/types";
 import {
   formatHatWords,
-  hatStageEyebrow,
   hatStagePresentation,
 } from "../stagePresentation";
 
@@ -22,7 +23,7 @@ export interface ActiveTurnScreenProps {
   onExit: () => void;
   onOpenSettings: () => void;
   onCorrect: (remainingMs: number) => void;
-  onSkip: () => void;
+  onSkip: (remainingMs: number) => void;
   onExpire: () => void;
 }
 
@@ -33,14 +34,12 @@ export function ActiveTurnScreen(props: ActiveTurnScreenProps) {
     paused: props.paused || exitConfirmationOpen,
     onOutcome: (outcome, remaining) => {
       if (outcome === "correct") props.onCorrect(remaining);
-      else props.onSkip();
+      else props.onSkip(remaining);
     },
     onExpire: props.onExpire,
   });
-  const team = props.session.setup.teams.find(
-    (candidate) => candidate.id === props.draft.teamId,
-  );
   const currentId = props.draft.queueWordIds[0];
+  const remainingWords = props.session.remainingWordIds.length - includedClaimCount(props.draft.claims);
   const word = props.session.masterWords.find((candidate) => candidate.id === currentId);
   if (!word) throw new Error("Hat active turn needs a current word");
 
@@ -50,9 +49,11 @@ export function ActiveTurnScreen(props: ActiveTurnScreenProps) {
       actions={<WordOutcomeControls {...controlsProps} />}
     >
       <ScreenHeader
-        eyebrow={`${team?.name ?? "Команда"} · ${hatStageEyebrow(props.session.stageIndex)}`}
         title={formatDuration(remainingMs)}
-        description={`${hatStagePresentation(props.session.stageIndex).title} · В шляпе ${formatHatWords(props.draft.queueWordIds.length)}`}
+        titleAside={(
+          <GameHeaderStat value={remainingWords} label="в шляпе"
+            ariaLabel={`В шляпе осталось ${formatHatWords(remainingWords)}`} />
+        )}
         leadingAction={(
           <GameExitAction
             onConfirm={props.onExit}

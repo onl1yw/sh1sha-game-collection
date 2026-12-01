@@ -9,7 +9,7 @@ export type HatGameAction =
   | { type: "start-game"; masterWords: HatWord[] }
   | { type: "start-turn" }
   | { type: "mark-correct"; remainingMs: number }
-  | { type: "skip-word"; queueWordIds: string[] }
+  | { type: "skip-word"; remainingMs: number }
   | { type: "expire-turn" }
   | { type: "toggle-claim"; wordId: string }
   | {

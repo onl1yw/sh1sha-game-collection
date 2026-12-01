@@ -37,8 +37,9 @@ export interface HatSession {
   activePlayMs: Record<HatStage, number>;
 }
 
-export interface CorrectClaim {
+export interface TurnClaim {
   wordId: string;
+  outcome: "correct" | "skipped";
   included: boolean;
 }
 
@@ -46,13 +47,12 @@ export interface TurnDraft {
   teamId: string;
   segmentBudgetMs: number;
   queueWordIds: string[];
-  correctClaims: CorrectClaim[];
-  skippedAttempts: number;
+  claims: TurnClaim[];
 }
 
 export type TurnEnd =
   | { reason: "timeout"; remainingMs: 0 }
-  | { reason: "pool-empty"; remainingMs: number };
+  | { reason: "queue-empty"; remainingMs: number };
 
 export type HatGameState =
   | { phase: "setup"; setup: HatSetup }

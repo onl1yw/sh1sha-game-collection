@@ -6,6 +6,7 @@ import styles from "./ScreenHeader.module.css";
 
 export interface ScreenHeaderProps {
   title: string;
+  titleAside?: ReactNode;
   description?: string;
   eyebrow?: string;
   backLabel?: string;
@@ -16,6 +17,7 @@ export interface ScreenHeaderProps {
 
 export function ScreenHeader({
   title,
+  titleAside,
   description,
   eyebrow,
   backLabel = "Назад",
@@ -40,7 +42,10 @@ export function ScreenHeader({
         ) : null}
         <div className={styles.copy}>
           {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
-          <h1 className={styles.title}>{title}</h1>
+          <div className={styles.titleRow}>
+            <h1 className={styles.title}>{title}</h1>
+            {titleAside}
+          </div>
           {description ? (
             <p className={styles.description}>{description}</p>
           ) : null}

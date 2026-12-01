@@ -36,7 +36,15 @@
   text-transform: uppercase;
 }
 
+.titleRow {
+  align-items: center;
+  display: flex;
+  gap: var(--space-md);
+  justify-content: space-between;
+}
+
 .title {
+  min-width: 0;
   font-size: clamp(2rem, 11vw, 3.25rem);
   letter-spacing: -0.04em;
   line-height: 0.98;

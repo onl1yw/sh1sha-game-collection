@@ -24,6 +24,14 @@ afterEach(() => {
 });
 
 describe("Hat active turn screen", () => {
+  it("puts the remaining pool beside the timer without extra header copy", () => {
+    renderActive();
+    const header = container.querySelector("header");
+    expect(header?.querySelector("h1")?.textContent).toBe("0:10");
+    expect(header?.querySelector('[aria-label="В шляпе осталось 1 слово"] strong')?.textContent).toBe("1");
+    expect(header?.textContent).not.toMatch(/Команда 1|Этап|Объясняйте/);
+  });
+
   it("pauses the timer while exit confirmation is open", () => {
     const onExpire = vi.fn();
     renderActive({ onExpire });
@@ -163,8 +171,7 @@ const draft: TurnDraft = {
   teamId: "team-1",
   segmentBudgetMs: 10_000,
   queueWordIds: ["word-1"],
-  correctClaims: [],
-  skippedAttempts: 0,
+  claims: [],
 };
 
 function findButton(label: string): HTMLButtonElement {

@@ -4,9 +4,11 @@
   border: 3px solid transparent;
   border-radius: var(--radius-card);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-lg);
   min-height: min(52dvh, 27rem);
-  padding: var(--space-xl);
+  min-width: 0;
+  padding: var(--space-xl) var(--space-lg);
   place-content: center;
   position: relative;
   text-align: center;
@@ -51,8 +53,15 @@
 
 .card strong {
   font-size: clamp(2.5rem, 13vw, 4.5rem);
+  hyphens: none;
   line-height: 0.95;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.wordPart {
+  white-space: nowrap;
 }
 
 .feedback {

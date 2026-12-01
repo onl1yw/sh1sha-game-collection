@@ -21,7 +21,6 @@ export interface RoundReviewScreenProps {
 }
 
 export function RoundReviewScreen(props: RoundReviewScreenProps) {
-  const team = props.session.setup.teams[props.session.activeTeamIndex];
   const delta = roundScore(props.entries, props.session.setup.penalizeSkips);
   return (
     <AppShell
@@ -31,7 +30,6 @@ export function RoundReviewScreen(props: RoundReviewScreenProps) {
       )}
     >
       <ScreenHeader
-        eyebrow={team?.name ?? "Команда"}
         title="Проверьте слова"
         leadingAction={<GameExitAction onConfirm={props.onExit} />}
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}

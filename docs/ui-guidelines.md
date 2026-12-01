@@ -29,8 +29,8 @@ through the `data-color-theme` attribute on the root element.
 - no gradients;
 - no background illustrations or complex vector graphics;
 - use Lucide icons only when they make an action easier to recognize;
-- no decorative animation; the functional role-card flip respects
-  `prefers-reduced-motion`;
+- motion is limited to functional card transitions and the short team-results
+  celebration; all respect `prefers-reduced-motion`;
 - hover states do not replace focus and pressed states.
 
 ## Secret card

@@ -2,12 +2,12 @@ import { MessageCircleMore } from "lucide-react";
 
 import { AppShell } from "../../../../shared/ui/AppShell";
 import { Button } from "../../../../shared/ui/Button";
-import { Card } from "../../../../shared/ui/Card";
 import { GameExitAction } from "../../../../shared/ui/GameExitAction";
+import { GameInstruction } from "../../../../shared/ui/GameInstruction";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
 import type { AliasSession } from "../../domain/types";
-import styles from "./RoundReadyScreen.module.css";
+import { AliasLeaderboard } from "../AliasLeaderboard";
 
 export interface RoundReadyScreenProps {
   session: AliasSession;
@@ -18,42 +18,24 @@ export interface RoundReadyScreenProps {
 
 export function RoundReadyScreen(props: RoundReadyScreenProps) {
   const team = props.session.setup.teams[props.session.activeTeamIndex];
+  const condition = props.session.setup.winCondition;
+  const progress = condition.type === "rounds"
+    ? `Раунд ${(props.session.roundsPlayed[team?.id ?? ""] ?? 0) + 1} из ${condition.roundsPerTeam}`
+    : null;
   return (
     <AppShell
       ariaLabel="Подготовка к раунду Alias"
       actions={<Button fullWidth onClick={props.onReady}>Готово</Button>}
     >
       <ScreenHeader
-        eyebrow={`Раунд ${props.session.roundNumber}`}
+        {...(progress ? { eyebrow: progress } : {})}
         title={team?.name ?? "Команда"}
         leadingAction={<GameExitAction onConfirm={props.onExit} />}
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
-      <Card className={styles.card} tone="accent">
-        <MessageCircleMore aria-hidden="true" size={56} strokeWidth={1.6} />
-        <h2>Передайте телефон ведущему</h2>
-      </Card>
-      <Scoreboard session={props.session} />
+      <GameInstruction icon={MessageCircleMore} title="Объясняйте словами"
+        description="Не называйте само слово, однокоренные слова или перевод на другой язык." />
+      <AliasLeaderboard session={props.session} activeTeamId={team?.id} />
     </AppShell>
-  );
-}
-
-function Scoreboard({ session }: { session: AliasSession }) {
-  return (
-    <Card className={styles.scoreboard}>
-      <h2>Счёт</h2>
-      <div className={styles.scores}>
-        {session.setup.teams.map((team, index) => (
-          <div
-            className={styles.score}
-            data-active={index === session.activeTeamIndex}
-            key={team.id}
-          >
-            <span>{team.name}</span>
-            <strong>{session.scores[team.id] ?? 0}</strong>
-          </div>
-        ))}
-      </div>
-    </Card>
   );
 }

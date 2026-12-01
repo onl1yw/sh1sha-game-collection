@@ -64,6 +64,30 @@ skips are free and `-1` when the skip penalty is enabled. The post-round review
 is authoritative, so an accidental press or ambiguous guess can be corrected
 before the score changes.
 
+## Screen presentation
+
+Ready screens show the team name, a shared `GameInstruction` on the background,
+and a scrollable `TeamLeaderboard`. Only rounds mode shows progress, computed
+from the active team's completed rounds (for example, “Раунд 2 из 3”). Points
+mode has no unbounded round counter.
+
+The active header pairs the timer with a `GameHeaderStat` showing guesses in
+this turn. It counts only committed `correct` entries, after the card exit
+animation. Skips never subtract from this counter, even with penalties enabled;
+review still shows the signed score, editable switches, and the penalty note.
+The counter resets when the next turn begins.
+
+The results heading is “Итоги”. Competitive games use `WinnerCelebration` and
+the same leaderboard as ready screens. Games own the leader IDs; zero and
+negative winning scores remain valid, and ties share the same ranking place.
+Fresh ready screens have no leader medals. A solo game shows its formatted
+score without declaring a competitive winner.
+
+Presentation contracts and examples live in
+[Shared game presentation](../shared-game-presentation.md). Integration coverage:
+[screen states](../../tests/unit/games/aliasFeatureScreens.test.tsx) and
+[turn counter, penalties, and review](../../tests/unit/games/aliasRoundCounter.test.tsx).
+
 ## Theme catalog
 
 Alias owns its content under `public/games/alias/themes/`; it never imports

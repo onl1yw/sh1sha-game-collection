@@ -1,4 +1,4 @@
-import { Clock3, Medal } from "lucide-react";
+import { Clock3 } from "lucide-react";
 
 import { formatDuration } from "../../../../shared/lib/formatDuration";
 import { AppShell } from "../../../../shared/ui/AppShell";
@@ -6,9 +6,10 @@ import { Button } from "../../../../shared/ui/Button";
 import { Card } from "../../../../shared/ui/Card";
 import { ScreenHeader } from "../../../../shared/ui/ScreenHeader";
 import { SettingsButton } from "../../../../shared/ui/SettingsButton";
-import { leadingHatTeamIds } from "../../domain/scoring";
 import type { HatSession } from "../../domain/types";
+import { HatLeaderboard } from "../HatLeaderboard";
 import { formatHatTurns, formatHatWords } from "../stagePresentation";
+import { HatWinner } from "./HatWinner";
 import styles from "./HatResultsScreen.module.css";
 
 export interface HatResultsScreenProps {
@@ -20,11 +21,6 @@ export interface HatResultsScreenProps {
 
 export function HatResultsScreen(props: HatResultsScreenProps) {
   const isSolo = props.session.setup.teams.length === 1;
-  const leaders = leadingHatTeamIds(props.session);
-  const sortedTeams = [...props.session.setup.teams].sort(
-    (left, right) => (props.session.scores[right.id] ?? 0)
-      - (props.session.scores[left.id] ?? 0),
-  );
   return (
     <AppShell
       ariaLabel="Результаты Шляпы"
@@ -36,16 +32,15 @@ export function HatResultsScreen(props: HatResultsScreenProps) {
       )}
     >
       <ScreenHeader
-        eyebrow="Игра окончена"
-        title={isSolo ? "Все три этапа пройдены" : resultTitle(props.session, leaders)}
-        description={isSolo ? "Ваш результат" : "Финальный счёт"}
+        title="Итоги"
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
       {isSolo ? (
         <SoloResult session={props.session} />
       ) : (
         <>
-          <TeamResults session={props.session} teams={sortedTeams} leaders={leaders} />
+          <HatWinner session={props.session} />
+          <HatLeaderboard session={props.session} />
           <GameMetrics session={props.session} />
         </>
       )}
@@ -69,39 +64,6 @@ function SoloResult({ session }: { session: HatSession }) {
   );
 }
 
-function TeamResults(props: {
-  session: HatSession;
-  teams: HatSession["setup"]["teams"];
-  leaders: readonly string[];
-}) {
-  return (
-    <Card className={styles.scoreboard}>
-      {props.teams.map((team) => (
-        <div
-          className={styles.team}
-          data-leading={props.leaders.includes(team.id)}
-          key={team.id}
-        >
-          <span className={styles.place}>
-            {props.leaders.includes(team.id)
-              ? <Medal aria-hidden="true" size={26} />
-              : teamPlace(props.session, team.id)}
-          </span>
-          <strong className={styles.name}>{team.name}</strong>
-          <span className={styles.score}>{props.session.scores[team.id] ?? 0}</span>
-        </div>
-      ))}
-    </Card>
-  );
-}
-
-function teamPlace(session: HatSession, teamId: string): number {
-  const score = session.scores[teamId] ?? 0;
-  return session.setup.teams.filter(
-    (team) => (session.scores[team.id] ?? 0) > score,
-  ).length + 1;
-}
-
 function GameMetrics({ session }: { session: HatSession }) {
   return (
     <Card className={styles.metrics}>
@@ -110,12 +72,6 @@ function GameMetrics({ session }: { session: HatSession }) {
       <strong>{formatDuration(totalPlayMs(session))}</strong>
     </Card>
   );
-}
-
-function resultTitle(session: HatSession, leaderIds: readonly string[]): string {
-  if (leaderIds.length > 1) return "Ничья";
-  const leader = session.setup.teams.find((team) => team.id === leaderIds[0]);
-  return `Победители: «${leader?.name ?? "Команда"}»`;
 }
 
 function totalTurns(session: HatSession): number {

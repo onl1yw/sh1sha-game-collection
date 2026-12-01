@@ -56,6 +56,7 @@ The [`src/shared` guide](src/shared/README.md) explains the folder structure;
 the [UI reference](docs/ui-components.md) covers visual and accessibility behavior.
 
 Alias and Hat share team setup, duration controls, pack selection, swipe cards,
+leaderboards, rule displays, winner celebrations,
 countdowns, and flat-catalog loading. Spy also uses shared HTTP transport and
 pack presentation helpers. Import shared modules directly; they do not need a
 game descriptor or registry entry.

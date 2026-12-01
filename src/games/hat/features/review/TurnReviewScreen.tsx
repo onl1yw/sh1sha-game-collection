@@ -9,7 +9,6 @@ import { SettingsButton } from "../../../../shared/ui/SettingsButton";
 import { Switch } from "../../../../shared/ui/Switch";
 import { includedClaimCount } from "../../domain/scoring";
 import type { HatSession, TurnDraft } from "../../domain/types";
-import { hatStageEyebrow } from "../stagePresentation";
 import styles from "./TurnReviewScreen.module.css";
 
 export interface TurnReviewScreenProps {
@@ -22,23 +21,18 @@ export interface TurnReviewScreenProps {
 }
 
 export function TurnReviewScreen(props: TurnReviewScreenProps) {
-  const team = props.session.setup.teams.find(
-    (candidate) => candidate.id === props.draft.teamId,
-  );
-  const claims = props.draft.correctClaims.map((claim) => ({
+  const claims = props.draft.claims.map((claim) => ({
     ...claim,
     word: props.session.masterWords.find((word) => word.id === claim.wordId),
   })).filter((claim) => claim.word !== undefined);
-  const score = includedClaimCount(props.draft.correctClaims);
+  const score = includedClaimCount(props.draft.claims);
   return (
     <AppShell
       ariaLabel="Проверка хода в Шляпе"
       actions={<Button fullWidth onClick={props.onConfirm}>Далее</Button>}
     >
       <ScreenHeader
-        eyebrow={`${team?.name ?? "Команда"} · ${hatStageEyebrow(props.session.stageIndex)}`}
-        title="Проверьте угаданные слова"
-        description="Выключите слова, которые были засчитаны ошибочно"
+        title="Проверьте слова"
         leadingAction={<GameExitAction onConfirm={props.onExit} />}
         trailingAction={<SettingsButton onClick={props.onOpenSettings} />}
       />
@@ -60,7 +54,7 @@ export function TurnReviewScreen(props: TurnReviewScreenProps) {
             />
           </div>
         )) : (
-          <p className={styles.empty}>За этот ход слова не угаданы.</p>
+          <p className={styles.empty}>За этот ход нет отмеченных слов.</p>
         )}
       </Card>
     </AppShell>

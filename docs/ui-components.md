@@ -25,6 +25,9 @@ the shared `AppBar`, so feature screens cannot accidentally lose sticky chrome
 or its backdrop treatment. Use `onBack` for ordinary back navigation,
 `leadingAction` for a compound action that needs confirmation, and
 `trailingAction` for settings or other tools.
+Optional `titleAside` renders beside the title, within the same sticky header.
+The caller supplies its accessible label and presentation, for example Hat's
+large remaining-word count to the right of the timer.
 
 ## AppBar
 
@@ -107,8 +110,10 @@ Add shared pack icons there instead of copying registries into games.
 
 ## SwipeWordCard and WordOutcomeControls
 
-`SwipeWordCard` renders `{ id, text }` and a prompt. A swipe of at least 64 px
-accepts `correct` to the right or `skipped` to the left. The card owns drag
+`SwipeWordCard` renders `{ id, text }` and a prompt. Text fits the available width through
+`useFitText`: short words retain the CSS size, long tokens shrink, and phrases
+wrap only at whitespace. Resizing or loading a font triggers a new measurement.
+A swipe of at least 64 px accepts `correct` to the right or `skipped` to the left. The card owns drag
 feedback, pointer tracking, an outgoing-word snapshot, and the exit animation.
 Single-finger movement that starts on the card stays with the card, so vertical
 scrolling cannot cancel a diagonal swipe. Direction depends only on horizontal
@@ -255,6 +260,15 @@ icon, dialog, or confirmation copy inside a game.
 - Loading, recovery, error, and automatic countdown screens intentionally omit
   Settings. Never open an overlay from a transient screen whose timer would
   continue advancing in the hidden game.
+
+## Game presentation
+
+Alias and Hat share `GameInstruction`, `GameHeaderStat`, `TeamLeaderboard`,
+and `WinnerCelebration`. Keep rules, scores, progress, and winner selection in
+the game; pass display data to these shared views. The leaderboard is bounded,
+keyboard-scrollable, and uses equal places for tied scores. The medal is a
+labeled button; confetti ignores pointer input and respects reduced motion.
+See [props, examples, and tests](shared-game-presentation.md).
 
 ## Adding interface elements
 

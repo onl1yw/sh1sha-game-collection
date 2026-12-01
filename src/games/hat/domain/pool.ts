@@ -1,5 +1,5 @@
 import { shuffleItems } from "../../../shared/lib/shuffleItems";
-import type { CorrectClaim, HatWord } from "./types";
+import type { TurnClaim, HatWord } from "./types";
 
 export interface HatThemeWords {
   id: string;
@@ -33,22 +33,9 @@ export function shuffleWordIds(
   return shuffleItems(wordIds, random);
 }
 
-export function requeueSkippedWord(
-  queueWordIds: readonly string[],
-  random: () => number = Math.random,
-): string[] {
-  const [current, ...rest] = queueWordIds;
-  if (!current) return [];
-  if (rest.length === 0) return [current];
-  const insertionIndex = 1 + Math.floor(normalizeRandom(random()) * rest.length);
-  const next = [...rest];
-  next.splice(insertionIndex, 0, current);
-  return next;
-}
-
 export function reviewedWordQueue(
   queueWordIds: readonly string[],
-  claims: readonly CorrectClaim[],
+  claims: readonly Pick<TurnClaim, "wordId" | "included">[],
   random: () => number = Math.random,
 ): string[] {
   const returned = claims
@@ -90,9 +77,4 @@ function uniqueCandidates(
     });
   }
   return words;
-}
-
-function normalizeRandom(value: number): number {
-  if (!Number.isFinite(value)) return 0;
-  return Math.min(Math.max(value, 0), 1 - Number.EPSILON);
 }
